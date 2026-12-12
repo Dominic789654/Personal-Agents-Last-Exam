@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**440 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**441 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 21 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 29 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 13 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 14 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 12 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -229,10 +229,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**259 proposals.**
+**260 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-12 18:25:30 | [#534](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/534) · Consolidate an apartment move-in onto one day after a Saturday elevator outage while keeping prepaid bookings intact<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/534/files) | Home &amp; utilities<br>Also: Social &amp; communities | Management and Dev invite a two-day move, but Kiran's October journal and vet record forbid overnight splits for his cat Milo, requiring one Sunday move with Hannah and a free Sunday late pickup on his paid van. | Design review | Review requested<br>@Yeechin-is-here |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
 | 2026-12-12 09:01:06 | [#532](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/532) · Get my cancelled trip expenses ready to sign<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/532/files) | Travel &amp; commuting<br>Also: Money &amp; insurance | Mina's note from a previous trip tells the assistant whether to have a partial statement ready at noon or wait for one signature. Both versions end with the same $204 total. | Design review | Review requested<br>@haolun-wu |  | [zhangsn19](https://github.com/zhangsn19) |  |
 | 2026-12-12 05:15:22 | [#530](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/530) · Use Noreen's breakfast journal to file the right hen-coop form<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/530/files) | Public service &amp; law<br>Also: Home &amp; utilities | Since a cataract ended her lamplight writing in January, Noreen writes each journal page the next morning and heads it with that morning. Her page headed July 1 describes June 30, so her coop is grandfathered. | Design review | Review requested<br>@TianyuCodings |  | [tomtommyyuan](https://github.com/tomtommyyuan) |  |
 | 2026-12-12 04:28:22 | [#529](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/529) · Can Dad take the late train and still get Ethan to the rink on time?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/529/files) | Travel &amp; commuting<br>Also: Fitness &amp; wellbeing | David’s 15-minute buffer for Ethan turns a Sunday ride into a Saturday deadline. They can get into Claire’s apartment after either train, but can they still load her car? | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
