@@ -8,12 +8,12 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**443 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**444 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 25 |
-| Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 21 |
+| Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 22 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 32 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 14 |
@@ -25,10 +25,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🏗️ Environment Track
 
-**197 proposals.**
+**198 proposals.**
 
 | Submitted (UTC) | PR / app or website | Primary domain | Scope and app connections | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-13 02:50:02 | [#537](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/537) · FreshCart is an independently branded grocery delivery App. Its storefront, checkout and order tracking follow the…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/537/files) | Shopping &amp; groceries | A household can buy its usual groceries, scale a recipe to available packs, and revise an order when the shopper finds an item out of stock. The agent can inspect what the household usually buys, what a replacement contains, how much food… | Design review | Review requested<br>@Jasonya |  | [suraj-ranganath](https://github.com/suraj-ranganath) |  |
 | 2026-12-13 01:32:11 | [#536](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/536) · Aternos support for the general start/stop and backup/restore workflow. LanternHost is an original synthetic co-op…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/536/files) | Games &amp; play | A resettable hosting App lets a household inspect an authorized endpoint, restore a campaign export to it or deploy the export to an eligible free replacement, start or stop hosting, and confirm that invited guests can enter the loaded… | Design review | Review requested<br>@Chenngzz |  | [YudingWang](https://github.com/YudingWang) |  |
 | 2026-12-13 01:16:57 | [#535](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/535) · WDFW's recreational licensing service: the WILD licensing system, https://fishhunt.dfw.wa.gov (licenses, endorsements…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/535/files) | Public service &amp; law<br>Also: Weather &amp; outdoors (recreational waters, stocking and creel reports, fishing trips) | Creelpass is a resettable fishing-license and catch-record App, seen from one angler's household account, that covers buying the right licenses, endorsements and catch record cards for who is fishing where and when, recording and reporting… | Design review | Review requested<br>@Chenngzz |  | [wyc0807](https://github.com/wyc0807) |  |
 | 2026-12-12 09:32:00 | [#533](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/533) · Passhat (Pass the Hat), an independently branded synthetic crowdfunding service seen from one person's account. The…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/533/files) | Social &amp; communities | Passhat lets a personal agent give, raise and pay out money for a cause the way the person would want: within their own giving rules, with the privacy they chose, and to the right recipient. The same request has different right answers for… | Design review | Review requested<br>@Chenngzz |  | [knights207210](https://github.com/knights207210) |  |
