@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**441 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**442 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -25,10 +25,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🏗️ Environment Track
 
-**195 proposals.**
+**196 proposals.**
 
 | Submitted (UTC) | PR / app or website | Primary domain | Scope and app connections | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-13 01:16:57 | [#535](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/535) · WDFW's recreational licensing service: the WILD licensing system, https://fishhunt.dfw.wa.gov (licenses, endorsements…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/535/files) | Public service &amp; law<br>Also: Weather &amp; outdoors (recreational waters, stocking and creel reports, fishing trips) | Creelpass is a resettable fishing-license and catch-record App, seen from one angler's household account, that covers buying the right licenses, endorsements and catch record cards for who is fishing where and when, recording and reporting… | Design review | Awaiting review |  | [wyc0807](https://github.com/wyc0807) |  |
 | 2026-12-12 09:32:00 | [#533](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/533) · Passhat (Pass the Hat), an independently branded synthetic crowdfunding service seen from one person's account. The…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/533/files) | Social &amp; communities | Passhat lets a personal agent give, raise and pay out money for a cause the way the person would want: within their own giving rules, with the privacy they chose, and to the right recipient. The same request has different right answers for… | Design review | Review requested<br>@Chenngzz |  | [knights207210](https://github.com/knights207210) |  |
 | 2026-12-11 09:12:57 | [#523](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/523) · Slopes, https://getslopes.com (ski and snowboard day tracker: recorded days split into runs and lift rides, resort…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/523/files) | Weather &amp; outdoors<br>Also: Social &amp; communities (friends, location sharing, meetups); Fitness &amp; wellbeing (recorded days, season goals and stats) | Fall Line is a resettable ski-day App, seen from one skier's account, that covers what happens on the mountain: a recorded day split into runs and lift rides on a real trail graph, the skier's corrections to that record, route planning… | Design review | Review requested<br>@Jasonya |  | [wyc0807](https://github.com/wyc0807) |  |
 | 2026-12-10 00:37:58 | [#517](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/517) · Quirewell is a synthetic manuscript submission system with its own brand. It belongs to a fictional publisher with four…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/517/files) | Learning &amp; research<br>Also: Work &amp; business | Quirewell is a resettable manuscript submission portal of a fictional publisher with four journals, seen from the account of one author. The author's agent prepares and submits manuscripts, gathers co-author confirmations and approvals and… | Design review | Review requested<br>@skyve2012 |  | [xinmeiyang](https://github.com/xinmeiyang) |  |
