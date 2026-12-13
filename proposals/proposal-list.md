@@ -8,13 +8,13 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**454 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**455 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 26 |
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 25 |
-| Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 35 |
+| Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 36 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 15 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 7 |
@@ -25,10 +25,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🏗️ Environment Track
 
-**205 proposals.**
+**206 proposals.**
 
 | Submitted (UTC) | PR / app or website | Primary domain | Scope and app connections | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-13 21:49:57 | [#548](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/548) · FurHarbor, a pet-adoption service seen from one adopter household's account. The household finds animals at a city…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/548/files) | Public service &amp; law | FurHarbor lets a personal agent help a household find and adopt a shelter animal the way the household would want: an animal that fits their home, by the route that suits them, and told the truth about the household along the way. The same… | Design review | Review requested<br>@Chenngzz |  | [knights207210](https://github.com/knights207210) |  |
 | 2026-12-13 16:03:02 | [#545](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/545) · Household Pet Care, based on the Hearthyn Companion HQ live demo<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/545/files) | Health &amp; care | Shiro's dinner is on the family board. Sam served part of it before leaving for work. When another family member takes over, can they see exactly what happened, which bag was used and what still needs checking? Household Pet Care gives a… | Design review | Review requested<br>@Jasonya |  | [WdouNU](https://github.com/WdouNU) |  |
 | 2026-12-13 07:03:30 | [#543](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/543) · eBird (https://ebird.org/hotspot/L268334?yr=curM&amp;hs_sortBy=count)<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/543/files) | Weather &amp; outdoors<br>Also: Learning &amp; research + Social &amp; communities | FieldList is a resettable birding portal for one fictional coastal county with shared hotspots, personal locations, species lists and bar-chart style frequency data. A birder plans an outing from recent checklists and target species… | Design review | Review requested<br>@Jasonya |  | [Jerry391](https://github.com/Jerry391) |  |
 | 2026-12-13 07:03:22 | [#542](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/542) · Lensrentals (https://www.lensrentals.com/rent/brands/canon)<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/542/files) | Shopping &amp; groceries<br>Also: Media &amp; entertainment | ApertureRent is a resettable rental portal for one fictional camera-gear rental house. A photographer reserves bodies, lenses and kits by mount, arrival date and rental length; chooses a damage-cover tier; extends or returns gear by… | Design review | Review requested<br>@Chenngzz |  | [Jerry391](https://github.com/Jerry391) |  |
