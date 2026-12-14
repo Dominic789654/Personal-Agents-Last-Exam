@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**467 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**468 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -17,7 +17,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 5 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 18 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 12 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 13 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -243,10 +243,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**272 proposals.**
+**273 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 20:00:59 | [#561](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/561) · Which household gets the credit when the grocer combines two baskets?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/561/files) | Shopping &amp; groceries<br>Also: Money &amp; insurance | A credit lands on Nella’s card for coffee in her delivery box. Her agreement with Vic assigns it to the person who requested the item, which the grocer’s labels no longer reveal. | Design review | Review requested<br>@haolun-wu |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 13:48:13 | [#560](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560) · Answer a speeding ticket without picking the barred $65 traffic-school option<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560/files) | Public service &amp; law<br>Also: Money &amp; insurance | The court offers a $65 zero-point traffic-school dismissal and two chats urge taking it, but Marcus's Q4 2025 archive file shows a prior course 337 days before the ticket, barring Option A under the 12-month rule. | Design review | Review requested<br>@TianyuCodings |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
 | 2026-12-14 13:17:48 | [#559](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/559) · Swap Tessa's closed birthday escape room for one that isn't pitch-black<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/559/files) | Games &amp; play<br>Also: Social &amp; communities | A venue's free upgrade and two friends point to a blacked-out sealed escape room, but only Nadia's November 2025 journal shows the birthday guest panicked in the dark, flipping the right call to a backup puzzle parlour. | Design review | Review requested<br>@haolun-wu |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
 | 2026-12-14 09:33:22 | [#558](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/558) · Can Mei still split Friday's strawberries when the box gets bigger?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/558/files) | Shopping &amp; groceries<br>Also: Social &amp; communities | Jo can take the extra two only if Mei can keep them overnight. A line on the moving checklist decides whether Mei's old promise still holds. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
