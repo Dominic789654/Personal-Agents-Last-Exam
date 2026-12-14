@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**473 open non-draft proposals · 14 awaiting initial review · 4 drafts.**
+**475 open non-draft proposals · 16 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -243,10 +243,12 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**278 proposals.**
+**280 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 20:18:48 | [#568](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/568) · Get two laundry bags back while the shared laundry room is closed<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/568/files) | Home &amp; utilities | Pia can sleep through a washer but wakes at a delivery cart. Rafi’s agreement follows the route of each visit, even when a delay changes the time of just one leg. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
+| 2026-12-14 20:18:10 | [#567](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/567) · Handle the last language seat when a study pair gets different offers<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/567/files) | Learning &amp; research | The college can show two students in the same section while assigning them to different tables. Rafi’s notebook routine determines whether an early waitlist offer is worth taking. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 20:17:22 | [#566](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/566) · Move three portrait bookings without selling the empty hour<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/566/files) | Work &amp; business | A blank hour on Joelle’s public calendar used to be sellable when Ren was there. Now the order of the backdrops determines which adjacent appointments she can keep. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 20:16:33 | [#565](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/565) · Keep a returning dance group on its rehearsed count through a room change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/565/files) | Fitness &amp; wellbeing | Two equal-length recordings called Bridge put the turn on different beats. Joelle’s notes about who learned each routine determine what the replacement player should use after the room goes dark. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 20:15:43 | [#564](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/564) · Replace one damaged exhibition print without breaking the pair<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/564/files) | Media &amp; entertainment | Joelle once chose Pearl for Low in isolation. A damaged print forces a different choice because her wall test compared the two skies together under the hall lights. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
