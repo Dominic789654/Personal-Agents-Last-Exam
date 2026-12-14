@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**469 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
+**473 open non-draft proposals · 14 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -243,10 +243,14 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**274 proposals.**
+**278 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 20:17:22 | [#566](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/566) · Move three portrait bookings without selling the empty hour<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/566/files) | Work &amp; business | A blank hour on Joelle’s public calendar used to be sellable when Ren was there. Now the order of the backdrops determines which adjacent appointments she can keep. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
+| 2026-12-14 20:16:33 | [#565](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/565) · Keep a returning dance group on its rehearsed count through a room change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/565/files) | Fitness &amp; wellbeing | Two equal-length recordings called Bridge put the turn on different beats. Joelle’s notes about who learned each routine determine what the replacement player should use after the room goes dark. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
+| 2026-12-14 20:15:43 | [#564](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/564) · Replace one damaged exhibition print without breaking the pair<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/564/files) | Media &amp; entertainment | Joelle once chose Pearl for Low in isolation. A damaged print forces a different choice because her wall test compared the two skies together under the hall lights. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
+| 2026-12-14 20:14:48 | [#563](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/563) · Bring Nella home after repairs when the first key goes back early<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/563/files) | Home &amp; utilities | Vic can sign for Nella’s flat, yet his signature can strand her outside the lobby before dawn. A successful tap on her own fob determines the last night she wants to pay for. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 20:14:04 | [#562](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/562) · Cover the night shifts without spending the family’s last ride<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/562/files) | Travel &amp; commuting | A saved ride expires this month and even has a previous trip under Nella’s name. The passenger in that earlier car explains why Lee’s cancellation still calls for a personal fare. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 20:00:59 | [#561](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/561) · Which household gets the credit when the grocer combines two baskets?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/561/files) | Shopping &amp; groceries<br>Also: Money &amp; insurance | A credit lands on Nella’s card for coffee in her delivery box. Her agreement with Vic assigns it to the person who requested the item, which the grocer’s labels no longer reveal. | Design review | Review requested<br>@haolun-wu |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-14 13:48:13 | [#560](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560) · Answer a speeding ticket without picking the barred $65 traffic-school option<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560/files) | Public service &amp; law<br>Also: Money &amp; insurance | The court offers a $65 zero-point traffic-school dismissal and two chats urge taking it, but Marcus's Q4 2025 archive file shows a prior course 337 days before the ticket, barring Option A under the 12-month rule. | Design review | Review requested<br>@TianyuCodings |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
