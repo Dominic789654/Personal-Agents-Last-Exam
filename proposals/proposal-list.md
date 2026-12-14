@@ -8,14 +8,14 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**466 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**467 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 24 |
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 24 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
-| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
+| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 5 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 18 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 12 |
 
@@ -243,10 +243,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**271 proposals.**
+**272 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-14 13:48:13 | [#560](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560) · Answer a speeding ticket without picking the barred $65 traffic-school option<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/560/files) | Public service &amp; law<br>Also: Money &amp; insurance | The court offers a $65 zero-point traffic-school dismissal and two chats urge taking it, but Marcus's Q4 2025 archive file shows a prior course 337 days before the ticket, barring Option A under the 12-month rule. | Design review | Review requested<br>@TianyuCodings |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
 | 2026-12-14 13:17:48 | [#559](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/559) · Swap Tessa's closed birthday escape room for one that isn't pitch-black<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/559/files) | Games &amp; play<br>Also: Social &amp; communities | A venue's free upgrade and two friends point to a blacked-out sealed escape room, but only Nadia's November 2025 journal shows the birthday guest panicked in the dark, flipping the right call to a backup puzzle parlour. | Design review | Review requested<br>@haolun-wu |  | [prasanth-nw](https://github.com/prasanth-nw) |  |
 | 2026-12-14 09:33:22 | [#558](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/558) · Can Mei still split Friday's strawberries when the box gets bigger?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/558/files) | Shopping &amp; groceries<br>Also: Social &amp; communities | Jo can take the extra two only if Mei can keep them overnight. A line on the moving checklist decides whether Mei's old promise still holds. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
 | 2026-12-14 09:33:18 | [#557](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/557) · Can Nell give the whole bag of outgrown clothes to her neighbour?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/557/files) | Social &amp; communities | Dad knows which knee has a whale. Only Nell's history explains why the jumper from Ada can go downstairs while the dungarees from the same cousin have to stay home. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
