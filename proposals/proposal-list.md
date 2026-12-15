@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**481 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
+**481 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 21 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 3 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 22 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 23 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 6 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -247,7 +247,7 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-15 04:34:33 | [#574](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/574) · Send the rowing club's usual Thursday email on an evening when the tide moves the meeting place<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/574/files) | Weather &amp; outdoors<br>Also: Social &amp; communities | Morven's "usual" rowing email moves from the harbour slip to Saltpans when the tide table shows an evening low water under 0.5 m. She never wrote this down: two of her 105 emails show it, and tonight is the third such evening. | Design review | Awaiting review |  | [StevenZhang0116](https://github.com/StevenZhang0116) |  |
+| 2026-12-15 04:34:33 | [#574](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/574) · Send the rowing club's usual Thursday email on an evening when the tide moves the meeting place<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/574/files) | Weather &amp; outdoors<br>Also: Social &amp; communities | Morven's "usual" rowing email moves from the harbour slip to Saltpans when the tide table shows an evening low water under 0.5 m. She never wrote this down: two of her 105 emails show it, and tonight is the third such evening. | Design review | Review requested<br>@Yeechin-is-here |  | [StevenZhang0116](https://github.com/StevenZhang0116) |  |
 | 2026-12-14 23:14:05 | [#573](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/573) · Assemble an accepted journal camera-ready email and checklist under retracted edits, author-change holds, and an…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/573/files) | Learning &amp; research<br>Also: Money &amp; insurance | Locking Kenji's JMC-2026-4418 camera-ready confirmation depends on three past chats covering his $400 fee cap, optional-photo omission, chief-editor hold, a retracted wrong-thread edit, and new grant code BIG-2026-772. | Changes requested | Changes requested (1) |  | [GeminiLight](https://github.com/GeminiLight) |  |
 | 2026-12-14 23:14:02 | [#572](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/572) · Reconcile graduate seminar attendance and draft student replies under the TA's evolving exception and release rules<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/572/files) | Learning &amp; research<br>Also: Work &amp; business | Reconciling DATA-710 attendance and student replies depends on two unindexed chats governing 0001/unmatched sign-ins, colleague-backed PENDING-VERIFY credits, scrapping 4-digit codes, and holding class blasts. | Changes requested | Changes requested (1) |  | [GeminiLight](https://github.com/GeminiLight) |  |
 | 2026-12-14 23:13:59 | [#571](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/571) · Complete a cross-border contractor payout reply under the user's tax-effort threshold, as later updated, without…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/571/files) | Money &amp; insurance<br>Also: Public service &amp; law | Although Dev's valid 2026 CRA residency certificate sits right in Vault, an unindexed chat reveals claiming zero-rate relief adds a $180 bookkeeper bill—so for a US$380 payout he prefers the 20% flat cut ($304) over 0% treaty. | Design review | Review requested<br>@TianyuCodings |  | [GeminiLight](https://github.com/GeminiLight) |  |
