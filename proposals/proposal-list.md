@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**491 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**492 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -246,10 +246,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**293 proposals.**
+**294 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-15 13:55:50 | [#586](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/586) · Choose a belt drive for Line 7 without breaking a shared spare agreement | Work &amp; business | Summary pending<br>Metadata: Add exactly one proposal file for this track | Design review | Awaiting review |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:49:41 | [#585](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/585) · Resolve a fixture clearance dispute before the supplier cuts replacement shoes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/585/files) | Work &amp; business | Inez's service promise follows the travel case. A base moved months ago, so two passing inspection sheets can still leave her unable to keep that promise. | Design review | Review requested<br>@TianyuCodings |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:47:39 | [#584](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584) · Choose which ride Dad gets with family after the shuttle cancels<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584/files) | Health &amp; care<br>Also: Travel &amp; commuting | Luis knows the building, but has he used the entrance? That distinction decides which leg Pia drives, which fare Rosa pays and who meets Luis at each door. | Design review | Review requested<br>@Yeechin-is-here |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:32:13 | [#583](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583) · Keep a postdoc’s first appointment after a midnight arrival change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583/files) | Travel &amp; commuting<br>Also: Work &amp; business + Money &amp; insurance | Leila and Sam agreed on what a working key means after midnight. The same message and flight can call for a guest-room stay or a paid room, depending on that private agreement. | Design review | Review requested<br>@haolun-wu |  | [AnasBedr](https://github.com/AnasBedr) |  |
