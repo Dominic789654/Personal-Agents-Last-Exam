@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**489 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**490 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 22 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 23 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 24 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 10 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -246,10 +246,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**291 proposals.**
+**292 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-15 13:47:39 | [#584](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584) · Choose which ride Dad gets with family after the shuttle cancels<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584/files) | Health &amp; care<br>Also: Travel &amp; commuting | Luis knows the building, but has he used the entrance? That distinction decides which leg Pia drives, which fare Rosa pays and who meets Luis at each door. | Design review | Review requested<br>@Yeechin-is-here |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:32:13 | [#583](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583) · Keep a postdoc’s first appointment after a midnight arrival change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/583/files) | Travel &amp; commuting<br>Also: Work &amp; business + Money &amp; insurance | Leila and Sam agreed on what a working key means after midnight. The same message and flight can call for a guest-room stay or a paid room, depending on that private agreement. | Design review | Review requested<br>@haolun-wu |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:19:45 | [#582](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/582) · Reconcile a corrected figure and route a reviewer reply under a lab lead’s delegation rules<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/582/files) | Learning &amp; research<br>Also: Work &amp; business | Elena gives the analyst who found an exclusion error first review. Whether a delayed reply transfers that role depends on a coverage agreement buried in her earlier conversations. | Design review | Review requested<br>@haolun-wu |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 06:41:19 | [#577](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/577) · Reconcile a split shift after an early handover<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/577/files) | Work &amp; business | Sol credits the volunteer who completes inventory with the mentor. Bea can work most of the shift and still need another supervised close. | Design review | Review requested<br>@TianyuCodings |  | [Nanboy-Ronan](https://github.com/Nanboy-Ronan) |  |
