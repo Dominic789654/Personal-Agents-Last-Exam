@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**487 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
+**488 open non-draft proposals · 9 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -17,7 +17,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 23 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 8 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 9 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -246,10 +246,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**289 proposals.**
+**290 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-15 13:19:45 | [#582](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/582) · Reconcile a corrected figure and route a reviewer reply under a lab lead’s delegation rules<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/582/files) | Learning &amp; research<br>Also: Work &amp; business | Elena gives the analyst who found an exclusion error first review. Whether a delayed reply transfers that role depends on a coverage agreement buried in her earlier conversations. | Design review | Review requested<br>@haolun-wu |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 06:41:19 | [#577](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/577) · Reconcile a split shift after an early handover<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/577/files) | Work &amp; business | Sol credits the volunteer who completes inventory with the mentor. Bea can work most of the shift and still need another supervised close. | Design review | Review requested<br>@TianyuCodings |  | [Nanboy-Ronan](https://github.com/Nanboy-Ronan) |  |
 | 2026-12-15 06:41:14 | [#576](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/576) · Rebuild a reading exercise after two papers turn out to share a cohort<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/576/files) | Learning &amp; research | Niko is learning to tell independent replication from repeated analysis of one cohort. The catalog correction changes which papers teach that distinction. | Design review | Review requested<br>@haolun-wu |  | [Nanboy-Ronan](https://github.com/Nanboy-Ronan) |  |
 | 2026-12-15 06:41:09 | [#575](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/575) · Preserve a singer’s breath cue across rehearsal edits<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/575/files) | Media &amp; entertainment | Mira tracks practice loops by learner. Jo listens for the breath before the pickup, so trimming to the first note removes her cue. | Design review | Review requested<br>@haolun-wu |  | [Nanboy-Ronan](https://github.com/Nanboy-Ronan) |  |
