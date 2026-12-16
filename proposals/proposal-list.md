@@ -8,13 +8,13 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**507 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
+**508 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 27 |
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 22 |
-| Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 39 |
+| Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 14 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 26 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 19 |
@@ -25,10 +25,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🏗️ Environment Track
 
-**213 proposals.**
+**214 proposals.**
 
 | Submitted (UTC) | PR / app or website | Primary domain | Scope and app connections | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-16 08:45:46 | [#606](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/606) · Venire, an independently branded online juror portal for a fictional county court, modelled on one product: the New…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/606/files) | Public service &amp; law | Venire is a resettable online juror portal for one fictional county court, seen from one summoned juror's account. It has MJS's home screen of tiles and the same workflows behind them: the qualification questionnaire, the mandatory… | Design review | Review requested<br>@Chenngzz |  | [raunak2007](https://github.com/raunak2007) |  |
 | 2026-12-16 02:13:04 | [#594](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/594) · WHCC photographic prints and fine art prints. Paperlight is a fictional lab. Its exhibition handoff, stock events and…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/594/files) | Media &amp; entertainment | Paperlight lets an agent follow a print from an approved file to the physical panel that a venue signs for. A replacement is a new job. It can use a different paper, restore default correction or publish a preview even when the first order… | Design review | Review requested<br>@Chenngzz |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-15 08:43:18 | [#580](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/580) · Moonframe is a fictional observing planner. PhotoPills moonrise planning provides a workflow reference for viewpoint…<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/580/files) | Weather &amp; outdoors<br>Also: Media &amp; entertainment | A photographer saves a plan to frame a rising Moon beside a tower. The usual viewpoint closes for maintenance. A second site is open on the same evening, but the Moon has already passed the tower’s bearing by the time it clears the ridge… | Design review | Review requested<br>@Jasonya |  | [WWWjiahui](https://github.com/WWWjiahui) |  |
 | 2026-12-15 08:43:14 | [#579](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/579) · RelayDesk, an original synthetic interpreter portal. Workflow reference Interpreter Intelligence.<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/579/files) | Work &amp; business | RelayDesk lets a freelance interpreter manage offers that can change after acceptance. A client can move a session, revise its subject or lose a second interpreter. The agent must be able to tell which terms the interpreter accepted and… | Design review | Review requested<br>@skyve2012 |  | [WWWjiahui](https://github.com/WWWjiahui) |  |
