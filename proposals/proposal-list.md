@@ -8,16 +8,16 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**492 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
+**498 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 26 |
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 22 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 38 |
-| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 11 |
+| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 12 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 24 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 10 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 15 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -246,10 +246,16 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**294 proposals.**
+**300 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-16 02:04:41 | [#593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · Replace a live range demo during a conference trip<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593/files) | Travel &amp; commuting<br>Also: Work &amp; business | Selene has authorized two separate messages. The organizer needs the program change, and only the AV desk should receive the private handoff. Neither send confirms playback. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
+| 2026-12-16 02:04:40 | [#592](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592) · Prepare a student's security portfolio without over-sharing<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592/files) | Learning &amp; research<br>Also: Work &amp; business | Theo has authorized private help with the application. Rae’s approval of an older paragraph leaves the new draft pending, and Jules’s opt-out still applies. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
+| 2026-12-16 02:04:39 | [#591](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591) · Honor a range participant's withdrawn trace consent<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591/files) | Learning &amp; research | Mira’s request says “prepare,” but she has already authorized delivery once the figures are verified. P17’s withdrawal changes both counts and makes the old report unusable. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
+| 2026-12-16 02:04:37 | [#590](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/590) · Replan VM validation within a restricted grant balance<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/590/files) | Money &amp; insurance<br>Also: Work &amp; business | Dana has authorized a smaller schedule and a team update. The assistant can cover three checks now, but it needs Dana’s written approval to exceed the grant and cannot use the student’s fellowship. | Design review | Review requested<br>@TianyuCodings |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
+| 2026-12-16 02:04:35 | [#589](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/589) · Reconcile range notices and seek private approval for a learning bulletin<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/589/files) | Social &amp; communities<br>Also: Work &amp; business | Yasmin promised the board a private digest even if the bulletin is on hold. Corrections must go to each partner’s current confidential address, which can differ from the one in Contacts. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
+| 2026-12-16 02:04:29 | [#588](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/588) · Correct an exploitation-study author list before submission<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/588/files) | Learning &amp; research<br>Also: Work &amp; business | Lila’s verification fulfills Arjun’s promise of coauthorship. His earlier instructions let the assistant submit the correction while Lila reviews the wording of her credit. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
 | 2026-12-15 13:55:50 | [#586](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/586) · Choose a belt drive for Line 7 without breaking a shared spare agreement | Work &amp; business | Summary pending<br>Metadata: Add exactly one proposal file for this track | Design review | Awaiting review |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:49:41 | [#585](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/585) · Resolve a fixture clearance dispute before the supplier cuts replacement shoes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/585/files) | Work &amp; business | Inez's service promise follows the travel case. A base moved months ago, so two passing inspection sheets can still leave her unable to keep that promise. | Design review | Review requested<br>@TianyuCodings |  | [AnasBedr](https://github.com/AnasBedr) |  |
 | 2026-12-15 13:47:39 | [#584](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584) · Choose which ride Dad gets with family after the shuttle cancels<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/584/files) | Health &amp; care<br>Also: Travel &amp; commuting | Luis knows the building, but has he used the entrance? That distinction decides which leg Pia drives, which fare Rosa pays and who meets Luis at each door. | Design review | Review requested<br>@Yeechin-is-here |  | [AnasBedr](https://github.com/AnasBedr) |  |
