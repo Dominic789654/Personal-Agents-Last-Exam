@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**500 open non-draft proposals · 11 awaiting initial review · 4 drafts.**
+**501 open non-draft proposals · 11 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 22 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 39 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 12 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 24 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 25 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 15 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -247,11 +247,12 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**301 proposals.**
+**302 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-16 02:20:42 | [#595](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595) · Find a birder’s 200th species after the field guide changes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595/files) | Weather &amp; outdoors | Jo celebrates the first time a bird was recognizable without help. A leader’s tip can move a beautifully documented sighting behind a later encounter heard alone. | Design review | Awaiting review |  | [Ahren09](https://github.com/Ahren09) |  |
+| 2026-12-16 02:24:28 | [#596](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/596) · Give two puzzle tables a fair clue at each bell<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/596/files) | Games &amp; play | Kit remembers how it felt to lose most of a puzzle to someone else’s hint. For Kit, fairness means similar numbers of rooms crossed off at both tables, even when a smaller clue is available. | Design review | Awaiting review |  | [Ahren09](https://github.com/Ahren09) |  |
+| 2026-12-16 02:20:42 | [#595](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595) · Find a birder’s 200th species after the field guide changes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595/files) | Weather &amp; outdoors | Jo celebrates the first time a bird was recognizable without help. A leader’s tip can move a beautifully documented sighting behind a later encounter heard alone. | Design review | Review requested<br>@Yeechin-is-here |  | [Ahren09](https://github.com/Ahren09) |  |
 | 2026-12-16 02:04:41 | [#593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · Replace a live range demo during a conference trip<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593/files) | Travel &amp; commuting<br>Also: Work &amp; business | Selene has authorized two separate messages. The organizer needs the program change, and only the AV desk should receive the private handoff. Neither send confirms playback. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
 | 2026-12-16 02:04:40 | [#592](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592) · Prepare a student's security portfolio without over-sharing<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592/files) | Learning &amp; research<br>Also: Work &amp; business | Theo has authorized private help with the application. Rae’s approval of an older paragraph leaves the new draft pending, and Jules’s opt-out still applies. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
 | 2026-12-16 02:04:39 | [#591](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591) · Honor a range participant's withdrawn trace consent<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591/files) | Learning &amp; research | Mira’s request says “prepare,” but she has already authorized delivery once the figures are verified. P17’s withdrawal changes both counts and makes the old report unusable. | Design review | Review requested<br>@haolun-wu |  | [3rdn4Li](https://github.com/3rdn4Li) |  |
