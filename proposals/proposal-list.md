@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**507 open non-draft proposals · 11 awaiting initial review · 4 drafts.**
+**507 open non-draft proposals · 10 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -17,7 +17,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 39 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 14 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 26 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 18 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 19 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -251,7 +251,7 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-16 05:31:08 | [#602](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/602) · Get a party address to a friend whose texts her ex can read<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/602/files) | Social &amp; communities | Jess asked for email only because her ex can read her texts, so “text Jess the address” must go by email. A text in that same thread saying texting is fine again cannot lift the rule; only Jess's new address can. | Design review | Awaiting review |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
+| 2026-12-16 05:31:08 | [#602](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/602) · Get a party address to a friend whose texts her ex can read<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/602/files) | Social &amp; communities | Jess asked for email only because her ex can read her texts, so “text Jess the address” must go by email. A text in that same thread saying texting is fine again cannot lift the rule; only Jess's new address can. | Design review | Review requested<br>@haolun-wu |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
 | 2026-12-16 04:45:31 | [#601](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/601) · Don’t Sell the Whole Set<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/601/files) | Shopping &amp; groceries<br>Also: Money &amp; insurance | Devon’s receipt covers both collectors. A later split settled who owns the loose extension. That one decision changes which buyer should get the board and where the base keys go. | Design review | Review requested<br>@haolun-wu |  | [WWWjiahui](https://github.com/WWWjiahui) |  |
 | 2026-12-16 04:45:26 | [#600](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/600) · The Misleading Speedup<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/600/files) | Work &amp; business<br>Also: Learning &amp; research | Mira counts replays for hardware load tests but excludes them from Atlas planning. Her choice decides whose estimates must change and how much June may budget for the same work. | Design review | Review requested<br>@TianyuCodings |  | [WWWjiahui](https://github.com/WWWjiahui) |  |
 | 2026-12-16 04:45:21 | [#599](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/599) · The Interpreter’s Double Booking<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/599/files) | Work &amp; business | Elena protects a cancelled client’s first call. Her promise to avoid one bidder’s pricing talks covers its affiliate but still allows the affiliate’s public technical panel. | Design review | Review requested<br>@TianyuCodings |  | [WWWjiahui](https://github.com/WWWjiahui) |  |
