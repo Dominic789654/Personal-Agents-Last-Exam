@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**502 open non-draft proposals · 12 awaiting initial review · 4 drafts.**
+**503 open non-draft proposals · 13 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -247,10 +247,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**303 proposals.**
+**304 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-16 02:28:22 | [#598](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/598) · Decide whose film pick is still owed after a last-minute substitution<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/598/files) | Social &amp; communities<br>Also: Media &amp; entertainment | Gail brought the disc and hosted the night, but Omar chose the film that finished. Felix changed how he credits a turn after a friend lost hers. The shorter room booking then determines who can go first. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-16 02:26:26 | [#597](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/597) · Recover the measurements behind a family tea card copied across two kitchens<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/597/files) | Food &amp; dining | Mina used the same word for two household measures. She copied old quantities verbatim and retested only one line. Even a perfectly scaled proof can use the wrong cup for two ingredients. | Design review | Awaiting review |  | [hello-diana](https://github.com/hello-diana) |  |
 | 2026-12-16 02:24:28 | [#596](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/596) · Give two puzzle tables a fair clue at each bell<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/596/files) | Games &amp; play | Kit remembers how it felt to lose most of a puzzle to someone else’s hint. For Kit, fairness means similar numbers of rooms crossed off at both tables, even when a smaller clue is available. | Design review | Awaiting review |  | [Ahren09](https://github.com/Ahren09) |  |
 | 2026-12-16 02:20:42 | [#595](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595) · Find a birder’s 200th species after the field guide changes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/595/files) | Weather &amp; outdoors | Jo celebrates the first time a bird was recognizable without help. A leader’s tip can move a beautifully documented sighting behind a later encounter heard alone. | Design review | Review requested<br>@Yeechin-is-here |  | [Ahren09](https://github.com/Ahren09) |  |
