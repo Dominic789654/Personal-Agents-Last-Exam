@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**521 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**523 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 8 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 14 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 16 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 13 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -249,10 +249,12 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**320 proposals.**
+**322 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 07:41:15 | [#621](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/621) · Save a contact under the word a father can still say<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/621/files) | Health &amp; care<br>Also: Social &amp; communities | Anselm's contacts also show on his father's phone. Since a stroke his father finds people only by words he says himself, so whoever he may need is saved under his word first: “Heat”, and “Blue” for the nurse. | Design review | Review requested<br>@Yeechin-is-here |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
+| 2026-12-17 07:41:13 | [#620](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/620) · Swap a long run for the pool when the week's log passes the limit<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/620/files) | Fitness &amp; wellbeing | Wes knows he will always say he feels fine, so he agreed with his coach that his running log decides, not he: a week over the limit turns Saturday's long run into other exercise, without asking him. | Design review | Review requested<br>@Yeechin-is-here |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
 | 2026-12-17 06:47:50 | [#619](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/619) · Fill in a patient's crown cost letter when the insurer's estimate was made before her root canal<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/619/files) | Work &amp; business<br>Also: Money &amp; insurance, Health &amp; care | Corvane's estimate has the plan paying $645 toward Rosalind's crown and build-up. Three of Ximena's 46 letters count work not yet billed, and a root canal two days ago, still unbilled, uses up her yearly maximum. | Design review | Review requested<br>@TianyuCodings |  | [InsightProber](https://github.com/InsightProber) |  |
 | 2026-12-17 06:47:09 | [#618](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/618) · Handle an insurer's denial of a crown claim that the clinic filed with the wrong tooth<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/618/files) | Work &amp; business<br>Also: Money &amp; insurance, Health &amp; care | Corvane denied Walter's crown for the tooth on the claim, and Lorna's own steps check a denial against her day sheet first. The day sheet says tooth 19, so the claim is the clinic's to fix, not his bill. | Design review | Review requested<br>@TianyuCodings |  | [InsightProber](https://github.com/InsightProber) |  |
 | 2026-12-17 06:29:58 | [#617](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/617) · Audit an SFT data merge as submissions change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/617/files) | Learning &amp; research<br>Also: Work &amp; business | Alex can correct and coordinate internally, but cannot reuse snapshot-bound approvals, accept safety exceptions, or share restricted Work Agent examples. A late Search snapshot changes the right action while Alex is unavailable. | Design review | Review requested<br>@haolun-wu |  | [HypherX](https://github.com/HypherX) |  |
