@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**518 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**518 open non-draft proposals · 28 awaiting initial review · 5 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -249,10 +249,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**317 proposals.**
+**318 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 06:29:58 | [#617](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/617) · Audit an SFT data merge as submissions change<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/617/files) | Learning &amp; research<br>Also: Work &amp; business | Alex can correct and coordinate internally, but cannot reuse snapshot-bound approvals, accept safety exceptions, or share restricted Work Agent examples. A late Search snapshot changes the right action while Alex is unavailable. | Draft | Awaiting review |  | [HypherX](https://github.com/HypherX) |  |
 | 2026-12-17 05:45:01 | [#616](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/616) · Undo an assistant’s packing cuts while keeping the camper’s later choices<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/616/files) | Weather &amp; outdoors | Nina can adopt a deletion without touching her list. Her check mark at the end of a walk settles what she carried at the start, so the same missing chair can mean “leave it out” or “bring it back.” | Design review | Review requested<br>@Yeechin-is-here |  | [yffzhao](https://github.com/yffzhao) |  |
 | 2026-12-17 04:52:32 | [#615](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/615) · Rebook a quiet step-free reunion dinner after a bistro patio closure<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/615/files) | Food &amp; dining | After a patio closure, Prof. Chen's quiet-room need and 8:55 PM train, Anika's step-free limit, a $66 bakery receipt, and a $60 voucher eliminate four rooms, leaving only Saturday 5:30 PM in the Library Booth ($408 net). | Design review | Review requested<br>@Yeechin-is-here |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
 | 2026-12-17 04:50:22 | [#614](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/614) · Revise a household grocery and cleaning-refill order after adopting an indoor cat<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/614/files) | Shopping &amp; groceries | Gavin's new indoor cat, $24 prior outlay, expiring $15 credit, and Caleb's quiet January move rule out his old pine/eucalyptus list, 2-month bulk packs, and paid delivery, leaving only the $81 Friday cat-safe pickup. | Design review | Review requested<br>@haolun-wu |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
