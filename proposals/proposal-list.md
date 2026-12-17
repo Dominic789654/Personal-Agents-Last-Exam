@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**514 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**515 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -17,7 +17,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 6 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 12 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 10 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 11 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -249,10 +249,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**313 proposals.**
+**314 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 04:48:51 | [#613](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/613) · Rebook an island ceramic studio delivery trip after a ferry vessel swap<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/613/files) | Travel &amp; commuting | Clara's October roof-rack upfit (7'8"), prior grant claims ($105 left), and sister's Saturday appointment eliminate three tempting ferry rebookings, leaving only Saturday 12:35 PM via fee-free transfer #WSF-88412. | Design review | Review requested<br>@haolun-wu |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
 | 2026-12-16 21:29:40 | [#612](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/612) · Put fertility visits on a calendar the whole department reads<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/612/files) | Health &amp; care<br>Also: Work &amp; business | Nina's colleagues read her calendar to assign subs, so one title has to tell them something and hide something. Visits go on as “Appointment”, but the one during class must say “Sub needed”, and never why. | Changes requested | Changes requested (1) |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
 | 2026-12-16 16:38:53 | [#610](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/610) · Defer a dental implant crown after an unposted claim reduces the annual cap<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/610/files) | Health &amp; care<br>Also: Money &amp; insurance | Mateo's March benefit statement makes the $1,500 June 4 implant crown look affordable at $300, but an unposted April 19 trip urgent-care claim leaves only $874 available ($626 out of pocket), requiring deferral to July 14. | Changes requested | Changes requested (1) |  | [choiszt](https://github.com/choiszt) |  |
 | 2026-12-16 09:04:32 | [#609](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/609) · Does Rosa need the last matching ball of yarn for her sister’s cardigan?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/609/files) | Shopping &amp; groceries | The scale counts the yarn Rosa promised Kit. Whether his cuffs still need mending decides whether she should ask Jay for the last matching ball. | Changes requested | Changes requested (1) |  | [BochengYin](https://github.com/BochengYin) |  |
