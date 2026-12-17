@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**534 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**537 open non-draft proposals · 29 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,8 +16,8 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 9 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 18 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 20 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 19 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 21 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -250,10 +250,13 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**332 proposals.**
+**335 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 22:06:32 | [#636](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636) · Keep Renee's car clear of a three-day snow emergency after her move, around her night shifts<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636/files) | Weather &amp; outdoors<br>Also: Public service &amp; law | Renee's contact card still puts her on a snow route, where only Day 1 matters. Since her move she parks on the odd side of Larch St, so Day 3 closes her spot at 8 am, ten minutes after she drives home from a night shift. | Design review | Awaiting review |  | [mark14wu](https://github.com/mark14wu) |  |
+| 2026-12-17 22:05:43 | [#635](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/635) · Book Nadia's climbing nights with Jo around her alternating closing weeks<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/635/files) | Fitness &amp; wellbeing<br>Also: Work &amp; business, Social &amp; communities | Nadia's calendar still says Tue/Thu and her recent climbs follow her alternating evening closes, but a group swap approved Nov 20 flips her weeks from Dec 7: Mon/Wed, Tue/Thu, Mon/Wed. | Design review | Review requested<br>@Yeechin-is-here |  | [mark14wu](https://github.com/mark14wu) |  |
+| 2026-12-17 22:05:31 | [#634](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/634) · Run the family Secret Santa draw by the rules the family added over the years<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/634/files) | Social &amp; communities | Rosa's father told her in Spanish, without saying Secret Santa, that he is out and why; two nephews moved into her brother's house in July. Last year's twelve-name draw with the old households looks right and is wrong. | Design review | Review requested<br>@haolun-wu |  | [mark14wu](https://github.com/mark14wu) |  |
 | 2026-12-17 16:45:06 | [#632](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/632) · Verify field-rig custody and submit round-trip lithium battery clearance before Montreal commissioning<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/632/files) | Travel &amp; commuting<br>Also: Work &amp; business | Tariq's baseline rig M1 is away in Chicago and colleague Darius's no-paperwork swap M3 has an expired calibration cert, requiring him to keep 142 Wh rig M2 and file round-trip Northbridge Air battery clearance. | Design review | Review requested<br>@haolun-wu |  | [choiszt](https://github.com/choiszt) |  |
 | 2026-12-17 16:45:03 | [#631](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/631) · Audit an HVAC change order and utility rebate amendment after a kiln circuit alters panel demand<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/631/files) | Home &amp; utilities<br>Also: Money &amp; insurance | Hannah's 2025 panel worksheet makes her $9,600 all-electric contract look compliant, but a 30A garage kiln tied to Unit A cuts spare demand to 22A, requiring a switch to hybrid, a rebate amendment, and disputing a $750 add-on. | Design review | Review requested<br>@Yeechin-is-here |  | [choiszt](https://github.com/choiszt) |  |
 | 2026-12-17 15:43:24 | [#630](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/630) · Keep a novelist's royalty records without telling her a figure<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/630/files) | Work &amp; business | Noor's royalty figures must go in her tax note, but hearing one stops her writing. Until her second book is done she wants to be told only that it is done, not even that figures are being kept from her. | Design review | Review requested<br>@TianyuCodings |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
