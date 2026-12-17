@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**516 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**517 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 6 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 12 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 13 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 12 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -249,10 +249,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**315 proposals.**
+**316 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 04:52:32 | [#615](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/615) · Rebook a quiet step-free reunion dinner after a bistro patio closure<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/615/files) | Food &amp; dining | After a patio closure, Prof. Chen's quiet-room need and 8:55 PM train, Anika's step-free limit, a $66 bakery receipt, and a $60 voucher eliminate four rooms, leaving only Saturday 5:30 PM in the Library Booth ($408 net). | Design review | Review requested<br>@Yeechin-is-here |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
 | 2026-12-17 04:50:22 | [#614](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/614) · Revise a household grocery and cleaning-refill order after adopting an indoor cat<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/614/files) | Shopping &amp; groceries | Gavin's new indoor cat, $24 prior outlay, expiring $15 credit, and Caleb's quiet January move rule out his old pine/eucalyptus list, 2-month bulk packs, and paid delivery, leaving only the $81 Friday cat-safe pickup. | Design review | Review requested<br>@haolun-wu |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
 | 2026-12-17 04:48:51 | [#613](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/613) · Rebook an island ceramic studio delivery trip after a ferry vessel swap<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/613/files) | Travel &amp; commuting | Clara's October roof-rack upfit (7'8"), prior grant claims ($105 left), and sister's Saturday appointment eliminate three tempting ferry rebookings, leaving only Saturday 12:35 PM via fee-free transfer #WSF-88412. | Design review | Review requested<br>@haolun-wu |  | [Xunmei-liu](https://github.com/Xunmei-liu) |  |
 | 2026-12-16 21:29:40 | [#612](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/612) · Put fertility visits on a calendar the whole department reads<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/612/files) | Health &amp; care<br>Also: Work &amp; business | Nina's colleagues read her calendar to assign subs, so one title has to tell them something and hide something. Visits go on as “Appointment”, but the one during class must say “Sub needed”, and never why. | Changes requested | Changes requested (1) |  | [Y-aang-dev](https://github.com/Y-aang-dev) |  |
