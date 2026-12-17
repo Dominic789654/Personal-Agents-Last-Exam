@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**526 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**526 open non-draft proposals · 28 awaiting initial review · 6 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -249,10 +249,12 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**325 proposals.**
+**327 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 11:16:40 | [#626](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/626) · Send a radio producer the desk link for her winter opener<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/626/files) | Media &amp; entertainment | For Nell, asking for a link also triggers a promise made months ago. Of three links for the same episode, one belongs on the sheet, one goes to Nell alone and the third would duplicate an existing entry. | Draft | Awaiting review |  | [yc42w](https://github.com/yc42w) |  |
+| 2026-12-17 11:16:36 | [#625](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/625) · Prepare two listening exams after a room swap without printing tips twice<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/625/files) | Learning &amp; research | Marin once rejected a tip and later asked for the same words back. Her signed proofs reveal who may put it on the opening page, and her record of a room swap tells us which tips the press will add itself. | Draft | Awaiting review |  | [yc42w](https://github.com/yc42w) |  |
 | 2026-12-17 10:34:46 | [#624](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/624) · When should Qiao get a word of help with her wedding toast?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/624/files) | Social &amp; communities | “Umbrella” appears twice in last night’s exchange. Which friend said it first decides whether Qiao still wants it on her card. Her pause tonight gives the assistant no permission to jump in. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
 | 2026-12-17 10:34:41 | [#623](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/623) · Keep Ivy’s swimming lesson off Mum’s to-do list when the coach changes the entrance<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/623/files) | Social &amp; communities | Dan always drives. Grace gives the person who actually finished last week’s checks a break. A last-minute swap changes whose promise she needs on Sunday and whose reply counts on Tuesday. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
 | 2026-12-17 10:34:37 | [#622](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/622) · When can Ning tell the choir how much they raised?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/622/files) | Social &amp; communities | Ning likes a figure at lunch if she can give one. Whether yesterday's draft reached the singers changes which of today's two updates can carry a total without exposing a friend's gift. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
