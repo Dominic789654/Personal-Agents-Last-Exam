@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**528 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**529 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 8 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 16 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 17 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 18 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -249,10 +249,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**327 proposals.**
+**328 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 15:36:38 | [#627](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/627) · Install a pre-trip update without breaking Daniel’s photo backup<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/627/files) | Home &amp; utilities<br>Also: Travel &amp; commuting | Daniel lost three nights of photo backups after the last update. Tonight the mini can restart cleanly while its backup is broken again, and he leaves before dawn. | Design review | Review requested<br>@Yeechin-is-here |  | [yc42w](https://github.com/yc42w) |  |
 | 2026-12-17 11:16:40 | [#626](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/626) · Send a radio producer the desk link for her winter opener<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/626/files) | Media &amp; entertainment | For Nell, asking for a link also triggers a promise made months ago. Of three links for the same episode, one belongs on the sheet, one goes to Nell alone and the third would duplicate an existing entry. | Design review | Review requested<br>@haolun-wu |  | [yc42w](https://github.com/yc42w) |  |
 | 2026-12-17 11:16:36 | [#625](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/625) · Prepare two listening exams after a room swap without printing tips twice<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/625/files) | Learning &amp; research | Marin once rejected a tip and later asked for the same words back. Her signed proofs reveal who may put it on the opening page, and her record of a room swap tells us which tips the press will add itself. | Design review | Review requested<br>@haolun-wu |  | [yc42w](https://github.com/yc42w) |  |
 | 2026-12-17 10:34:46 | [#624](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/624) · When should Qiao get a word of help with her wedding toast?<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/624/files) | Social &amp; communities | “Umbrella” appears twice in last night’s exchange. Which friend said it first decides whether Qiao still wants it on her card. Her pause tonight gives the assistant no permission to jump in. | Design review | Review requested<br>@haolun-wu |  | [BochengYin](https://github.com/BochengYin) |  |
