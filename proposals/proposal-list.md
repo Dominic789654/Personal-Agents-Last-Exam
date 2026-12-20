@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**539 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
+**542 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -16,7 +16,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 3 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 12 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 15 |
 | Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 11 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
@@ -250,10 +250,13 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**337 proposals.**
+**340 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-20 07:18:18 | [#641](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/641) · Get the AC fixed the family's way and move a heat-sensitive father for the night when the repair slips<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/641/files) | Home &amp; utilities<br>Also: Health &amp; care | The covered, cheaper warranty repair is wrong for Teo after July 2025, and a repair that slips past today means his father must sleep elsewhere, at the relative the family plan names for that night. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
+| 2026-12-20 07:18:16 | [#640](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/640) · Amend a food truck's split catering order when the christening headcount grows overnight<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/640/files) | Food &amp; dining<br>Also: Work &amp; business | Hana's catering never goes to her weekly supplier and her cheese comes only from a deli, rules buried in old chats; the christening must be split three ways by her own math and re-sized when the headcount jumps overnight. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
+| 2026-12-20 07:18:08 | [#639](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/639) · Call off a grandson's ice-fishing morning when the only spot that meets his grandfather's own ice count closes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/639/files) | Weather &amp; outdoors<br>Also: Social &amp; communities | Which lake is safe for Toby depends on Desmond's own ice count, a promise to his daughter and a lake he refuses, spread over two years; when the only qualifying spot closes, the trip must be called off. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
 | 2026-12-20 00:30:11 | [#638](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/638) · Build a listening drill that defeats Emilia’s own guessing habit<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/638/files) | Learning &amp; research | Emilia thinks she recognizes Ava’s voice. With the last word muted, she repeats the same guess whenever the opening and speed match, even as the speaker changes. | Changes requested | Changes requested (1) |  | [yffzhao](https://github.com/yffzhao) |  |
 | 2026-12-19 23:58:49 | [#637](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/637) · Keep three Room B handoffs moving under three different permission agreements<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/637/files) | Work &amp; business | Cy’s hands appear in the silent loop, yet Cy can hold up the audio instead. Maya knows why from two shows where Cy made opposite choices. | Design review | Review requested<br>@TianyuCodings |  | [yffzhao](https://github.com/yffzhao) |  |
 | 2026-12-17 22:06:32 | [#636](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636) · Keep Renee's car clear of a three-day snow emergency after her move, around her night shifts<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636/files) | Weather &amp; outdoors<br>Also: Public service &amp; law | Renee's contact card still puts her on a snow route, where only Day 1 matters. Since her move she parks on the odd side of Larch St, so Day 3 closes her spot at 8 am, ten minutes after she drives home from a night shift. | Changes requested | Changes requested (1) |  | [mark14wu](https://github.com/mark14wu) |  |
