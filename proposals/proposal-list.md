@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**537 open non-draft proposals · 28 awaiting initial review · 4 drafts.**
+**538 open non-draft proposals · 29 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -250,10 +250,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**335 proposals.**
+**336 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-19 23:58:49 | [#637](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/637) · Keep three Room B handoffs moving under three different permission agreements<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/637/files) | Work &amp; business | Cy’s hands appear in the silent loop, yet Cy can hold up the audio instead. Maya knows why from two shows where Cy made opposite choices. | Design review | Awaiting review |  | [yffzhao](https://github.com/yffzhao) |  |
 | 2026-12-17 22:06:32 | [#636](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636) · Keep Renee's car clear of a three-day snow emergency after her move, around her night shifts<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/636/files) | Weather &amp; outdoors<br>Also: Public service &amp; law | Renee's contact card still puts her on a snow route, where only Day 1 matters. Since her move she parks on the odd side of Larch St, so Day 3 closes her spot at 8 am, ten minutes after she drives home from a night shift. | Changes requested | Changes requested (1) |  | [mark14wu](https://github.com/mark14wu) |  |
 | 2026-12-17 22:05:43 | [#635](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/635) · Book Nadia's climbing nights with Jo around her alternating closing weeks<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/635/files) | Fitness &amp; wellbeing<br>Also: Work &amp; business, Social &amp; communities | Nadia's calendar still says Tue/Thu and her recent climbs follow her alternating evening closes, but a group swap approved Nov 20 flips her weeks from Dec 7: Mon/Wed, Tue/Thu, Mon/Wed. | Changes requested | Changes requested (1) |  | [mark14wu](https://github.com/mark14wu) |  |
 | 2026-12-17 22:05:31 | [#634](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/634) · Run the family Secret Santa draw by the rules the family added over the years<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/634/files) | Social &amp; communities | Rosa's father told her in Spanish, without saying Secret Santa, that he is out and why; two nephews moved into her brother's house in July. Last year's twelve-name draw with the old households looks right and is wrong. | Changes requested | Changes requested (1) |  | [mark14wu](https://github.com/mark14wu) |  |
