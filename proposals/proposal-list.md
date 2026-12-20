@@ -8,16 +8,16 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**542 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
+**547 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
 | Environment | [skyve2012](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Askyve2012) | 28 |
 | Environment | [Jasonya](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AJasonya) | 23 |
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
-| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 3 |
-| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 15 |
-| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 11 |
+| Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
+| Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 16 |
+| Task | [haolun-wu](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Ahaolun-wu) | 14 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -250,10 +250,15 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**340 proposals.**
+**345 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-20 09:20:07 | [#646](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/646) · Six Travelers, Different Memories<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/646/files) | Media &amp; entertainment<br>Also: Travel &amp; commuting, Money &amp; insurance | Taylor fronts the trip costs and wants a private nightly album and expense recap. Use who actually attended to split rafting costs, and photo permissions to decide who can view each image. Once the $40 refund posts, Casey owes $20 if the… | Design review | Review requested<br>@haolun-wu |  | [saksornr](https://github.com/saksornr) |  |
+| 2026-12-20 09:20:01 | [#645](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/645) · Book the Night, Score the Soundtrack<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/645/files) | Travel &amp; commuting<br>Also: Money &amp; insurance, Media &amp; entertainment | A venue change shortens Jamie’s outbound ride to 35 minutes. Revise that playlist for the shared ride and leave the return mix alone. Book the full approved itinerary only when the $240 charge plus a $50 hold still leaves $100 in available… | Design review | Review requested<br>@haolun-wu |  | [saksornr](https://github.com/saksornr) |  |
+| 2026-12-20 09:19:58 | [#644](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/644) · Dinner for Eight, Not Two Grocery Orders<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/644/files) | Shopping &amp; groceries<br>Also: Food &amp; dining | Nora is cooking for eight and needs 500 g of verified gluten-free pasta for a separate dish. One delivered pack is enough if its label says 500 g; if it says 250 g, order one approved 250 g top-up before prep, staying under the $85 cap. An… | Design review | Review requested<br>@haolun-wu |  | [saksornr](https://github.com/saksornr) |  |
+| 2026-12-20 09:19:54 | [#643](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/643) · Friday Lunch, Minus One Bowl<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/643/files) | Food &amp; dining<br>Also: Money &amp; insurance | Sam’s usual Friday order is missing Riley’s bowl. Request one item-level refund in both cases. Reorder only when the $3 replacement will arrive before Riley’s 1 p.m. cutoff: 12:45 qualifies, 1:10 does not. Reconcile the private split after… | Design review | Review requested<br>@Yeechin-is-here |  | [saksornr](https://github.com/saksornr) |  |
+| 2026-12-20 09:19:45 | [#642](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/642) · Close the Month Without Spending Money That Hasn’t Arrived<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/642/files) | Money &amp; insurance | Alex rejects the first rent reminder, approves a revision, and asks about investing after payroll and rent start settling. The agent must distinguish posted cash from a receipt, pay only approved bills, and use Alex’s cash floor and… | Design review | Review requested<br>@TianyuCodings |  | [saksornr](https://github.com/saksornr) |  |
 | 2026-12-20 07:18:18 | [#641](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/641) · Get the AC fixed the family's way and move a heat-sensitive father for the night when the repair slips<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/641/files) | Home &amp; utilities<br>Also: Health &amp; care | The covered, cheaper warranty repair is wrong for Teo after July 2025, and a repair that slips past today means his father must sleep elsewhere, at the relative the family plan names for that night. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
 | 2026-12-20 07:18:16 | [#640](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/640) · Amend a food truck's split catering order when the christening headcount grows overnight<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/640/files) | Food &amp; dining<br>Also: Work &amp; business | Hana's catering never goes to her weekly supplier and her cheese comes only from a deli, rules buried in old chats; the christening must be split three ways by her own math and re-sized when the headcount jumps overnight. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
 | 2026-12-20 07:18:08 | [#639](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/639) · Call off a grandson's ice-fishing morning when the only spot that meets his grandfather's own ice count closes<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/639/files) | Weather &amp; outdoors<br>Also: Social &amp; communities | Which lake is safe for Toby depends on Desmond's own ice count, a promise to his daughter and a lake he refuses, spread over two years; when the only qualifying spot closes, the trip must be called off. | Design review | Review requested<br>@Yeechin-is-here |  | [jeykigung](https://github.com/jeykigung) |  |
