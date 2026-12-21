@@ -8,7 +8,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 
 ## Reviewer distribution
 
-**546 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
+**547 open non-draft proposals · 27 awaiting initial review · 4 drafts.**
 
 | Track | Reviewer | Pending review requests |
 | :--- | :--- | ---: |
@@ -17,7 +17,7 @@ Automatically synchronized from proposal PRs, their proposal files, reviews and 
 | Environment | [Chenngzz](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AChenngzz) | 40 |
 | Task | [TianyuCodings](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3ATianyuCodings) | 4 |
 | Task | [Yeechin-is-here](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3AYeechin-is-here) | 15 |
-| Task | [linfeng-du](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Alinfeng-du) | 157 |
+| Task | [linfeng-du](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pulls?q=is%3Apr%20is%3Aopen%20review-requested%3Alinfeng-du) | 158 |
 
 Counts show pending requests, not accepted contributions or lifetime review totals. Submitted reviews leave the pending queue; multiple reviewers on one PR count separately.
 
@@ -250,10 +250,11 @@ New proposals follow the [domain and author routing policy](https://github.com/M
 
 ## 🧪 Task Track
 
-**345 proposals.**
+**346 proposals.**
 
 | Submitted (UTC) | PR / task title | Primary domain | Personalization insight | Progress | Review / reviewer | Environment v1 deadline (UTC) | Author | Merged (UTC) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-21 02:59:27 | [#648](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/648) · Send the chess team's board order when the calendar names the wrong driver<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/648/files) | Games &amp; play<br>Also: Social &amp; communities | Marta promised White to whoever drove to the last away match, when ratings allow. Her calendar names Omar, but Priya took over by text that evening, so the usual rating order breaks the promise. | Design review | Review requested<br>@linfeng-du |  | [wyc0807](https://github.com/wyc0807) |  |
 | 2026-12-20 09:20:07 | [#646](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/646) · Six Travelers, Different Memories<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/646/files) | Media &amp; entertainment<br>Also: Travel &amp; commuting, Money &amp; insurance | Taylor fronts the trip costs and wants a private nightly album and expense recap. Use who actually attended to split rafting costs, and photo permissions to decide who can view each image. Once the $40 refund posts, Casey owes $20 if the… | Design review | Review requested<br>@haolun-wu, @linfeng-du |  | [saksornr](https://github.com/saksornr) |  |
 | 2026-12-20 09:20:01 | [#645](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/645) · Book the Night, Score the Soundtrack<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/645/files) | Travel &amp; commuting<br>Also: Money &amp; insurance, Media &amp; entertainment | A venue change shortens Jamie’s outbound ride to 35 minutes. Revise that playlist for the shared ride and leave the return mix alone. Book the full approved itinerary only when the $240 charge plus a $50 hold still leaves $100 in available… | Design review | Review requested<br>@haolun-wu, @linfeng-du |  | [saksornr](https://github.com/saksornr) |  |
 | 2026-12-20 09:19:58 | [#644](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/644) · Dinner for Eight, Not Two Grocery Orders<br>[View changes](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/644/files) | Shopping &amp; groceries<br>Also: Food &amp; dining | Nora is cooking for eight and needs 500 g of verified gluten-free pasta for a separate dish. One delivered pack is enough if its label says 500 g; if it says 250 g, order one approved 250 g top-up before prep, staying under the $85 cap. An… | Design review | Review requested<br>@haolun-wu, @linfeng-du |  | [saksornr](https://github.com/saksornr) |  |
