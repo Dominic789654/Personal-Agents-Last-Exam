@@ -1,0 +1,1745 @@
+{
+  "schema_version": "pale.asset-catalog.v1",
+  "catalog_id": "patentdesk-assets",
+  "app_id": "patentdesk",
+  "dataset_ref": "dataset.json",
+  "assets": [
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "web-path",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "web-path"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/web-path.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "authored"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "Optical gate and supply roll feedback circuit"
+      },
+      "media": {
+        "image": {
+          "width": 1400,
+          "height": 800
+        }
+      },
+      "integrity": {
+        "bytes": 9856,
+        "sha256": "6e2aa84b3b2cfa4d9ef013e6a5d3d7e4d0feed7a8cb21403ce94adf6a2638611"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-01",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-01"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-01.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 1 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 20303,
+        "sha256": "cc18ab01506ee39cf9750efd0a30d0ac12b0056d8c5695d357c7e01206b05d4d"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-02",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-02"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-02.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 2 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 16444,
+        "sha256": "fa4881ea74be8ab4668c429cc51107c54a332b154aba21f712d7de170c5145ad"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-03",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-03"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-03.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 3 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 20789,
+        "sha256": "a0ab3d4d3a72d8ca59277b519202aff510601490863fc7a2cc2942f7892fe89c"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-04",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-04"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-04.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 4 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 23657,
+        "sha256": "a23d2334c0a88633ba1ea790760c2760986b08568de991b8890b8d59468f9e5d"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-05",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-05"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-05.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 5 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 21990,
+        "sha256": "c5b3d0cfeed73a2eb4c3bd76b909576731ce43e17aad72e2d6ee60ec7be9005b"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-06",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-06"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-06.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 6 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 20041,
+        "sha256": "16eba6eb62033a5fe7efa75e21042f072e3c699bf864f4d71aac1dc3f7ae5799"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-07",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-07"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-07.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 7 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 23947,
+        "sha256": "06dcb31b30c09aff8719b978686ab208b950f6b09aae5efd0ca06a1eda0d7533"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-08",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-08"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-08.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 8 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 27275,
+        "sha256": "e930c2f4a009301c6b2a7b3e3bbe01bedca288f5a860d87e031572f236587597"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-09",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-09"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-09.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 9 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 22125,
+        "sha256": "3cfc08e4e1b76d65d2c201a3a3d19581d91753c964f61ff559e21ba7c4d33100"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-10",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-10"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-10.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 10 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 25842,
+        "sha256": "c1647390788e078ba33ab559952611311f9081698b5123abf5db7610b85602a6"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-11",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-11"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-11.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 11 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 21904,
+        "sha256": "c6932dcfd83fa7b252a354ad333d1fbfb5805c57f5f7104345676a968796919c"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-12",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-12"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-12.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 12 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 23745,
+        "sha256": "37f41714ab8b27e338a3a74ee108c31d6c383b664de07c26944d7ce6d02d7b82"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-13",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-13"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-13.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 13 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 17953,
+        "sha256": "0f64f861ddb17834015271ebce530dca7c759ef5a159b9c70441b0cc7be474a0"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-14",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-14"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-14.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 14 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 22481,
+        "sha256": "6dab378dde599ae26437d90f7ab7d104a49ad749262b48ac063b5aa43a33e20c"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-15",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-15"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-15.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 15 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 26193,
+        "sha256": "3fe59be0e54e63bc9aa5f8f20eb4cc6080bb2d7f18651b2864d4e7b2ab64eb58"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-16",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-16"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-16.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 16 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 24926,
+        "sha256": "09409097b57a3e244827e090a76dba31d12f08f821e0d94c55a09ff1c4b1a9a8"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-17",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-17"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-17.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 17 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 20000,
+        "sha256": "cfee998d16cae734571a231b76acc17856d4e173e75448afdf5c802d392ab9d7"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-18",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-18"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-18.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 18 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 24500,
+        "sha256": "b0ceb99db859b920734fa042825f7c22437e7ecf7429ecb9f2b37f3fd7af65de"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-19",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-19"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-19.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 19 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 23792,
+        "sha256": "af9c3d0fe9970ef06c34a10c07f98ec378eb952896dcef9f2d9760df40ee1de1"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-20",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-20"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-20.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 20 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 26549,
+        "sha256": "ce8f5684c21c632176c43b86b316cef3bac53b25d968a3a5ddcc0a68c1e3b123"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-21",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-21"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-21.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 21 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 18461,
+        "sha256": "290d73a726663cb5f010a529d7692e99c06a09e596b412b8aff32bc3f70489f1"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-22",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-22"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-22.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 22 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 17788,
+        "sha256": "a8bfc9eef0ea41ff51642f6c7003544ef9a20ff474c12e8397e82dccf42b007b"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-23",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-23"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-23.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 23 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 32892,
+        "sha256": "9bbeb05a2202d0f10add6356f84ddba698b90113260fbaf905481f85a5ac7cd4"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-24",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-24"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-24.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 24 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 21721,
+        "sha256": "08a86fce55e3575ea3b392189b219becc64bb988e434593f5203b825393d9ea6"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-25",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-25"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-25.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 25 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 22268,
+        "sha256": "b5fda3e7fd35f10719c92f7b94eaf28447f55f3e26fbd1fa25a74a2fbe622065"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-26",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-26"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-26.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 26 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 18404,
+        "sha256": "aeaed35cf7dc838fa87f4ef12b3d273608acd6a6739285916afbb6c09aae79d3"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-27",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-27"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-27.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 27 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 22891,
+        "sha256": "23a0252cac1ce58ef98cb3b1a52f8fd7422e80e4ff0dcd309a69749d5dd5476e"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-28",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-28"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-28.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 28 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 17658,
+        "sha256": "ad098a4ecf66281ef3f9d40c14a5fd2eceea4141b01bfc2278e94136a4017e7d"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-29",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-29"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-29.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 29 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 17291,
+        "sha256": "6a49b76fb9370cd3aed907eac4b3e07a9c0eeabaaa6a58965917fc825b13d88b"
+      },
+      "extensions": []
+    },
+    {
+      "schema_version": "pale.asset-descriptor.v1",
+      "asset_id": "sheet-30",
+      "scope": {
+        "level": "package",
+        "app_id": "patentdesk"
+      },
+      "roles": [
+        "content.inline"
+      ],
+      "subjects": [
+        {
+          "app_id": "patentdesk",
+          "account_id": "acct_inventor_01",
+          "object_type": "figure_sheet",
+          "object_id": "sheet-30"
+        }
+      ],
+      "mime_type": "image/png",
+      "availability": {
+        "status": "ready"
+      },
+      "storage": {
+        "adapter": "storage.file",
+        "path": "assets/sheet-30.png",
+        "packaging": "bundled"
+      },
+      "provenance": {
+        "dataset_id": "patentdesk",
+        "source_ids": [
+          "uspto"
+        ]
+      },
+      "publication": "public",
+      "access": {
+        "audience": [
+          "agent",
+          "reviewer"
+        ],
+        "rule": "parent_object"
+      },
+      "presentation": {
+        "alt_text": "US patent drawings, sheet 30 of 30, in reading order"
+      },
+      "media": {
+        "image": {
+          "width": 1020,
+          "height": 1020
+        }
+      },
+      "integrity": {
+        "bytes": 16342,
+        "sha256": "6047bcad9264c09b74b84df548a33781d9454c0aa432b7d3a0a7284a7fcf8265"
+      },
+      "extensions": []
+    }
+  ],
+  "extensions": []
+}

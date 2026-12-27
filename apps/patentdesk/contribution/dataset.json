@@ -1,0 +1,91 @@
+{
+  "schema_version": "pale.dataset.v1",
+  "dataset_id": "patentdesk",
+  "version": "1.1.0",
+  "description": "Default smoke fixture has 7 cases. Full seed has 270 public and 5 synthetic cases plus 153 linked documents. Both bind 31 figure sheets.",
+  "record_source_ids": [
+    "authored",
+    "US465588A",
+    "US10000000B2",
+    "uspto",
+    "prior-art-bench"
+  ],
+  "sources": [
+    {
+      "source_id": "authored",
+      "kind": "synthetic",
+      "description": "Original private docket, summaries, examiner scenarios and line art.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "manual",
+        "tool": "PALE fixture authoring",
+        "tool_version": "1.1.0",
+        "seed": null,
+        "parameters": {}
+      }
+    },
+    {
+      "source_id": "US465588A",
+      "kind": "reused",
+      "description": "US grant bibliographic facts and selected evidence via Google Patents.",
+      "uri": "urn:patent:US:465588A",
+      "license": "Public patent record. No MIT relicensing of source materials.",
+      "usage": "review_required",
+      "collection": null,
+      "generation": null
+    },
+    {
+      "source_id": "US10000000B2",
+      "kind": "reused",
+      "description": "US grant bibliographic facts and selected evidence via Google Patents.",
+      "uri": "urn:patent:US:10000000B2",
+      "license": "Public patent record. No MIT relicensing of source materials.",
+      "usage": "review_required",
+      "collection": null,
+      "generation": null
+    },
+    {
+      "source_id": "uspto",
+      "kind": "reused",
+      "description": "US publications, transactions and drawings via Google Patents and USPTO.",
+      "uri": "https://patents.google.com/",
+      "license": "Public patent materials retain original rights.",
+      "usage": "review_required",
+      "generation": null,
+      "collection": null
+    },
+    {
+      "source_id": "prior-art-bench",
+      "kind": "reused",
+      "description": "Patent Mechanics Prior-Art Bench v1. Published claims, first-action labels and selected family representative excerpts.",
+      "uri": "https://huggingface.co/datasets/patentmechanics/prior-art-bench-v1/tree/856ada40cd3db8b32ce35a5f9900d79d6b12f6ca",
+      "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ for dataset. Original text retains its status.",
+      "usage": "review_required",
+      "generation": null,
+      "collection": null
+    }
+  ],
+  "transformations": [
+    "Core counts case and sheet parent objects in the default fixture.",
+    "Full seed SHA-256 0c7dbc7d7aeceb7312d357662e24397b17499e62faeec5f642a1596c42fc8b5e",
+    "Screened publication text, cited passages and drawing assets for statutory notices under 37 CFR 1.71(d)/(e) and 1.84(s). See fixtures/corpus-manifest.json for hashes, exclusions and crops.",
+    "Normalized whitespace and dates. Mapped X/Y labels to 102/103 and selected overlapping excerpts. No examiner letters. Human review pending."
+  ],
+  "expected_counts": {
+    "records": 38,
+    "assets": 31
+  },
+  "quality_policy": {
+    "duplicate_records": "reject",
+    "duplicate_assets": "reject",
+    "missing_assets": "allow_declared"
+  },
+  "review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Automated checks do not replace human review of realism, variation and reuse permissions."
+  }
+}

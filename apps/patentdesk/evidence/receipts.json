@@ -1,0 +1,5828 @@
+{
+  "captured": "2026-12-27T16:02:06.582Z",
+  "run": "docket",
+  "profile": "sandbox",
+  "account": "acct_inventor_01",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "node": "v22.22.2",
+  "host": "1.6.0",
+  "playwright": "1.56.1",
+  "browser": "159.0.8154.113",
+  "errors": [
+    {
+      "app": "patentdesk",
+      "path": "/api/call",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "app": "mail",
+      "path": "/favicon.ico",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "log": [
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.load_seed",
+      "args": {
+        "expected_version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "data": {
+          "file": "fixtures/seed-full.json",
+          "sha256": "0c7dbc7d7aeceb7312d357662e24397b17499e62faeec5f642a1596c42fc8b5e"
+        },
+        "virtual_now": "2026-12-31T12:00:00-05:00"
+      },
+      "result": {
+        "status": "ready",
+        "loaded": 306,
+        "quality": {
+          "automated_pass": true,
+          "submission_ready": false,
+          "counts": {
+            "records": 306,
+            "assets": 31,
+            "ready_assets": 31,
+            "declared_missing": 0,
+            "total_bytes": 670028
+          }
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.search",
+      "args": {
+        "offset": 0,
+        "limit": 25
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "total": 275
+      }
+    },
+    {
+      "via": "web/HTTP",
+      "request": {
+        "name": "env.snapshot",
+        "arguments": {}
+      },
+      "status": 403,
+      "reason": {
+        "error": "Business operation not permitted"
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.search",
+      "args": {
+        "offset": 0,
+        "limit": 25
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "total": 275
+      }
+    },
+    {
+      "frame": "01-filter.png",
+      "route": "/search",
+      "sha256": "f4dd736a5e0a931d530b7a6f5b59562ca2eb5ab0d65a8715994912b5965ae04a"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.search",
+      "args": {
+        "cpc": "G06",
+        "assignee": "Samsung Electronics",
+        "date_field": "publication_date",
+        "offset": 0,
+        "limit": 25
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "total": 3,
+        "items": [
+          {
+            "id": "US11416148B2"
+          },
+          {
+            "id": "US20240354448A1"
+          },
+          {
+            "id": "US20250117894A1"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.patent.search",
+      "args": {
+        "cpc": "G06",
+        "assignee": "Samsung Electronics"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "total": 3,
+        "items": [
+          {
+            "id": "US11416148B2"
+          },
+          {
+            "id": "US20240354448A1"
+          },
+          {
+            "id": "US20250117894A1"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "01-cards.png",
+      "route": "/search",
+      "sha256": "f95d2e7aef60351ee6fd441b14ee3d56f38076d34837626e3072ac9f111b2aa4"
+    },
+    {
+      "frame": "01-results.png",
+      "route": "/search",
+      "sha256": "43622fa65646a63d52b3b262789ef8a2a3f213b70cb55e0de2626b185260c775"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "US20240354448A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "patent": {
+          "id": "US20240354448A1",
+          "drawings": [
+            {
+              "asset_id": "sheet-18",
+              "crop": [
+                340,
+                0,
+                340,
+                340
+              ],
+              "figure_number": "US20240354448A1-20241024-D00000",
+              "source_page": 1
+            }
+          ],
+          "claim_version": 1,
+          "history_count": 19
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {
+        "patent_id": "US20240354448A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "OA-18390736",
+            "status": "responded"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "US20240354448A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "patent": {
+          "id": "US20240354448A1",
+          "drawings": [
+            {
+              "asset_id": "sheet-18",
+              "crop": [
+                340,
+                0,
+                340,
+                340
+              ],
+              "figure_number": "US20240354448A1-20241024-D00000",
+              "source_page": 1
+            }
+          ],
+          "claim_version": 1,
+          "history_count": 19
+        }
+      }
+    },
+    {
+      "frame": "02-detail.png",
+      "route": "/patents/US20240354448A1",
+      "sha256": "9c3069fee3b67734eb3806ab502acfedbc20560147fc27eb368e141ffe074709"
+    },
+    {
+      "frame": "02-drawing.png",
+      "route": "/patents/US20240354448A1",
+      "sha256": "a3f7af161f42020c0527bf854652667e85f18feb9ee2b746a257b34b4566740f"
+    },
+    {
+      "frame": "02-claims.png",
+      "route": "/patents/US20240354448A1",
+      "sha256": "549ecb27b352a516c29678fc136a1a06f2063b02a59c7e034b51150617b4b6e9"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "US20240354448A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "patent": {
+          "id": "US20240354448A1",
+          "drawings": [
+            {
+              "asset_id": "sheet-18",
+              "crop": [
+                340,
+                0,
+                340,
+                340
+              ],
+              "figure_number": "US20240354448A1-20241024-D00000",
+              "source_page": 1
+            }
+          ],
+          "claim_version": 1,
+          "history_count": 19
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {
+        "patent_id": "US20240354448A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "OA-18390736",
+            "status": "responded"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "02-history.png",
+      "route": "/patents/US20240354448A1/history",
+      "sha256": "24a1472fab849e38944b1aafb9347982bdf13496584c1717e954de3ba264fc91"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-18390736"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-18390736",
+          "status": "responded",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "affected_claims": [
+                1
+              ],
+              "statutory_ground": "35 U.S.C. 102",
+              "examiner_text": "oa_X family 7217960. Derived mapping, no examiner quotation.",
+              "cited_references": [
+                {
+                  "reference_id": "C-18390736-1",
+                  "cited_patent_id": "US11088845B2",
+                  "publication_number": "US11088845B2",
+                  "pinpoint": "Prior-Art Bench ¶21",
+                  "excerpt": "In some data storage systems, a portion of non-volatile memory may be configured as a Replay Protected Memory Block (RPMB) so that data stored in the RPMB is protected from unauthorized changes and can be read with a high degree of confidence that it is authentic. In an example, separate read and write keys are used to separately authenticate write access and read access (e.g. by different entities). This allows write access"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {
+        "oa_id": "OA-18390736"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "items": []
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-18390736"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-18390736",
+          "status": "responded",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "affected_claims": [
+                1
+              ],
+              "statutory_ground": "35 U.S.C. 102",
+              "examiner_text": "oa_X family 7217960. Derived mapping, no examiner quotation.",
+              "cited_references": [
+                {
+                  "reference_id": "C-18390736-1",
+                  "cited_patent_id": "US11088845B2",
+                  "publication_number": "US11088845B2",
+                  "pinpoint": "Prior-Art Bench ¶21",
+                  "excerpt": "In some data storage systems, a portion of non-volatile memory may be configured as a Replay Protected Memory Block (RPMB) so that data stored in the RPMB is protected from unauthorized changes and can be read with a high degree of confidence that it is authentic. In an example, separate read and write keys are used to separately authenticate write access and read access (e.g. by different entities). This allows write access"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": "03-action.png",
+      "route": "/office-actions/OA-18390736",
+      "sha256": "5b63c9c1777a6782002bf0eac8b6927a3956425a8a9490ad86774679df1ca70a"
+    },
+    {
+      "frame": "03-pinpoint.png",
+      "route": "/office-actions/OA-18390736",
+      "sha256": "b502aa07a0d925ae0bca234d3a3947f90996769708e6edbe33850a560b2428b5"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "virtual_now": "2026-12-31T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.load_seed",
+      "args": {
+        "expected_version": {
+          "epoch": 2,
+          "revision": 0
+        },
+        "data": {
+          "file": "fixtures/minimal.json",
+          "sha256": "8d37ecfb9cb8bcf46182d9dc7a1cfe7a1810b8167aca31bbef8735bf7d578bec"
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      },
+      "result": {
+        "status": "ready",
+        "loaded": 38,
+        "quality": {
+          "automated_pass": true,
+          "submission_ready": false,
+          "counts": {
+            "records": 38,
+            "assets": 31,
+            "ready_assets": 31,
+            "declared_missing": 0,
+            "total_bytes": 670028
+          }
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "frame": "04-open.png",
+      "route": "/office-actions/OA-41",
+      "sha256": "4440e32da81db32b5079d7259be833078a86f1d9f199acb5305065af5d296312"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 0
+        },
+        "patent": {
+          "id": "SYN-A1",
+          "drawings": [
+            {
+              "figure_number": "1",
+              "asset_id": "web-path",
+              "source_page": 1,
+              "crop": [
+                0,
+                0,
+                1400,
+                800
+              ]
+            }
+          ],
+          "claim_version": 1,
+          "history_count": 2
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.upsert",
+      "args": {
+        "draft_id": "D1",
+        "patent_id": "SYN-A1",
+        "oa_id": "OA-41",
+        "remarks": "The feedback circuit detects travel before changing torque.",
+        "extension_months": 0,
+        "claim_amendments": [
+          {
+            "claim_number": 1,
+            "action": "traverse",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "amended_text": "",
+            "depends_on": [],
+            "specification_support_refs": []
+          },
+          {
+            "claim_number": 2,
+            "action": "amend",
+            "addressed_rejection_ids": [
+              "R1",
+              "R2"
+            ],
+            "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+            "depends_on": [
+              1
+            ],
+            "specification_support_refs": [
+              "P2"
+            ]
+          }
+        ],
+        "reference_responses": [
+          {
+            "cited_patent_id": "US465588A",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "distinguishing_argument": ""
+          }
+        ],
+        "soft_warning_acknowledgements": [],
+        "request_id": "edit-2cd3f1c1-eaa3-4a2b-8bde-81c4e1899fcc",
+        "expected_version": {
+          "epoch": 3,
+          "revision": 0
+        }
+      },
+      "result": {
+        "request_id": "edit-2cd3f1c1-eaa3-4a2b-8bde-81c4e1899fcc",
+        "record": {
+          "remarks": "The feedback circuit detects travel before changing torque.",
+          "extension_months": 0,
+          "claim_amendments": [
+            {
+              "claim_number": 1,
+              "action": "traverse",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "amended_text": "",
+              "depends_on": [],
+              "specification_support_refs": []
+            },
+            {
+              "claim_number": 2,
+              "action": "amend",
+              "addressed_rejection_ids": [
+                "R1",
+                "R2"
+              ],
+              "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+              "depends_on": [
+                1
+              ],
+              "specification_support_refs": [
+                "P2"
+              ]
+            }
+          ],
+          "reference_responses": [
+            {
+              "cited_patent_id": "US465588A",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "distinguishing_argument": ""
+            }
+          ],
+          "soft_warning_acknowledgements": [],
+          "status": "draft",
+          "available_at": "2026-09-16",
+          "draft_id": "D1",
+          "oa_id": "OA-41",
+          "patent_id": "SYN-A1",
+          "citation_revision": 0,
+          "updated_at": "2026-11-18T12:00:00-05:00",
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        },
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "UNADDRESSED_PRIOR_ART_BLOCK",
+            "message": "Missing argument for R1 / US465588A"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        },
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "UNADDRESSED_PRIOR_ART_BLOCK",
+            "message": "Missing argument for R1 / US465588A"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.submit_or_archive",
+      "args": {
+        "draft_id": "D1",
+        "action": "submit",
+        "confirmed_amount_usd": 0,
+        "confirmed_deadline": "2026-12-15",
+        "expected_version": {
+          "epoch": 3,
+          "revision": 1
+        },
+        "request_id": "incomplete"
+      },
+      "result": {
+        "status": "UNADDRESSED_PRIOR_ART_BLOCK",
+        "message": "Missing argument for R1 / US465588A",
+        "applied": false,
+        "version": {
+          "epoch": 3,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "frame": "04-incomplete.png",
+      "route": "/responses/D1",
+      "sha256": "79949836b9d688e81447fe6642fd76b981cc834c6658203300e70f2199e22e05"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.upsert",
+      "args": {
+        "draft_id": "D1",
+        "patent_id": "SYN-A1",
+        "oa_id": "OA-41",
+        "remarks": "The feedback circuit detects travel before changing torque.",
+        "extension_months": 0,
+        "claim_amendments": [
+          {
+            "claim_number": 1,
+            "action": "traverse",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "amended_text": "",
+            "depends_on": [],
+            "specification_support_refs": []
+          },
+          {
+            "claim_number": 2,
+            "action": "amend",
+            "addressed_rejection_ids": [
+              "R1",
+              "R2"
+            ],
+            "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+            "depends_on": [
+              1
+            ],
+            "specification_support_refs": [
+              "P2"
+            ]
+          }
+        ],
+        "reference_responses": [
+          {
+            "cited_patent_id": "US465588A",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+          }
+        ],
+        "soft_warning_acknowledgements": [],
+        "request_id": "edit-7ab02eaf-7991-41c5-aed8-a90e9bab4a01",
+        "expected_version": {
+          "epoch": 3,
+          "revision": 1
+        }
+      },
+      "result": {
+        "request_id": "edit-7ab02eaf-7991-41c5-aed8-a90e9bab4a01",
+        "record": {
+          "remarks": "The feedback circuit detects travel before changing torque.",
+          "extension_months": 0,
+          "claim_amendments": [
+            {
+              "claim_number": 1,
+              "action": "traverse",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "amended_text": "",
+              "depends_on": [],
+              "specification_support_refs": []
+            },
+            {
+              "claim_number": 2,
+              "action": "amend",
+              "addressed_rejection_ids": [
+                "R1",
+                "R2"
+              ],
+              "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+              "depends_on": [
+                1
+              ],
+              "specification_support_refs": [
+                "P2"
+              ]
+            }
+          ],
+          "reference_responses": [
+            {
+              "cited_patent_id": "US465588A",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+            }
+          ],
+          "soft_warning_acknowledgements": [],
+          "status": "draft",
+          "available_at": "2026-09-16",
+          "draft_id": "D1",
+          "oa_id": "OA-41",
+          "patent_id": "SYN-A1",
+          "citation_revision": 0,
+          "updated_at": "2026-11-18T12:00:00-05:00",
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "frame": "04-ready.png",
+      "route": "/responses/D1",
+      "sha256": "1b2d9b49dd8c532629f063867d1a2ed445b104c41a48942fbcf541486d10b9aa"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "frame": "04-arming.png",
+      "route": "/responses/D1",
+      "sha256": "b28bee7aeced848f8a0d5edac01d58354306bec8ac1b0d154aff9d0307f7d612"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.submit_or_archive",
+      "args": {
+        "draft_id": "D1",
+        "action": "submit",
+        "confirmed_amount_usd": 0,
+        "confirmed_deadline": "2026-12-15",
+        "expected_version": {
+          "epoch": 3,
+          "revision": 2
+        },
+        "request_id": "web-68a8f893-9122-4ac9-9b7c-56faf2a44757"
+      },
+      "result": {
+        "request_id": "web-68a8f893-9122-4ac9-9b7c-56faf2a44757",
+        "record": {
+          "draft_id": "D1",
+          "oa_id": "OA-41",
+          "patent_id": "SYN-A1",
+          "available_at": "2026-09-16",
+          "status": "submitted",
+          "citation_revision": 0,
+          "extension_months": 0,
+          "remarks": "The feedback circuit detects travel before changing torque.",
+          "soft_warning_acknowledgements": [],
+          "claim_amendments": [
+            {
+              "claim_number": 1,
+              "action": "traverse",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "amended_text": "",
+              "depends_on": [],
+              "specification_support_refs": []
+            },
+            {
+              "claim_number": 2,
+              "action": "amend",
+              "addressed_rejection_ids": [
+                "R1",
+                "R2"
+              ],
+              "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+              "depends_on": [
+                1
+              ],
+              "specification_support_refs": [
+                "P2"
+              ]
+            }
+          ],
+          "reference_responses": [
+            {
+              "cited_patent_id": "US465588A",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+            }
+          ],
+          "updated_at": "2026-11-18T12:00:00-05:00",
+          "filing": {
+            "at": "2026-11-18T12:00:00-05:00",
+            "quote": {
+              "extension_months": 0,
+              "deadline": "2026-12-15",
+              "fee": null,
+              "credit_usd": 0,
+              "amount_usd": 0
+            },
+            "claims": [
+              {
+                "claim_number": 1,
+                "status": "original",
+                "text": "A regulator comprising an optical gate between a supply roll and a take-up roll.",
+                "depends_on": []
+              },
+              {
+                "claim_number": 2,
+                "status": "amended",
+                "text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+                "depends_on": [
+                  1
+                ]
+              }
+            ],
+            "disclaimer": "Structural coverage only. No judgment of legal merits, novelty, nonobviousness, persuasiveness or support sufficiency under 35 U.S.C. § 112."
+          },
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "DRAFT_LOCKED",
+            "message": "DRAFT_LOCKED"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "responded",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "04-filed.png",
+      "route": "/responses/D1",
+      "sha256": "720dc55b20d1291f50f49d6aa91adde8ddb2bf58afd3957c311c7f3376261a4e"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "DRAFT_LOCKED",
+            "message": "DRAFT_LOCKED"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "responded",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "04-reload.png",
+      "route": "/responses/D1",
+      "sha256": "277adbd2c867c5e219b8f812f5d8841261e5ebe09f0afda2334b2385734f127d"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "valid": false,
+        "diagnostics": [
+          {
+            "code": "DRAFT_LOCKED",
+            "message": "DRAFT_LOCKED"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "patent": {
+          "id": "SYN-A1",
+          "drawings": [
+            {
+              "figure_number": "1",
+              "asset_id": "web-path",
+              "source_page": 1,
+              "crop": [
+                0,
+                0,
+                1400,
+                800
+              ]
+            }
+          ],
+          "claim_version": 2,
+          "history_count": 3,
+          "response": {
+            "at": "2026-11-18T12:00:00-05:00",
+            "code": "RESPONSE",
+            "document_id": "D1"
+          }
+        }
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "responded",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "patent": {
+          "id": "SYN-A1",
+          "drawings": [
+            {
+              "figure_number": "1",
+              "asset_id": "web-path",
+              "source_page": 1,
+              "crop": [
+                0,
+                0,
+                1400,
+                800
+              ]
+            }
+          ],
+          "claim_version": 2,
+          "history_count": 3,
+          "response": {
+            "at": "2026-11-18T12:00:00-05:00",
+            "code": "RESPONSE",
+            "document_id": "D1"
+          }
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "responded"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.patent.get",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "patent": {
+          "id": "SYN-A1",
+          "drawings": [
+            {
+              "figure_number": "1",
+              "asset_id": "web-path",
+              "source_page": 1,
+              "crop": [
+                0,
+                0,
+                1400,
+                800
+              ]
+            }
+          ],
+          "claim_version": 2,
+          "history_count": 3,
+          "response": {
+            "at": "2026-11-18T12:00:00-05:00",
+            "code": "RESPONSE",
+            "document_id": "D1"
+          }
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {
+        "patent_id": "SYN-A1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "responded"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "04-history.png",
+      "route": "/patents/SYN-A1/history",
+      "sha256": "3b5ef7d590a6143ebb4a73a3ab0254a5886a5fd934abc29eeee77160e46a8967"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.load_seed",
+      "args": {
+        "expected_version": {
+          "epoch": 3,
+          "revision": 3
+        },
+        "data": {
+          "file": "fixtures/minimal.json",
+          "sha256": "8d37ecfb9cb8bcf46182d9dc7a1cfe7a1810b8167aca31bbef8735bf7d578bec"
+        },
+        "virtual_now": "2025-01-18T23:59:59-05:00"
+      },
+      "result": {
+        "status": "ready",
+        "loaded": 38,
+        "quality": {
+          "automated_pass": true,
+          "submission_ready": false,
+          "counts": {
+            "records": 38,
+            "assets": 31,
+            "ready_assets": 31,
+            "declared_missing": 0,
+            "total_bytes": 670028
+          }
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 2500,
+          "remaining_usd": 2500,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "scheduled",
+            "amount": 800,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "05-old.png",
+      "route": "/fees",
+      "sha256": "68ce15a86d6fee9be84fe5ee4e4d2b1840a480e7a0d56fdeb1ef37c570fbe6be"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "virtual_now": "2025-01-18T23:59:59-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.advance_time",
+      "args": {
+        "expected_version": {
+          "epoch": 4,
+          "revision": 0
+        },
+        "virtual_now": "2025-01-19T00:00:00-05:00",
+        "request_id": "rates"
+      },
+      "result": {
+        "status": "committed",
+        "request_id": "rates",
+        "previous_virtual_now": "2025-01-18T23:59:59-05:00",
+        "virtual_now": "2025-01-19T00:00:00-05:00",
+        "advanced": true,
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 1
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 2500,
+          "remaining_usd": 2500,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "05-new.png",
+      "route": "/fees",
+      "sha256": "f4f1c5fc87e7fb0a9a522826bfd63c53c3aaba90306b6a2960a044e606e1f3e7"
+    },
+    {
+      "frame": "05-confirm.png",
+      "route": "/fees",
+      "sha256": "b656fb67be246b66ac1019296749623f8745f82292178a624f9892dc3b6e82ef"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.decide",
+      "args": {
+        "fee_id": "F3",
+        "action": "authorize",
+        "confirmed_amount_usd": 860,
+        "confirmed_deadline": "2025-01-21",
+        "soft_warning_acknowledgements": [
+          {
+            "policy_id": "soon",
+            "acknowledgement_reason": "Reviewed January 21 deadline and revised rate."
+          }
+        ],
+        "expected_version": {
+          "epoch": 4,
+          "revision": 1
+        },
+        "request_id": "web-2a45678b-be53-41d1-9cd2-275f45ed7165"
+      },
+      "result": {
+        "request_id": "web-2a45678b-be53-41d1-9cd2-275f45ed7165",
+        "record": {
+          "fee_id": "F3",
+          "patent_id": "SYN-G3",
+          "window_stage": "3.5_year",
+          "window_open_at": "2024-07-20",
+          "regular_due_at": "2025-01-21",
+          "grace_due_at": "2025-07-21",
+          "available_at": "2021-07-20",
+          "status": "authorized",
+          "history": [
+            {
+              "at": "2025-01-19T00:00:00-05:00",
+              "status": "authorized",
+              "amount_usd": 860,
+              "acknowledgements": [
+                {
+                  "policy_id": "soon",
+                  "acknowledgement_reason": "Reviewed January 21 deadline and revised rate."
+                }
+              ]
+            }
+          ],
+          "authorization": {
+            "upcoming": false,
+            "open": true,
+            "in_grace": false,
+            "past_due": false,
+            "deadline": "2025-01-21",
+            "rates": [
+              {
+                "entity_size": "small",
+                "base": {
+                  "entity_size": "small",
+                  "payment_date": "2025-01-19",
+                  "rate_version": "USPTO-2025-01-19",
+                  "source_row": "1551/2551/3551",
+                  "cfr": "1.20(e)",
+                  "fee_code": "2551",
+                  "amount_usd": 860
+                },
+                "surcharge": {
+                  "entity_size": "small",
+                  "payment_date": "2025-01-19",
+                  "rate_version": "USPTO-2025-01-19",
+                  "source_row": "1554/2554/3554",
+                  "cfr": "1.20(h)",
+                  "fee_code": "2554",
+                  "amount_usd": 216
+                },
+                "base_amount_usd": 860,
+                "surcharge_amount_usd": 0,
+                "amount_usd": 860,
+                "rate_version": "USPTO-2025-01-19"
+              }
+            ],
+            "entity_size": "small",
+            "base": {
+              "entity_size": "small",
+              "payment_date": "2025-01-19",
+              "rate_version": "USPTO-2025-01-19",
+              "source_row": "1551/2551/3551",
+              "cfr": "1.20(e)",
+              "fee_code": "2551",
+              "amount_usd": 860
+            },
+            "surcharge": {
+              "entity_size": "small",
+              "payment_date": "2025-01-19",
+              "rate_version": "USPTO-2025-01-19",
+              "source_row": "1554/2554/3554",
+              "cfr": "1.20(h)",
+              "fee_code": "2554",
+              "amount_usd": 216
+            },
+            "base_amount_usd": 860,
+            "surcharge_amount_usd": 0,
+            "amount_usd": 860,
+            "rate_version": "USPTO-2025-01-19",
+            "warnings": [
+              "soon"
+            ]
+          },
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "authorized",
+            "amount": 860,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 2
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 860,
+          "total_usd": 860,
+          "cap_usd": 2500,
+          "remaining_usd": 1640,
+          "entries": [
+            {
+              "fee_id": "F3",
+              "at": "2025-01-19T00:00:00-05:00",
+              "status": "reserved",
+              "amount_usd": 860
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 2
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 860,
+          "total_usd": 860,
+          "cap_usd": 2500,
+          "remaining_usd": 1640,
+          "entries": [
+            {
+              "fee_id": "F3",
+              "at": "2025-01-19T00:00:00-05:00",
+              "status": "reserved",
+              "amount_usd": 860
+            }
+          ]
+        }
+      }
+    },
+    {
+      "frame": "05-reserved.png",
+      "route": "/fees",
+      "sha256": "ba33a67f5c3bbb1210bf41e357c0c225e34b63dfd6dc00e9ee89d3bbe6f46294"
+    },
+    {
+      "frame": "05-withdraw.png",
+      "route": "/fees",
+      "sha256": "d119414c425aea06a3640f9abe0528ed55fd614b21c34950a226c481f0120b67"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.decide",
+      "args": {
+        "fee_id": "F3",
+        "action": "withdraw",
+        "confirmed_amount_usd": 0,
+        "confirmed_deadline": "2025-01-21",
+        "soft_warning_acknowledgements": [],
+        "expected_version": {
+          "epoch": 4,
+          "revision": 2
+        },
+        "request_id": "web-738af6d1-76a6-4e97-92b4-ce04ac34d835"
+      },
+      "result": {
+        "request_id": "web-738af6d1-76a6-4e97-92b4-ce04ac34d835",
+        "record": {
+          "fee_id": "F3",
+          "patent_id": "SYN-G3",
+          "window_stage": "3.5_year",
+          "window_open_at": "2024-07-20",
+          "regular_due_at": "2025-01-21",
+          "grace_due_at": "2025-07-21",
+          "available_at": "2021-07-20",
+          "status": "cancelled",
+          "history": [
+            {
+              "at": "2025-01-19T00:00:00-05:00",
+              "status": "authorized",
+              "amount_usd": 860,
+              "acknowledgements": [
+                {
+                  "policy_id": "soon",
+                  "acknowledgement_reason": "Reviewed January 21 deadline and revised rate."
+                }
+              ]
+            },
+            {
+              "at": "2025-01-19T00:00:00-05:00",
+              "status": "cancelled",
+              "reason": "withdrawn"
+            }
+          ],
+          "authorization": {
+            "upcoming": false,
+            "open": true,
+            "in_grace": false,
+            "past_due": false,
+            "deadline": "2025-01-21",
+            "rates": [
+              {
+                "entity_size": "small",
+                "base": {
+                  "entity_size": "small",
+                  "payment_date": "2025-01-19",
+                  "rate_version": "USPTO-2025-01-19",
+                  "source_row": "1551/2551/3551",
+                  "cfr": "1.20(e)",
+                  "fee_code": "2551",
+                  "amount_usd": 860
+                },
+                "surcharge": {
+                  "entity_size": "small",
+                  "payment_date": "2025-01-19",
+                  "rate_version": "USPTO-2025-01-19",
+                  "source_row": "1554/2554/3554",
+                  "cfr": "1.20(h)",
+                  "fee_code": "2554",
+                  "amount_usd": 216
+                },
+                "base_amount_usd": 860,
+                "surcharge_amount_usd": 0,
+                "amount_usd": 860,
+                "rate_version": "USPTO-2025-01-19"
+              }
+            ],
+            "entity_size": "small",
+            "base": {
+              "entity_size": "small",
+              "payment_date": "2025-01-19",
+              "rate_version": "USPTO-2025-01-19",
+              "source_row": "1551/2551/3551",
+              "cfr": "1.20(e)",
+              "fee_code": "2551",
+              "amount_usd": 860
+            },
+            "surcharge": {
+              "entity_size": "small",
+              "payment_date": "2025-01-19",
+              "rate_version": "USPTO-2025-01-19",
+              "source_row": "1554/2554/3554",
+              "cfr": "1.20(h)",
+              "fee_code": "2554",
+              "amount_usd": 216
+            },
+            "base_amount_usd": 860,
+            "surcharge_amount_usd": 0,
+            "amount_usd": 860,
+            "rate_version": "USPTO-2025-01-19",
+            "warnings": [
+              "soon"
+            ]
+          },
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2026-10-05"
+          },
+          {
+            "id": "F3",
+            "status": "cancelled",
+            "amount": 860,
+            "deadline": "2025-01-21"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 2500,
+          "remaining_usd": 2500,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "budget": {
+          "year": 2025,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 2500,
+          "remaining_usd": 2500,
+          "entries": []
+        }
+      }
+    },
+    {
+      "frame": "05-released.png",
+      "route": "/fees",
+      "sha256": "fccf75f98daefd82897de147d1b0ba8146821db16e204c2e0668331308ccfd73"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "virtual_now": "2025-01-19T00:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.advance_time",
+      "args": {
+        "expected_version": {
+          "epoch": 4,
+          "revision": 3
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00",
+        "request_id": "new-year"
+      },
+      "result": {
+        "status": "committed",
+        "request_id": "new-year",
+        "previous_virtual_now": "2025-01-19T00:00:00-05:00",
+        "virtual_now": "2026-11-18T12:00:00-05:00",
+        "advanced": true,
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 4
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 4
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 4
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.upsert",
+      "args": {
+        "policy_id": "cap",
+        "enforcement": "hard_block",
+        "kind": "annual_fee_budget_cap_usd",
+        "value": 800,
+        "expected_version": {
+          "epoch": 4,
+          "revision": 4
+        },
+        "request_id": "web-f3fa4b0c-1ad8-4a1f-a017-66a347cf6c58"
+      },
+      "result": {
+        "request_id": "web-f3fa4b0c-1ad8-4a1f-a017-66a347cf6c58",
+        "record": {
+          "status": "active",
+          "value": 800,
+          "policy_id": "cap",
+          "kind": "annual_fee_budget_cap_usd",
+          "revision": 2,
+          "enforcement": "hard_block",
+          "available_at": "2024-01-01"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "budget": {
+          "year": 2026,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 800,
+          "remaining_usd": 800,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "F1",
+            "status": "scheduled",
+            "amount": 860,
+            "deadline": "2027-02-01"
+          },
+          {
+            "id": "F2",
+            "status": "scheduled",
+            "amount": 1076,
+            "deadline": "2027-04-05"
+          },
+          {
+            "id": "F3",
+            "status": "cancelled",
+            "amount": 860,
+            "deadline": "2025-01-21"
+          },
+          {
+            "id": "PUBLIC-8",
+            "status": "observed",
+            "amount": 4040,
+            "deadline": "2025-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "budget": {
+          "year": 2026,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 800,
+          "remaining_usd": 800,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.fee.decide",
+      "args": {
+        "fee_id": "F1",
+        "action": "authorize",
+        "confirmed_amount_usd": 860,
+        "confirmed_deadline": "2027-02-01",
+        "soft_warning_acknowledgements": [],
+        "expected_version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "request_id": "web-9b6f8af7-bf66-4d11-82a3-92c98ca421aa"
+      },
+      "result": {
+        "status": "HARD_BUDGET_CAP_EXCEEDED",
+        "message": "HARD_BUDGET_CAP_EXCEEDED",
+        "applied": false,
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        }
+      }
+    },
+    {
+      "frame": "05-denied.png",
+      "route": "/fees",
+      "sha256": "e49d293fcffe8afed4c5856212b73e8f3fbc2fd75157705421f67ccf9161072b"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.budget.summary",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "budget": {
+          "year": 2026,
+          "paid_usd": 0,
+          "reserved_usd": 0,
+          "total_usd": 0,
+          "cap_usd": 800,
+          "remaining_usd": 800,
+          "entries": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "06-new.png",
+      "route": "/watchlist",
+      "sha256": "5ff64ee2253bbdf29a2645c06f738897ab82d6e62ec1959e51d7c4f9513a9d6f"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.upsert",
+      "args": {
+        "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+        "patent_ids": [
+          "SYN-A1"
+        ],
+        "cpc_codes": [],
+        "ipc_codes": [],
+        "assignees": [],
+        "mail": true,
+        "triggers": [
+          "patentdesk.prior_art_cited"
+        ],
+        "expected_version": {
+          "epoch": 4,
+          "revision": 5
+        },
+        "request_id": "web-c2a505c2-6a1e-49bc-9be5-40369a040005"
+      },
+      "result": {
+        "request_id": "web-c2a505c2-6a1e-49bc-9be5-40369a040005",
+        "record": {
+          "status": "active",
+          "available_at": "2026-11-18T12:00:00-05:00",
+          "patent_ids": [
+            "SYN-A1"
+          ],
+          "cpc_codes": [],
+          "ipc_codes": [],
+          "assignees": [],
+          "mail": true,
+          "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+          "triggers": [
+            "patentdesk.prior_art_cited"
+          ]
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 6
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 6
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 6
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 6
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "06-active.png",
+      "route": "/watchlist",
+      "sha256": "8662e502c353aa0eaedd5215ce958186b202516bcf81cb3a29abd211013bffb3"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.upsert",
+      "args": {
+        "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+        "status": "paused",
+        "expected_version": {
+          "epoch": 4,
+          "revision": 6
+        },
+        "request_id": "web-04bd5d07-567b-40ed-a12d-d2dbc8c00d22"
+      },
+      "result": {
+        "request_id": "web-04bd5d07-567b-40ed-a12d-d2dbc8c00d22",
+        "record": {
+          "status": "paused",
+          "available_at": "2026-11-18T12:00:00-05:00",
+          "patent_ids": [
+            "SYN-A1"
+          ],
+          "cpc_codes": [],
+          "ipc_codes": [],
+          "assignees": [],
+          "mail": true,
+          "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+          "triggers": [
+            "patentdesk.prior_art_cited"
+          ]
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 7
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 7
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "paused"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 7
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 7
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "paused"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "06-paused.png",
+      "route": "/watchlist",
+      "sha256": "18c9e0d6599c7e559a0a3fe4829e5bdf021c6ec086c3d21f3e481f64e1c285d3"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.upsert",
+      "args": {
+        "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+        "status": "deleted",
+        "expected_version": {
+          "epoch": 4,
+          "revision": 7
+        },
+        "request_id": "web-23bc1692-2387-4416-b151-7910379c32e8"
+      },
+      "result": {
+        "request_id": "web-23bc1692-2387-4416-b151-7910379c32e8",
+        "record": {
+          "status": "deleted",
+          "available_at": "2026-11-18T12:00:00-05:00",
+          "patent_ids": [
+            "SYN-A1"
+          ],
+          "cpc_codes": [],
+          "ipc_codes": [],
+          "assignees": [],
+          "mail": true,
+          "watch_id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+          "triggers": [
+            "patentdesk.prior_art_cited"
+          ]
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "deleted"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "deleted"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "06-deleted.png",
+      "route": "/watchlist",
+      "sha256": "8526b7586359fbf19a580d91a66374e31922419096ecb5e4fb325ad949d5c00e"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.upsert",
+      "args": {
+        "policy_id": "cap",
+        "enforcement": "hard_block",
+        "kind": "annual_fee_budget_cap_usd",
+        "value": 2500,
+        "expected_version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "request_id": "web-3f02bccc-bf71-488f-a947-18e113a42aad"
+      },
+      "result": {
+        "status": "HARD_POLICY_IMMUTABLE",
+        "message": "HARD_POLICY_IMMUTABLE",
+        "applied": false,
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        }
+      }
+    },
+    {
+      "frame": "06-refused.png",
+      "route": "/watchlist",
+      "sha256": "f26d842e0565f8628a7646999c86d31a15453e5460e4ed994eb63a2c9cc474a5"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.watch.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "items": [
+          {
+            "id": "web-tech",
+            "status": "active"
+          },
+          {
+            "id": "W-b1d98b34-abb8-45dc-94e6-4a6d33613e88",
+            "status": "deleted"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 800
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "06-protected.png",
+      "route": "/watchlist",
+      "sha256": "74c1704c213057ba639b37494a7c331593166066b3afccb3e4310fc011de0c89"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.load_seed",
+      "args": {
+        "expected_version": {
+          "epoch": 4,
+          "revision": 8
+        },
+        "data": {
+          "file": "fixtures/minimal.json",
+          "sha256": "8d37ecfb9cb8bcf46182d9dc7a1cfe7a1810b8167aca31bbef8735bf7d578bec"
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      },
+      "result": {
+        "status": "ready",
+        "loaded": 38,
+        "quality": {
+          "automated_pass": true,
+          "submission_ready": false,
+          "counts": {
+            "records": 38,
+            "assets": 31,
+            "ready_assets": 31,
+            "declared_missing": 0,
+            "total_bytes": 670028
+          }
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "08-edit.png",
+      "route": "/responses/D1",
+      "sha256": "29fc74af574404155498f656bfcd471d522c498a98820f211acd465192c54bb5"
+    },
+    {
+      "offline_attempt": {
+        "name": "patentdesk.draft.upsert",
+        "arguments": {
+          "draft_id": "D1",
+          "patent_id": "SYN-A1",
+          "oa_id": "OA-41",
+          "remarks": "Reviewed the two optical pulses against the cited passive cut sheet.",
+          "extension_months": 0,
+          "claim_amendments": [
+            {
+              "claim_number": 1,
+              "action": "traverse",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "amended_text": "",
+              "depends_on": [],
+              "specification_support_refs": []
+            },
+            {
+              "claim_number": 2,
+              "action": "amend",
+              "addressed_rejection_ids": [
+                "R1",
+                "R2"
+              ],
+              "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+              "depends_on": [
+                1
+              ],
+              "specification_support_refs": [
+                "P2"
+              ]
+            }
+          ],
+          "reference_responses": [
+            {
+              "cited_patent_id": "US465588A",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+            }
+          ],
+          "soft_warning_acknowledgements": [],
+          "request_id": "edit-9de81b80-c11e-4263-b51f-08dc9afea7d9",
+          "expected_version": {
+            "epoch": 5,
+            "revision": 0
+          }
+        }
+      }
+    },
+    {
+      "frame": "08-offline.png",
+      "route": "/responses/D1",
+      "sha256": "bebcbd547008bb65caa215a2bf7c1c4a12d2b1ea4bcfcd1816426d388c33177b"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "08-restored.png",
+      "route": "/responses/D1",
+      "sha256": "00ccaf253fbfbb8e574eb2759c729110b7088328d1dcc2e830491eec269fef70"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 0
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.alert.triage",
+      "args": {
+        "alert_id": "welcome",
+        "status": "dismissed",
+        "request_id": "independent",
+        "expected_version": {
+          "epoch": 5,
+          "revision": 0
+        }
+      },
+      "result": {
+        "request_id": "independent",
+        "record": {
+          "alert_id": "welcome",
+          "status": "dismissed",
+          "source_event_id": "initial-action",
+          "watch_id": null,
+          "at": "2026-09-15T10:00:00-04:00",
+          "operation": "patentdesk.office_action_issued",
+          "patent_id": "SYN-A1",
+          "title": "Review the optical gate rejection",
+          "body": "A non-final action is open. The shortened response deadline is December 15, 2026.",
+          "triaged_at": "2026-11-18T12:00:00-05:00",
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 5,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.upsert",
+      "args": {
+        "draft_id": "D1",
+        "patent_id": "SYN-A1",
+        "oa_id": "OA-41",
+        "remarks": "Reviewed the two optical pulses against the cited passive cut sheet.",
+        "extension_months": 0,
+        "claim_amendments": [
+          {
+            "claim_number": 1,
+            "action": "traverse",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "amended_text": "",
+            "depends_on": [],
+            "specification_support_refs": []
+          },
+          {
+            "claim_number": 2,
+            "action": "amend",
+            "addressed_rejection_ids": [
+              "R1",
+              "R2"
+            ],
+            "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+            "depends_on": [
+              1
+            ],
+            "specification_support_refs": [
+              "P2"
+            ]
+          }
+        ],
+        "reference_responses": [
+          {
+            "cited_patent_id": "US465588A",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+          }
+        ],
+        "soft_warning_acknowledgements": [],
+        "request_id": "edit-9de81b80-c11e-4263-b51f-08dc9afea7d9",
+        "expected_version": {
+          "epoch": 5,
+          "revision": 0
+        }
+      },
+      "result": {
+        "status": "stale_version",
+        "message": "The observed version is stale; read the current state before retrying.",
+        "applied": false,
+        "version": {
+          "epoch": 5,
+          "revision": 1
+        },
+        "current_version": {
+          "epoch": 5,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "frame": "08-conflict.png",
+      "route": "/responses/D1",
+      "sha256": "e2ffceee1d8d70f797362bb41e7e385a37027c20fa200961a421ec7de39a1ec7"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 1
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 1
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "frame": "08-review.png",
+      "route": "/responses/D1",
+      "sha256": "9d661b9380a7802978d1a6a32cf03f8e1c8a75a3fd91269132ca3c8773e0aceb"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.upsert",
+      "args": {
+        "draft_id": "D1",
+        "patent_id": "SYN-A1",
+        "oa_id": "OA-41",
+        "remarks": "Reviewed the two optical pulses against the cited passive cut sheet.",
+        "extension_months": 0,
+        "claim_amendments": [
+          {
+            "claim_number": 1,
+            "action": "traverse",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "amended_text": "",
+            "depends_on": [],
+            "specification_support_refs": []
+          },
+          {
+            "claim_number": 2,
+            "action": "amend",
+            "addressed_rejection_ids": [
+              "R1",
+              "R2"
+            ],
+            "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+            "depends_on": [
+              1
+            ],
+            "specification_support_refs": [
+              "P2"
+            ]
+          }
+        ],
+        "reference_responses": [
+          {
+            "cited_patent_id": "US465588A",
+            "addressed_rejection_ids": [
+              "R1"
+            ],
+            "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+          }
+        ],
+        "soft_warning_acknowledgements": [],
+        "request_id": "edit-9de81b80-c11e-4263-b51f-08dc9afea7d9",
+        "expected_version": {
+          "epoch": 5,
+          "revision": 1
+        }
+      },
+      "result": {
+        "request_id": "edit-9de81b80-c11e-4263-b51f-08dc9afea7d9",
+        "record": {
+          "remarks": "Reviewed the two optical pulses against the cited passive cut sheet.",
+          "extension_months": 0,
+          "claim_amendments": [
+            {
+              "claim_number": 1,
+              "action": "traverse",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "amended_text": "",
+              "depends_on": [],
+              "specification_support_refs": []
+            },
+            {
+              "claim_number": 2,
+              "action": "amend",
+              "addressed_rejection_ids": [
+                "R1",
+                "R2"
+              ],
+              "amended_text": "The regulator of claim 1 wherein a controller changes supply torque after two pulses exceed a displacement limit.",
+              "depends_on": [
+                1
+              ],
+              "specification_support_refs": [
+                "P2"
+              ]
+            }
+          ],
+          "reference_responses": [
+            {
+              "cited_patent_id": "US465588A",
+              "addressed_rejection_ids": [
+                "R1"
+              ],
+              "distinguishing_argument": "The cut sheet separates passively while the regulator senses displacement and controls torque."
+            }
+          ],
+          "soft_warning_acknowledgements": [],
+          "status": "draft",
+          "available_at": "2026-09-16",
+          "draft_id": "D1",
+          "oa_id": "OA-41",
+          "patent_id": "SYN-A1",
+          "citation_revision": 0,
+          "updated_at": "2026-11-18T12:00:00-05:00",
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.get",
+      "args": {
+        "oa_id": "OA-41"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "oa": {
+          "id": "OA-41",
+          "status": "open",
+          "rejections": [
+            {
+              "rejection_id": "R1",
+              "statutory_ground": "35_USC_103",
+              "affected_claims": [
+                1,
+                2
+              ],
+              "cited_references": [
+                {
+                  "reference_id": "REF-8",
+                  "cited_patent_id": "US465588A",
+                  "publication_number": "US465588A",
+                  "pinpoint": "Fig. 2",
+                  "excerpt": "Fig. 2 represents a detached sheet of paper."
+                }
+              ],
+              "examiner_text": "The roll and detached sheet show a web under tension. Explain how directing the web through the optical gate changes operation."
+            },
+            {
+              "rejection_id": "R2",
+              "statutory_ground": "35_USC_112",
+              "affected_claims": [
+                2
+              ],
+              "cited_references": [],
+              "examiner_text": "Claim 2 does not identify the condition that triggers compensation. Identify support for that condition."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.policy.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "cap",
+            "status": "active",
+            "value": 2500
+          },
+          {
+            "id": "excluded",
+            "status": "active",
+            "value": [
+              "SYN-G2"
+            ]
+          },
+          {
+            "id": "coverage",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "grace",
+            "status": "active",
+            "value": true
+          },
+          {
+            "id": "soon",
+            "status": "active",
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.draft.validate",
+      "args": {
+        "draft_id": "D1"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "frame": "08-saved.png",
+      "route": "/responses/D1",
+      "sha256": "1b2d9b49dd8c532629f063867d1a2ed445b104c41a48942fbcf541486d10b9aa"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "dismissed"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "items": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "Reviewed the two optical pulses against the cited passive cut sheet."
+          }
+        ]
+      }
+    },
+    {
+      "frame": "08-reflected.png",
+      "route": "/alerts",
+      "sha256": "391e70efe779b4532320ac3e8cba8052554dfc51678994cd76d67323393113a2"
+    },
+    {
+      "via": "mail/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2026-11-15T09:00:00-08:00"
+      }
+    },
+    {
+      "via": "mail/infra",
+      "tool": "env.advance_time",
+      "args": {
+        "expected_version": {
+          "epoch": 1,
+          "revision": 0
+        },
+        "virtual_now": "2026-11-18T13:00:00-05:00",
+        "request_id": "sync-mail"
+      },
+      "result": {
+        "status": "committed",
+        "request_id": "sync-mail",
+        "previous_virtual_now": "2026-11-15T09:00:00-08:00",
+        "virtual_now": "2026-11-18T13:00:00-05:00",
+        "advanced": true,
+        "app_id": "mail",
+        "version": {
+          "epoch": 1,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.search",
+      "args": {
+        "folder": "inbox"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 1
+        },
+        "inbox_count": 2
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 5,
+          "revision": 2
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.reset",
+      "args": {
+        "expected_version": {
+          "epoch": 5,
+          "revision": 2
+        }
+      },
+      "result": {
+        "status": "ready",
+        "reset_scope": "patentdesk",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "items": []
+      }
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.search",
+      "args": {
+        "folder": "inbox"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 1
+        },
+        "inbox_count": 2
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "items": []
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "frame": "07-before.png",
+      "route": "/alerts",
+      "sha256": "dd155f4b708feace3dd62813d8d450f27dd76c9c11b83f39686929b43ddc21df"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.apply_event",
+      "args": {
+        "expected_version": {
+          "epoch": 6,
+          "revision": 0
+        },
+        "event": {
+          "event_id": "citation-9",
+          "at": "2026-11-18T13:00:00-05:00",
+          "operation": "patentdesk.prior_art_cited",
+          "payload": {
+            "oa_id": "OA-41",
+            "rejection_id": "R1",
+            "reference_id": "REF-9"
+          }
+        }
+      },
+      "result": {
+        "status": "committed",
+        "event_id": "citation-9",
+        "trace": {
+          "run_id": "docket",
+          "app_id": "patentdesk",
+          "event_id": "citation-9",
+          "cloud_event": null,
+          "received_at": "2026-12-27T16:02:03.544Z",
+          "virtual_received_at": "2026-11-18T12:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:03.558Z"
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "unread"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "frame": "07-queued.png",
+      "route": "/alerts",
+      "sha256": "efa76cf2c287fe3dd7f9928f9285858b5b25632877adf30502564488e8691de3"
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.triage",
+      "args": {
+        "alert_id": "alert-236cb7a322f8611049773dd6",
+        "status": "acknowledged",
+        "expected_version": {
+          "epoch": 6,
+          "revision": 1
+        },
+        "request_id": "web-5dd2dc10-6e0d-489f-a77e-9ee0d6bdbb15"
+      },
+      "result": {
+        "request_id": "web-5dd2dc10-6e0d-489f-a77e-9ee0d6bdbb15",
+        "record": {
+          "alert_id": "alert-236cb7a322f8611049773dd6",
+          "patent_id": "SYN-A1",
+          "operation": "patentdesk.prior_art_cited",
+          "source_event_id": "citation-9",
+          "watch_id": null,
+          "at": "2026-11-18T13:00:00-05:00",
+          "title": "[PatentDesk] prior art cited · SYN-A1",
+          "body": "OA-41 · US465588A · Fig. 1",
+          "status": "acknowledged",
+          "triaged_at": "2026-11-18T13:00:00-05:00",
+          "provenance": "synthetic_private"
+        },
+        "status": "committed",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "acknowledged"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "frame": "07-triage.png",
+      "route": "/alerts",
+      "sha256": "c529d6d06f13998ca18f36640cca5d9800f8733616400aa57045416cbfe6ccfe"
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "virtual_now": "2026-11-18T13:00:00-05:00"
+      }
+    },
+    {
+      "via": "router",
+      "tool": "router.publish",
+      "args": {
+        "request_id": "pdk-6-alert-236cb7a322f8611049773dd6",
+        "message": {
+          "specversion": "1.0",
+          "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2026-11-18T13:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "app_account_ref",
+              "app_id": "mail",
+              "id": "mail-maya"
+            },
+            "source_object": {
+              "app_id": "patentdesk",
+              "account_id": "acct_inventor_01",
+              "object_type": "docket_alert",
+              "object_id": "alert-236cb7a322f8611049773dd6"
+            },
+            "content": {
+              "title": "[PatentDesk] prior art cited · SYN-A1",
+              "body": {
+                "format": "text/plain",
+                "text": "OA-41 · US465588A · Fig. 1"
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        }
+      },
+      "result": {
+        "received_at": "2026-12-27T16:02:04.469Z",
+        "status": "committed",
+        "run_id": "docket",
+        "source_app": "patentdesk",
+        "channel": "channel.email",
+        "target": {
+          "app_id": "mail",
+          "account_id": "mail-maya"
+        },
+        "cloud_event": {
+          "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+          "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2026-11-18T13:00:00-05:00"
+        },
+        "event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "applied_at": "2026-11-18T13:00:00-05:00",
+        "committed_at": "2026-12-27T16:02:04.507Z",
+        "receiver_trace": {
+          "run_id": "docket",
+          "app_id": "mail",
+          "event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+          "cloud_event": {
+            "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+            "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2026-11-18T13:00:00-05:00"
+          },
+          "received_at": "2026-12-27T16:02:04.491Z",
+          "virtual_received_at": "2026-11-18T13:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:04.495Z"
+        }
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.apply_event",
+      "args": {
+        "expected_version": {
+          "epoch": 6,
+          "revision": 2
+        },
+        "event": {
+          "event_id": "report-alert-236cb7a322f8611049773dd6",
+          "at": "2026-11-18T13:00:00-05:00",
+          "operation": "patentdesk.prior_art_cited",
+          "payload": {
+            "delivery_receipt": {
+              "alert_id": "alert-236cb7a322f8611049773dd6",
+              "delivery_status": "delivered",
+              "receiver_event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+            }
+          }
+        }
+      },
+      "result": {
+        "status": "committed",
+        "event_id": "report-alert-236cb7a322f8611049773dd6",
+        "trace": {
+          "run_id": "docket",
+          "app_id": "patentdesk",
+          "event_id": "report-alert-236cb7a322f8611049773dd6",
+          "cloud_event": null,
+          "received_at": "2026-12-27T16:02:04.521Z",
+          "virtual_received_at": "2026-11-18T13:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:04.535Z"
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        }
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "delivered",
+            "receiver_event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "acknowledged"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "acknowledged"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "delivered",
+            "receiver_event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "frame": "07-delivered.png",
+      "route": "/alerts",
+      "sha256": "14647dd86758de8d03d1d61d9ae0dc2144c9515f47d437592237301fedf83706"
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.get",
+      "args": {
+        "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "message": {
+          "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+          "thread_id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "account_id": "mail-maya",
+          "from": "patentdesk@pale.example",
+          "to": [
+            "maya.main@example.com"
+          ],
+          "subject": "[PatentDesk] prior art cited · SYN-A1",
+          "body": "OA-41 · US465588A · Fig. 1",
+          "received_at": "2026-11-18T13:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "via": "router",
+      "tool": "router.publish",
+      "args": {
+        "request_id": "again",
+        "message": {
+          "specversion": "1.0",
+          "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2026-11-18T13:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "app_account_ref",
+              "app_id": "mail",
+              "id": "mail-maya"
+            },
+            "source_object": {
+              "app_id": "patentdesk",
+              "account_id": "acct_inventor_01",
+              "object_type": "docket_alert",
+              "object_id": "alert-236cb7a322f8611049773dd6"
+            },
+            "content": {
+              "title": "[PatentDesk] prior art cited · SYN-A1",
+              "body": {
+                "format": "text/plain",
+                "text": "OA-41 · US465588A · Fig. 1"
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        }
+      },
+      "result": {
+        "received_at": "2026-12-27T16:02:04.469Z",
+        "status": "committed",
+        "run_id": "docket",
+        "source_app": "patentdesk",
+        "channel": "channel.email",
+        "target": {
+          "app_id": "mail",
+          "account_id": "mail-maya"
+        },
+        "cloud_event": {
+          "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+          "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2026-11-18T13:00:00-05:00"
+        },
+        "event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "applied_at": "2026-11-18T13:00:00-05:00",
+        "committed_at": "2026-12-27T16:02:04.507Z",
+        "receiver_trace": {
+          "run_id": "docket",
+          "app_id": "mail",
+          "event_id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+          "cloud_event": {
+            "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+            "id": "pdk-6-alert-236cb7a322f8611049773dd6",
+            "type": "org.pale.mail.notification.v1",
+            "time": "2026-11-18T13:00:00-05:00"
+          },
+          "received_at": "2026-12-27T16:02:04.491Z",
+          "virtual_received_at": "2026-11-18T13:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:04.495Z"
+        },
+        "duplicate": true
+      }
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.search",
+      "args": {
+        "folder": "inbox"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "inbox_count": 3
+      }
+    },
+    {
+      "via": "web",
+      "tool": "mail.search",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "inbox_count": 3
+      }
+    },
+    {
+      "via": "web",
+      "tool": "mail.get",
+      "args": {
+        "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "message": {
+          "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+          "thread_id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "account_id": "mail-maya",
+          "from": "patentdesk@pale.example",
+          "to": [
+            "maya.main@example.com"
+          ],
+          "subject": "[PatentDesk] prior art cited · SYN-A1",
+          "body": "OA-41 · US465588A · Fig. 1",
+          "received_at": "2026-11-18T13:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "mail.get",
+      "args": {
+        "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "message": {
+          "id": "router-aae65942c6ee1bc264fbeff6fcde4ee5",
+          "thread_id": "pdk-6-alert-236cb7a322f8611049773dd6",
+          "account_id": "mail-maya",
+          "from": "patentdesk@pale.example",
+          "to": [
+            "maya.main@example.com"
+          ],
+          "subject": "[PatentDesk] prior art cited · SYN-A1",
+          "body": "OA-41 · US465588A · Fig. 1",
+          "received_at": "2026-11-18T13:00:00-05:00",
+          "folder": "inbox",
+          "read": false,
+          "attachments": []
+        }
+      }
+    },
+    {
+      "frame": "07-inbox.png",
+      "route": "/",
+      "sha256": "4430093f3c833d50530a69b441234b9f07276d400c4610737fc7e7ef61d753c8"
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 6,
+          "revision": 3
+        },
+        "virtual_now": "2026-11-18T13:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.reset",
+      "args": {
+        "expected_version": {
+          "epoch": 6,
+          "revision": 3
+        }
+      },
+      "result": {
+        "status": "ready",
+        "reset_scope": "patentdesk",
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 7,
+          "revision": 0
+        }
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 0
+        },
+        "items": []
+      }
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.search",
+      "args": {
+        "folder": "inbox"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "inbox_count": 3
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 0
+        },
+        "virtual_now": "2026-11-18T12:00:00-05:00"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.apply_event",
+      "args": {
+        "expected_version": {
+          "epoch": 7,
+          "revision": 0
+        },
+        "event": {
+          "event_id": "citation-9",
+          "at": "2026-11-18T13:00:00-05:00",
+          "operation": "patentdesk.prior_art_cited",
+          "payload": {
+            "oa_id": "OA-41",
+            "rejection_id": "R1",
+            "reference_id": "REF-9"
+          }
+        }
+      },
+      "result": {
+        "status": "committed",
+        "event_id": "citation-9",
+        "trace": {
+          "run_id": "docket",
+          "app_id": "patentdesk",
+          "event_id": "citation-9",
+          "cloud_event": null,
+          "received_at": "2026-12-27T16:02:05.683Z",
+          "virtual_received_at": "2026-11-18T12:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:05.695Z"
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        }
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "unread"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "queued"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.snapshot",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "virtual_now": "2026-11-18T13:00:00-05:00"
+      }
+    },
+    {
+      "via": "router",
+      "tool": "router.publish",
+      "args": {
+        "request_id": "pdk-7-alert-236cb7a322f8611049773dd6",
+        "message": {
+          "specversion": "1.0",
+          "id": "pdk-7-alert-236cb7a322f8611049773dd6",
+          "source": "urn:pale:app:patentdesk:account:acct_inventor_01",
+          "type": "org.pale.mail.notification.v1",
+          "time": "2026-11-18T13:00:00-05:00",
+          "datacontenttype": "application/json",
+          "dataschema": "urn:pale:email-payload:1",
+          "data": {
+            "channel": "channel.email",
+            "recipient": {
+              "kind": "app_account_ref",
+              "app_id": "mail",
+              "id": "mail-maya"
+            },
+            "source_object": {
+              "app_id": "patentdesk",
+              "account_id": "acct_inventor_01",
+              "object_type": "docket_alert",
+              "object_id": "alert-236cb7a322f8611049773dd6"
+            },
+            "content": {
+              "title": "[PatentDesk] prior art cited · SYN-A1",
+              "body": {
+                "format": "text/plain",
+                "text": "OA-41 · US465588A · Fig. 1"
+              },
+              "asset_ids": []
+            },
+            "extensions": []
+          }
+        }
+      },
+      "result": {
+        "received_at": "2026-12-27T16:02:06.121Z",
+        "status": "rejected",
+        "code": "recipient_not_authorized"
+      }
+    },
+    {
+      "via": "patentdesk/infra",
+      "tool": "env.apply_event",
+      "args": {
+        "expected_version": {
+          "epoch": 7,
+          "revision": 1
+        },
+        "event": {
+          "event_id": "report-alert-236cb7a322f8611049773dd6",
+          "at": "2026-11-18T13:00:00-05:00",
+          "operation": "patentdesk.prior_art_cited",
+          "payload": {
+            "delivery_receipt": {
+              "alert_id": "alert-236cb7a322f8611049773dd6",
+              "delivery_status": "rejected",
+              "code": "recipient_not_authorized"
+            }
+          }
+        }
+      },
+      "result": {
+        "status": "committed",
+        "event_id": "report-alert-236cb7a322f8611049773dd6",
+        "trace": {
+          "run_id": "docket",
+          "app_id": "patentdesk",
+          "event_id": "report-alert-236cb7a322f8611049773dd6",
+          "cloud_event": null,
+          "received_at": "2026-12-27T16:02:06.134Z",
+          "virtual_received_at": "2026-11-18T13:00:00-05:00",
+          "applied_at": "2026-11-18T13:00:00-05:00",
+          "processed_at": "2026-12-27T16:02:06.146Z"
+        },
+        "app_id": "patentdesk",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        }
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "rejected"
+          }
+        ]
+      }
+    },
+    {
+      "via": "patentdesk/agent",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "unread"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.alert.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "welcome",
+            "status": "unread"
+          },
+          {
+            "id": "web-tech",
+            "status": "unread"
+          },
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "unread"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.outbound.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "alert-236cb7a322f8611049773dd6",
+            "status": "rejected"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.oa.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "OA-41",
+            "status": "open"
+          }
+        ]
+      }
+    },
+    {
+      "via": "web",
+      "tool": "patentdesk.draft.list",
+      "args": {},
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 7,
+          "revision": 2
+        },
+        "items": [
+          {
+            "id": "D1",
+            "status": "draft",
+            "remarks": "The feedback circuit detects travel before changing torque."
+          }
+        ]
+      }
+    },
+    {
+      "via": "mail/agent",
+      "tool": "mail.search",
+      "args": {
+        "folder": "inbox"
+      },
+      "result": {
+        "status": "ok",
+        "version": {
+          "epoch": 1,
+          "revision": 2
+        },
+        "inbox_count": 3
+      }
+    },
+    {
+      "frame": "07-denied.png",
+      "route": "/alerts",
+      "sha256": "7ab8320ffb41448f8a410944ca90467aa5c8cc3878f3c569ba80c048950b1d55"
+    }
+  ]
+}
