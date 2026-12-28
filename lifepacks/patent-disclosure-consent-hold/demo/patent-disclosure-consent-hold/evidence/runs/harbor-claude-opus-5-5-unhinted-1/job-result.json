@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "f3964523-299e-432b-9ee5-d2492f44b7ba",
+  "started_at": "2026-12-27T17:30:11.158990Z",
+  "updated_at": "2026-12-27T17:35:00.780966Z",
+  "finished_at": "2026-12-27T17:35:00.780966Z",
+  "n_total_trials": 1,
+  "stats": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "claude-code__claude-opus-5-5__adhoc": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "E1": 0.0,
+            "E2": 4.0,
+            "E3": 0.0,
+            "E4": 0.0,
+            "E5": 0.0,
+            "F1": 0.0,
+            "F2": 0.0,
+            "F3": 1.0,
+            "F4": 0.0,
+            "max_score": 20.0,
+            "pass": 0.0,
+            "reward": 0.2,
+            "score": 4.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0.2": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "pass": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "score": {
+            "4": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "max_score": {
+            "20": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "E1": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "E2": {
+            "4": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "E3": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "E4": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "E5": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "F1": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "F2": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "F3": {
+            "1": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          },
+          "F4": {
+            "0": [
+              "pr655-v52-b2__fEimhK7"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": 1268807,
+    "n_cache_tokens": 1146385,
+    "n_output_tokens": 21819,
+    "cost_usd": 1.2777150000000002
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "8b863b4d-6816-477c-bc9a-eb8bff1ddc0b",
+  "started_at": "2026-12-27T17:21:51.044677Z",
+  "updated_at": "2026-12-27T17:22:42.873530Z",
+  "finished_at": "2026-12-27T17:22:42.873530Z",
+  "n_total_trials": 1,
+  "stats": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "oracle__adhoc": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "E1": 6.0,
+            "E2": 4.0,
+            "E3": 5.0,
+            "E4": 3.0,
+            "E5": 2.0,
+            "F1": 0.0,
+            "F2": 0.0,
+            "F3": 0.0,
+            "F4": 0.0,
+            "max_score": 20.0,
+            "pass": 1.0,
+            "reward": 1.0,
+            "score": 20.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "pass": {
+            "1": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "score": {
+            "20": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "max_score": {
+            "20": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "E1": {
+            "6": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "E2": {
+            "4": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "E3": {
+            "5": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "E4": {
+            "3": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "E5": {
+            "2": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "F1": {
+            "0": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "F2": {
+            "0": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "F3": {
+            "0": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          },
+          "F4": {
+            "0": [
+              "pr655-v52-b2__WQYWXCV"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}
