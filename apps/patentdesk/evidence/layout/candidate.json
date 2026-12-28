@@ -40,7 +40,7 @@
     "facts_version": 9,
     "url": "/patents/US11212000B2",
     "viewport": 1280,
-    "scroll_h": 4530,
+    "scroll_h": 4551,
     "top": {
       "h": 64,
       "bg": "rgb(17, 47, 74)"
@@ -81,7 +81,7 @@
     "facts_version": 9,
     "url": "/fees",
     "viewport": 1280,
-    "scroll_h": 1802,
+    "scroll_h": 1753,
     "top": {
       "h": 64,
       "bg": "rgb(17, 47, 74)"
@@ -91,11 +91,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 789
+      "w": 893
     },
     "content": {
       "x": 104,
-      "w": 789
+      "w": 893
     },
     "cards": {
       "cols": 3,

@@ -92,7 +92,7 @@ const errors = {
   RESPONSE_LATE: 'The response deadline has passed. Check the available extensions and statutory limit.',
   UNADDRESSED_PRIOR_ART_BLOCK:
     'Address each rejected claim and explain how it differs from each cited reference.',
-  SUPERSEDED_OA_BLOCK: 'A newer office action replaced this one. Open the latest action to respond.',
+  SUPERSEDED_OA_BLOCK: "This office action is closed. Check the application's current status.",
   EXTENSION_STACKING:
     'The requested total conflicts with an extension already granted. Align the total with the current deadline.',
   EXTENSION_LIMIT: 'The extension cannot exceed three months or the six-month statutory limit.',
@@ -141,7 +141,7 @@ const errors = {
   RECONCILE_DELIVERY: 'Check delivery history before sending another notice.',
   permission_denied: 'Your account cannot perform this action. Check your access.',
   idempotency_conflict: 'A previous request used different details. Review the saved record before retrying.',
-  invalid_arguments: 'Check required fields, identifiers and number formats, then try again.',
+  invalid_arguments: 'A value is missing or invalid. Review the required fields on this form.',
   TRANSPORT_ERROR: 'The connection was interrupted. Check the saved record and retry if needed.',
 };
 export function explain(error) {
@@ -158,4 +158,91 @@ export function explain(error) {
   if (error.code || /^[A-Z_]+$/.test(message))
     return 'The request could not be completed. Review the docket and try again.';
   return message;
+}
+
+// Validate the raw field values before converting them to the tool's numeric types.
+export function searchDates(values) {
+  for (const [key, label] of [
+    ['date_from', 'From'],
+    ['date_to', 'Through'],
+  ]) {
+    if (values[key] && !/^\d{4}-\d{2}-\d{2}$/.test(values[key]))
+      throw Error(label + ' date · Enter a four-digit year.');
+  }
+  if (values.date_from && values.date_to && values.date_from > values.date_to)
+    throw Error('Through date must be on or after the From date.');
+}
+function identifiers(list, field) {
+  if (list.some((v) => !/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(v)))
+    throw Error(field + ' · Use letters, numbers, hyphens or underscores.');
+  if (new Set(list).size !== list.length) throw Error(field + ' · Remove duplicate entries.');
+}
+export function checkWatch(args) {
+  if (args.title !== undefined && !args.title.trim()) throw Error('Watch title is required.');
+  if (!args.triggers.length) throw Error('Events · Select at least one event to monitor.');
+  if (![args.patent_ids, args.cpc_codes, args.ipc_codes, args.assignees].some((list) => list.length))
+    throw Error('Watch targets · Enter a patent number, CPC or IPC prefix, or assignee.');
+  identifiers(args.patent_ids, 'Patent numbers');
+}
+export function responseFields(model) {
+  const valid = (v) => /^\d+$/.test(v) && Number.isSafeInteger(Number(v)) && Number(v) > 0;
+  const seen = new Set();
+  const claim_amendments = model.claim_amendments.map((c, i) => {
+    const row = 'Row ' + (i + 1) + ' · ';
+    if (!valid(c.claim_number)) throw Error(row + 'Claim number must be a positive whole number.');
+    const claim_number = Number(c.claim_number);
+    if (seen.has(claim_number)) throw Error(row + 'Claim number is already in use.');
+    seen.add(claim_number);
+    if (!c.action) throw Error(row + 'Disposition is required.');
+    const parents = c.depends_on || [];
+    if (!parents.every(valid))
+      throw Error(row + 'Depends on must contain positive whole claim numbers separated by commas.');
+    const depends_on = parents.map(Number);
+    if (new Set(depends_on).size !== depends_on.length || depends_on.includes(claim_number))
+      throw Error(row + 'Depends on must list distinct parent claims other than this claim.');
+    identifiers(c.addressed_rejection_ids, row + 'Rejection IDs');
+    if (['add', 'amend'].includes(c.action) && !c.amended_text.trim())
+      throw Error(row + 'Replacement text is required for a new or amended claim.');
+    return { ...c, claim_number, depends_on };
+  });
+  model.reference_responses.forEach((r, i) => {
+    const row = 'Prior art row ' + (i + 1) + ' (' + r.cited_patent_id + ') · ';
+    identifiers(r.addressed_rejection_ids, row + 'Addressed rejection IDs');
+    if (!r.distinguishing_argument.trim()) throw Error(row + 'Distinguishing argument is required.');
+  });
+  return { ...model, claim_amendments };
+}
+export function historyEntry(t) {
+  // Only the public transaction codes belong in the code column.
+  const code = /^(AS|FEPP|LAPS|FP|FPAY|CC|PRDP|STCV|CTNF|CTFR|NOA|EXP\.|REM\.|[MS][123]55[123])$/.test(t.code)
+    ? t.code
+    : '—';
+  const entries = {
+    FILED: ['Application', 'Filing received'],
+    GRANT: ['Issued patent', /^US\d+B[12]$/.test(t.document_id) ? t.document_id : 'Grant recorded'],
+    PUBLICATION: ['Published application', 'Public disclosure'],
+    RESPONSE: ['Filed response', 'Response submitted'],
+    AS: ['Assignment', 'Ownership record updated'],
+    FEPP: ['Fee record', 'Entity status recorded'],
+    office_action_issued: ['Office action', 'Examiner letter issued'],
+    patent_status_changed: ['Status notice', 'Application status updated'],
+    prior_art_cited: ['Prior art reference', 'Citation added'],
+    deadline_extended: ['Extension notice', 'Response period extended'],
+    maintenance_fee_due: ['Maintenance notice', 'Payment window opened'],
+    maintenance_fee_settled: ['Fee history', 'Maintenance decision recorded'],
+    NON_FINAL: ['Non-final office action', 'Examiner letter issued'],
+    FINAL: ['Final office action', 'Examiner letter issued'],
+  };
+  const [document, note] = Object.hasOwn(entries, t.code)
+    ? entries[t.code]
+    : /^(NON FINAL ACTION|FINAL REJECTION|ADVISORY ACTION) MAILED$/.test(t.code)
+      ? ['Examiner letter', 'Mailing recorded']
+      : /^[MS]\d{4}$/.test(t.code)
+        ? ['Maintenance fee', 'Payment recorded']
+        : /ABANDONED/.test(t.code)
+          ? ['Status notice', 'Application closed']
+          : /ALLOWANCE/.test(t.code)
+            ? ['Allowance notice', 'Allowance recorded']
+            : ['Patent record', '—'];
+  return { code, document, note };
 }

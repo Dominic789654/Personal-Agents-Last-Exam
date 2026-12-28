@@ -2,7 +2,7 @@
 const { get, owned, claimsFor, visibleOA } = require('./model.cjs').domain;
 const { check, nonblank, warnings, allow } = require('./rules.cjs');
 const { extension, purchase } = require('./fees.cjs');
-const { visible } = require('./calendar.cjs');
+const { visible, day } = require('./calendar.cjs');
 const disclaimer =
   'Structural coverage only. No judgment of legal merits, novelty, nonobviousness, persuasiveness or support sufficiency under 35 U.S.C. § 112.';
 const coverage = 'UNADDRESSED_PRIOR_ART_BLOCK';
@@ -172,6 +172,7 @@ function upsert(data, args, now) {
   check(!old || (visible(old, now) && old.status === 'draft' && old.oa_id === o.oa_id), 'DRAFT_LOCKED');
   check(o.status !== 'superseded', 'SUPERSEDED_OA_BLOCK');
   check(o.status === 'open', 'OA_NOT_OPEN');
+  check(day(now) <= o.max_extended_due_at, 'RESPONSE_LATE');
   const d = {
     remarks: '',
     extension_months: 0,

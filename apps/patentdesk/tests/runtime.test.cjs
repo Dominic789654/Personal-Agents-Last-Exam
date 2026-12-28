@@ -157,9 +157,9 @@ test('full corpus loads in one stdio request with package drawings and resolvabl
       );
     }
   }
-  const undated = data.office_actions.find((o) => o.mailed_at === null);
-  const evidence = await agent.call('patentdesk.oa.get', { oa_id: undated.oa_id });
-  assert.equal(evidence.oa.effective_due_at, null);
+  const evidence = await agent.call('patentdesk.oa.get', { oa_id: 'OA-18208452' });
+  assert.equal(evidence.oa.mailed_at.slice(0, 10), '2024-06-14');
+  assert.equal(evidence.oa.effective_due_at, '2024-09-16');
   assert.equal(evidence.oa.extension_eligible, false);
   const replay = require('../scripts/replay-seed.cjs').replaySeed(data);
   assert.ok(Buffer.byteLength(JSON.stringify(replay)) < 2 * 1024 * 1024 - 65536);

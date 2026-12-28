@@ -20,7 +20,10 @@ const numberKey = (x) =>
     .replace(/^US(?=\d)/, '')
     .replace(/^(\d{5,})[A-Z]\d?$/, '$1');
 function search(p, a) {
-  const numbers = [p.patent_id, p.publication_number, p.application_number].map(numberKey);
+  const grant = p.file_history.find((t) => t.code === 'GRANT' && /^US\d+B[12]$/.test(t.document_id));
+  const numbers = [p.patent_id, p.publication_number, p.application_number, grant?.document_id].map(
+    numberKey,
+  );
   const numberMatches = (v) => !!numberKey(v) && numbers.some((n) => n.includes(numberKey(v)));
   const fields = [
     p.title,
@@ -92,6 +95,15 @@ function read(data, name, a, now) {
     visible(r, now) &&
     (!r.patent_id || data.patents.some((p) => p.patent_id === r.patent_id && visible(p, now)));
   const patent = (id) => get(data, 'patents', id, now);
+  function current(p) {
+    if (
+      p.is_user_owned &&
+      p.legal_status === 'granted' &&
+      data.fees.some((f) => f.patent_id === p.patent_id && shown(f) && fees.quote(data, p, f, now).expired)
+    )
+      return { ...p, legal_status: 'expired' };
+    return p;
+  }
   const label = (r) => ({
     ...r,
     provenance: patent(r.patent_id).provenance,
@@ -122,7 +134,10 @@ function read(data, name, a, now) {
     case 'patent.search': {
       classification(a.cpc);
       classification(a.ipc);
-      const found = data.patents.filter((x) => shown(x) && search(x, a));
+      const found = data.patents
+        .filter(shown)
+        .map(current)
+        .filter((x) => search(x, a));
       const start = a.offset || 0;
       return {
         total: found.length,
@@ -135,7 +150,7 @@ function read(data, name, a, now) {
       };
     }
     case 'patent.get': {
-      const p = patent(a.patent_id);
+      const p = current(patent(a.patent_id));
       return {
         patent: {
           ...p,

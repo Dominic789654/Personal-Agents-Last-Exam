@@ -64,11 +64,16 @@ a:hover {
   color: #742e00;
   position: sticky;
   top: 0;
+  max-height: 24vh;
+  overflow: auto;
   z-index: 1;
+}
+body:has(.watches) #status {
+  height: 48px;
 }
 main {
   padding-bottom: 60px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 h1 {
   font:
@@ -223,7 +228,7 @@ legend {
 }
 @media (max-width: 760px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
   nav {
@@ -268,8 +273,65 @@ figure:not(.large) canvas {
   max-width: min(100%, 360px);
 }
 
-.transactions {
-  overflow: auto;
+.transactions,
+.results {
+  min-width: 0;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.table-wrap table {
+  overflow-wrap: normal;
+  min-width: 720px;
+}
+.table-wrap td:nth-child(3) {
+  min-width: 7em;
+}
+.table-wrap td:nth-child(4),
+.table-wrap td:nth-child(5) {
+  min-width: 11em;
+}
+.schedule .table-wrap table {
+  min-width: 965px;
+}
+.schedule .table-wrap td:nth-child(5) {
+  min-width: 8em;
+}
+.schedule td:last-child {
+  min-width: 14em;
+}
+.schedule td:first-child a,
+.table-wrap td:first-child,
+.comparison a,
+aside h2 {
+  white-space: nowrap;
+}
+.scroll-hint {
+  display: none;
+  font-size: 0.85rem;
+  color: #075998;
+  background: #e8f1fa;
+  padding: 8px 10px;
+  border-right: 4px solid #075998;
+}
+@media (max-width: 1050px) {
+  .scroll-hint {
+    display: block;
+  }
+}
+.source-note {
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #edf5fc;
+  border-left: 3px solid var(--blue);
+}
+.zoom img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.large .zoom img {
+  max-width: none;
 }
 table {
   border-collapse: collapse;
@@ -461,7 +523,13 @@ td:nth-child(2) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
-  .schedule table {
-    min-width: 850px;
+  .results .thumbnail {
+    width: 78px;
+  }
+  .row > * {
+    min-width: 0;
+  }
+  .claim-list p {
+    grid-template-columns: 2em minmax(0, 1fr);
   }
 }

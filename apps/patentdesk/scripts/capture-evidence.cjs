@@ -120,20 +120,32 @@ async function main() {
         log.push({ via: 'web', tool, args, result: project(r) });
         return r;
       };
+      p.on('response', (r) => {
+        if (r.status() === 404) errors.push('Missing ' + new URL(r.url()).pathname);
+      });
       p.on('pageerror', (e) => errors.push(e.message));
       p.on('console', (e) => {
         if (e.type() === 'error')
-          errors.push({ app: server.app, path: new URL(e.location().url).pathname, text: e.text() });
+          errors.push({
+            app: server.app,
+            path: new URL(e.location().url, server.url).pathname,
+            text: e.text(),
+          });
       });
     }
     observe(page, host);
     async function shot(id, p = page) {
       const file = id + '.png';
       const png = await p.screenshot({ path: path.join(stateDir, file) });
-      assert.equal(png.readUInt32BE(16), viewport.width);
-      assert.equal(png.readUInt32BE(20), viewport.height);
+      assert.equal(png.readUInt32BE(16), p.viewportSize().width);
+      assert.equal(png.readUInt32BE(20), p.viewportSize().height);
       frames.push(file);
-      log.push({ frame: file, route: new URL(p.url()).pathname, sha256: sha(png) });
+      log.push({
+        frame: file,
+        viewport: p.viewportSize(),
+        route: new URL(p.url()).pathname,
+        sha256: sha(png),
+      });
       console.log(file);
     }
     const button = (name, scope = page) => scope.getByRole('button', { name, exact: true });
@@ -191,15 +203,12 @@ async function main() {
     await clickThrough(link(patent_id));
     const { patent } = await read('patent.get', { patent_id });
     assert.equal(patent.drawings[0].asset_id, 'sheet-25');
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('figure canvas');
-      return canvas?.width === 520 && canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3] > 0;
-    });
+    const sheet = page.locator('figure img');
+    await sheet.evaluate((img) => img.decode());
     await shot('02-detail');
-    const canvas = page.locator('figure canvas');
-    assert.equal((await canvas.boundingBox()).width, 360);
+    assert.ok((await sheet.boundingBox()).width < 520);
     await button('Toggle original size').click();
-    assert.equal((await canvas.boundingBox()).width, 520);
+    assert.equal((await sheet.boundingBox()).width, 3300);
     await center(page.locator('figure'));
     await shot('02-drawing');
     await button('Toggle original size').click();
@@ -222,6 +231,30 @@ async function main() {
     await shot('03-action');
     await center(page.locator('blockquote').first());
     await shot('03-pinpoint');
+    await go('/patents/US20240031120A1');
+    await sheet.evaluate((img) => img.decode());
+    await center(page.locator('figure'));
+    await shot('02-US20240031120A1');
+    await button('Toggle original size').click();
+    await page.locator('.zoom').evaluate((el) => el.scrollTo(2000, 510));
+    await center(page.locator('.zoom'));
+    await shot('02-US20240031120A1-zoom');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await go('/patents/US11212000B2/history');
+    await center(page.locator('.scroll-hint'));
+    await shot('02-history-390');
+    await page.locator('.table-wrap').evaluate((el) => (el.scrollLeft = el.scrollWidth));
+    await shot('02-documents-390');
+    await go('/fees');
+    await page.locator('.scroll-hint').evaluate((el) => el.scrollIntoView());
+    await shot('05-fees-390');
+    await page.locator('.table-wrap').evaluate((el) => (el.scrollLeft = el.scrollWidth));
+    await shot('05-actions-390');
+    await go('/search?query=battery+vehicle');
+    for (const box of (await page.getByLabel('Compare').all()).slice(0, 2)) await box.check();
+    await center(page.locator('.comparison'));
+    await shot('01-compare-390');
+    await page.setViewportSize(viewport);
 
     // Private prosecution. Prove both the disabled UI path and backend refusal.
     const now = '2026-11-18T12:00:00-05:00';
@@ -237,6 +270,10 @@ async function main() {
     const owned = async () => (await read('patent.get', { patent_id: 'SYN-A1' })).patent;
     assert.equal((await owned()).claim_version, 1);
     await argument.fill('');
+    await save.click();
+    await status('Distinguishing argument is required');
+    await shot('04-field-error');
+    await argument.fill('No comment');
     await clickThrough(save);
     await visible('Address each rejected claim');
     assert.equal(await submit.count(), 0);
@@ -403,15 +440,17 @@ async function main() {
     const edit = 'Reviewed the two optical pulses against the cited passive cut sheet.';
     await remarks.fill(edit);
     await shot('08-edit');
-    await page.route(
-      '**/api/call',
-      (route) => {
-        log.push({ offline_attempt: route.request().postDataJSON() });
-        return route.abort('internetdisconnected');
-      },
-      { times: 1 },
-    );
+    // Reject this fetch locally, before the request reaches the network.
+    await page.evaluate(() => {
+      const send = window.fetch;
+      window.fetch = async (url, options) => {
+        window.fetch = send;
+        window.offlineAttempt = JSON.parse(options.body);
+        throw new TypeError('Failed to fetch');
+      };
+    });
     await save.click();
+    log.push({ offline_attempt: await page.evaluate(() => window.offlineAttempt) });
     await status('connection was interrupted');
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('08-offline');
@@ -539,23 +578,43 @@ async function main() {
       assert.deepEqual(after.version, received.version);
       const reader = await browser.newPage({ viewport, locale: 'en-US', timezoneId: 'America/New_York' });
       observe(reader, mailHost);
+      // Mail has no favicon endpoint. Use its own package logo for this incidental browser request.
+      await reader.route('**/favicon.ico', (route) =>
+        route.fulfill({
+          path: path.join(root, 'examples/apps/mail/assets/ui/logo.png'),
+          contentType: 'image/png',
+        }),
+      );
       await reader.goto(mailHost.accessUrl);
       await reader.locator('.record-title').filter({ hasText: notice.title }).click();
       await reader.locator('.mail-reader').filter({ hasText: notice.body }).waitFor();
       await shot('07-inbox', reader);
+      await reader.close();
     }
 
-    const offline = errors.filter(
-      (e) => e.path === '/api/call' && e.text.includes('ERR_INTERNET_DISCONNECTED'),
-    );
-    assert.equal(offline.length, 1);
-    assert.deepEqual(
-      errors.filter(
-        (e) =>
-          !offline.includes(e) && !(e.app === 'mail' && e.path === '/favicon.ico' && e.text.includes('404')),
-      ),
-      [],
-    );
+    await load(minimal, now);
+    await go('/fees');
+    await center(fee('SYN-G3'));
+    await shot('09-expired');
+    await manage('apply_event', {
+      event: {
+        operation: 'patentdesk.patent_status_changed',
+        event_id: 'allowance',
+        at: now,
+        payload: { patent_id: 'SYN-A1', legal_status: 'allowed' },
+      },
+    });
+    await go('/responses/D1');
+    await visible('No Office Action response is pending');
+    await shot('09-allowed');
+    await load(minimal, '2027-03-16T10:00:00-04:00');
+    await go('/office-actions/OA-41');
+    await visible('No response can be filed');
+    assert.equal(await button('New response').count(), 0);
+    await shot('09-limit');
+    await page.close();
+    await browser.close();
+    assert.deepEqual(errors, []);
     const evidence = path.join(app, 'evidence');
     fs.mkdirSync(path.join(evidence, 'gui'), { recursive: true });
     const report = JSON.stringify(
@@ -578,11 +637,11 @@ async function main() {
     assert.doesNotMatch(report, /\/Users\/|#access=|csrf|\/private\/var\//i);
     for (const file of frames) fs.copyFileSync(path.join(stateDir, file), path.join(evidence, 'gui', file));
     fs.writeFileSync(path.join(evidence, 'receipts.json'), report + '\n');
-    console.log('PASS', frames.length, 'frames');
   } finally {
     await Promise.all(cleanup.map((item) => item.close()));
     fs.rmSync(stateDir, { recursive: true, force: true });
   }
+  console.log('PASS', frames.length, 'frames');
 }
 main().catch((e) => {
   console.error(e);

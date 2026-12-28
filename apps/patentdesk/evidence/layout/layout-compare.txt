@@ -1,8 +1,9 @@
-fees   0.84  (similarity 0.817, ceiling 0.97)
+
+fees   0.85  (similarity 0.828, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              64          -     0%
    content starts at          104        106    98%  ####################
-   content width              789       1028    77%  ###############
+   content width              893       1028    87%  #################
    cards across                 3          3   100%  ####################
    card width                 352        364    97%  ###################
    card height                201        248    81%  ################
@@ -41,4 +42,4 @@ search   0.90  (similarity 0.875, ceiling 0.97)
    on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height
    style, not scored: top bar colour #112f4a / #fafafa; page colour #f5f7fa / #ffffff; text colour #193146 / #333333; body text size 16 / 16; heading size 36 / 20
 
-average 0.86 over 3 page(s), pass mark 0.50  ->  pass
+average 0.87 over 3 page(s), pass mark 0.50  ->  pass

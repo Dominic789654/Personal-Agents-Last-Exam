@@ -52,6 +52,18 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
       p.ipc_codes.length && p.ipc_codes.every((x) => /^[A-H]\d{2}[A-Z]\d+\/\d+$/.test(x)),
       'Missing or invalid IPC ' + id,
     );
+    const last = p.file_history.at(-1);
+    if (last?.code.startsWith('ABANDONED'))
+      expect(p.legal_status === 'abandoned', 'Inconsistent abandonment ' + id);
+    if (p.cohort === 'prosecution') {
+      const history = source.get(id)?.history;
+      expect(
+        history?.sha256 && history.legal_status === p.legal_status,
+        'Missing history or status mismatch ' + id,
+      );
+      if (history?.grant_number)
+        expect(p.family.includes(history.grant_number), 'Missing grant counterpart ' + id);
+    }
     const grant = p.file_history.find((x) => x.code === 'GRANT');
     if (/B[12]$/.test(id) || grant || p.grant_date || p.legal_status === 'granted') {
       expect(
@@ -150,6 +162,8 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
   expect(bytes <= 1048576 && catalog.assets.length <= 64, 'Reference profile exceeded');
   const checkDoc = (id) => expect(docs.has(id), 'Unscreened document ' + id);
   for (const p of [...pub, ...seed.cited_documents]) checkDoc(p.publication_number);
+  let fullSheets = 0,
+    fullSheetBytes = 0;
   for (const p of pub) {
     const d = p.drawings[0];
     if (!d) {
@@ -167,6 +181,26 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
         JSON.stringify(figure.crop) === JSON.stringify(d.crop),
       'Incorrect source crop ' + p.patent_id,
     );
+    expect(figure?.resolution !== 'thumbnail', 'Low-resolution source ' + p.patent_id);
+    if (figure?.resolution === 'full') {
+      const file = path.join(root, 'gui', 'sheets', p.patent_id + '.png');
+      const png = /^US[0-9]+[AB][12]$/.test(p.patent_id) && fs.existsSync(file) && fs.readFileSync(file);
+      expect(
+        png &&
+          png.length > 25 &&
+          png[24] === 1 &&
+          png[25] === 0 &&
+          png.readUInt32BE(16) === figure.sheet_dimensions?.[0] &&
+          png.readUInt32BE(20) === figure.sheet_dimensions?.[1] &&
+          crypto.createHash('sha256').update(png).digest('hex') === figure.sheet_sha256 &&
+          figure.source_dimensions?.every((n) => n > 1000) &&
+          figure.source_page === d.source_page &&
+          /^[a-f0-9]{64}$/.test(figure.sha256),
+        'Missing or invalid drawing sheet ' + p.patent_id,
+      );
+      fullSheets++;
+      fullSheetBytes += png?.length || 0;
+    }
     sheets.add(d.asset_id);
     crops.add([d.asset_id, ...d.crop].join(':'));
   }
@@ -176,7 +210,27 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
       [...sheets].every((s) => pub.filter((x) => x.drawings[0]?.asset_id === s).length === 9),
     '30 sheets of nine distinct crops',
   );
+  expect(fullSheets === 48, '48 native sheets required');
   for (const o of [...seed.office_actions, ...seed.documents]) {
+    const app = apps.find((p) => p.patent_id === o.patent_id);
+    if (app) {
+      const row = source.get(o.document_id);
+      expect(
+        row?.field === '102rejection' &&
+          row.applicant_patent_id === app.patent_id &&
+          row.source_rows?.length &&
+          row.license &&
+          /^[a-f0-9]{40}$/.test(row.version),
+        'Missing examiner source ' + o.oa_id,
+      );
+      expect(
+        o.mailed_at &&
+          app.file_history.some(
+            (h) => h.at === day(o.mailed_at) && /^(NON FINAL ACTION|FINAL REJECTION) MAILED$/.test(h.code),
+          ),
+        'Unrecorded mailing ' + o.oa_id,
+      );
+    }
     if (pub.some((x) => x.patent_id === o.patent_id)) checkDoc(o.document_id);
     for (const r of o.rejections) {
       const isPublic = apps.some((p) => p.patent_id === o.patent_id);
@@ -262,6 +316,8 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
     ipc: pub.filter((p) => p.ipc_codes.length).length,
     bytes,
     assets: catalog.assets.length,
+    fullSheets,
+    fullSheetBytes,
     months,
     gaps,
     excluded,

@@ -136,7 +136,11 @@ const claimsFor = (p, oa) =>
     : p.claim_versions?.find((v) => v.claim_version === oa.claim_version)?.claims;
 function validateOA(data, o) {
   const p = get(data, 'patents', o.patent_id),
-    claims = data.documents.includes(o) && o.claim_version === undefined ? p.claims : claimsFor(p, o);
+    // A versionless template was examined against the original claim set.
+    claims =
+      data.documents.includes(o) && o.claim_version === undefined
+        ? p.claim_versions[0]?.claims || p.claims
+        : claimsFor(p, o);
   check(o.claim_version === undefined || o.claim_version <= p.claim_version, 'INVALID_OA');
   // An examiner excerpt alone does not establish a mailing date. Never compute a deadline
   // or allow an actionable document in that case.
@@ -254,7 +258,7 @@ function validateSeed(ctx, data) {
       windows.add(key);
     }
     if (['authorized', 'paid'].includes(f.status)) {
-      const authorization = f.history.find((h) => h.status === 'authorized');
+      const authorization = f.history.findLast((h) => h.status === 'authorized');
       check(authorization?.at, 'MISSING_RESERVATION');
       const priced = schedule(data, p, f, authorization.at);
       check(

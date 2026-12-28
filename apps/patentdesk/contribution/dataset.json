@@ -72,9 +72,9 @@
     {
       "source_id": "uspto-actions",
       "kind": "reused",
-      "description": "USPTO public Office Action records. Examiner rejection excerpts from the public corpus field 102rejection, indexed by US application number and source-text hash.",
-      "uri": "https://patentcenter.uspto.gov/",
-      "license": "Public patent materials retain original rights.",
+      "description": "deter3/office-action-triplets-training-9047-applicantscpc at 8da7e544fb593197fd32fc257124c0d657137a86 (2025-07-29T07:47:54.000Z), data/train-00000-of-00004.parquet, column 102rejection. Examiner excerpts joined by applicant_patent_id and cited_patent_id.",
+      "uri": "https://huggingface.co/datasets/deter3/office-action-triplets-training-9047-applicantscpc",
+      "license": "Hugging Face compilation licence unspecified. Underlying USPTO examiner text is US public domain under 17 U.S.C. § 105.",
       "usage": "review_required",
       "generation": null,
       "collection": null
@@ -92,11 +92,11 @@
   ],
   "transformations": [
     "Core counts case and sheet parent objects in the default fixture.",
-    "seed-full.json SHA-256 c7ba5eb0b0a8b61c7260875806422a957a362a9d6c42cdf2bef8f7f06674e732",
-    "public-claims.json SHA-256 79efc339ae522f815450c4a9b700377a7c61d1ac86873aab9723d6a7c91232ff",
+    "seed-full.json SHA-256 2c22523f1210f2e2b936368074a4b2a9ae65b1a39fd73124cdcc7590de9bf7dc",
     "public-claims.json SHA-256 79efc339ae522f815450c4a9b700377a7c61d1ac86873aab9723d6a7c91232ff",
     "Normalized patent whitespace, retained whole paragraphs and separated claim numbers. Claims are keyed by publication and number. Examiner excerpts preserve source wording, with published-number intersections and selected paragraph links.",
-    "Cropped monochrome tiles from public drawings and one explicitly labelled publication front page. Full source dimensions, versions, URLs, hashes and crops are in the manifest."
+    "Cropped monochrome tiles from public drawings and one explicitly labelled publication front page. Full source dimensions, versions, URLs, hashes and crops are in the manifest.",
+    "The GUI also serves 48 lossless, full-size USPTO sheets. The manifest records their page numbers, dimensions, rotation for display and PNG hashes."
   ],
   "expected_counts": {
     "records": 38,

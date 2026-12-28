@@ -51,6 +51,14 @@ const eventNames = {
   NOA: 'Notice of allowance',
   CTNF: 'Non-final office action',
   NON_FINAL: 'Non-final office action',
+  FINAL: 'Final office action',
+  STCV: 'Appeal status recorded',
+  patent_status_changed: 'Patent status changed',
+  office_action_issued: 'Office action issued',
+  prior_art_cited: 'Prior art cited',
+  maintenance_fee_due: 'Maintenance window opened',
+  deadline_extended: 'Deadline extended',
+  maintenance_fee_settled: 'Maintenance decision recorded',
   CTFR: 'Final rejection',
   RESPONSE: 'Response filed',
   LAPS: 'Lapsed for nonpayment',
@@ -113,6 +121,31 @@ function quote(data, p, f, now) {
     (!hasLapsed && records.find((h) => ['FP', 'FPAY'].includes(h.code)));
   const q = schedule(data, p, f, now);
   const paid = !!payment || f.status === 'paid';
+  // Only the simulated portfolio has a complete payment ledger. Public lapses
+  // require an observed event, even when the selected window has closed.
+  const withdrawn =
+    f.status === 'cancelled' &&
+    history.at(-1)?.reason === 'withdrawn' &&
+    !data.fees.some(
+      (other) =>
+        other.fee_id !== f.fee_id &&
+        other.patent_id === f.patent_id &&
+        other.window_stage === f.window_stage &&
+        other.status !== 'cancelled',
+    );
+  if (p.is_user_owned && !paid && q.past_due && (f.status !== 'cancelled' || withdrawn)) {
+    const last = schedule(data, p, f, f.grace_due_at);
+    return {
+      ...last,
+      status: 'lapsed',
+      lapsed: true,
+      expired: true,
+      in_grace: false,
+      past_due: true,
+      warnings: [],
+    };
+  }
+  if (withdrawn && !paid && !hasLapsed) return { ...q, withdrawn: true };
   const lapsed = !paid && hasLapsed;
   const status = paid
     ? 'paid'
@@ -197,7 +230,7 @@ function decide(data, p, f, a, now) {
     check(f.status === 'authorized', 'INVALID_TRANSITION');
     return settle(data, p, f, { status: 'cancelled', reason: 'withdrawn' }, now);
   }
-  check(f.status === 'scheduled' && p.legal_status === 'granted', 'INVALID_TRANSITION');
+  check((f.status === 'scheduled' || q.withdrawn) && p.legal_status === 'granted', 'INVALID_TRANSITION');
   check(q.open || q.in_grace, 'OUTSIDE_FEE_WINDOW');
   const amount = a.action === 'authorize' ? q.amount_usd : 0;
   check(a.confirmed_amount_usd === amount && a.confirmed_deadline === q.deadline, 'QUOTE_CHANGED');
@@ -241,6 +274,7 @@ function settle(data, p, f, a, now) {
   } else {
     check(a.status === 'cancelled' && nonblank(a.reason), 'CANCELLATION_REASON_REQUIRED');
     data.ledger.splice(data.ledger.indexOf(entry), 1);
+    delete f.authorization;
     f.history.push({ at: now, status: a.status, reason: a.reason });
   }
   f.status = a.status;

@@ -2,19 +2,19 @@
 
 [Paired screenshots and measurements](report/index.html) · [Console results](layout-compare.txt) · [Reference facts](reference.json) · [Candidate facts](candidate.json)
 
-The 2026-12-28 run scored all three public comparisons, averaging **0.86** against the default 0.50 pass mark. It measures page structure. Rights, usability, data accuracy and authenticated workflows require separate review.
+The 2026-12-28 run scored all three public comparisons, averaging **0.87** against the default 0.50 pass mark. It measures page structure. Rights, usability, data accuracy and authenticated workflows require separate review.
 
 | Pair | Public reference captured 2026-12-28 | PatentDesk route | Score |
 | --- | --- | --- | --- |
 | Search | [Google Patents](https://patents.google.com/?q=\(battery+vehicle\)) | `/search?query=battery+vehicle` | 0.90 |
 | Patent detail | [Google Patents grant](https://patents.google.com/patent/US11212000B2/en) | `/patents/US11212000B2` | 0.84 |
-| Fees | [USPTO fee schedule](https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule) | `/fees` | 0.84 |
+| Fees | [USPTO fee schedule](https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule) | `/fees` | 0.85 |
 
 The search terms and grant are identical on both sides. The local search returns four matches. The USPTO reference lists a broader schedule. The local table covers the account's maintenance windows, rate details, history and simulated decisions.
 
 ## Capture and replay
 
-Measured on the Stage 2 tree accompanying this report, based on `bd802d3c323f5b76050a0606923a43ed531aac93`. PALE Web Host 1.6.0, runtime tree `a8eea6d0732025121161598420a9353d686e9dc6`, Core API 1.2.0, Node 22.22.2, Python Playwright 1.60.0, Chrome 159.0.8154.113, layout facts v9. Both sides use 1280 × 900 CSS pixels. Candidate capture used 1,600 ms after load. The original live capture files do not record the reference delay or browser build. The command below gives the matching public-page recipe with the same delay for a fresh comparison.
+The three archived reference captures were reused unchanged. Candidates were measured on the accompanying tree based on `4849b915bae0e37d18733e66ea2998d80f61450e`. PALE Web Host 1.6.0, runtime tree `a8eea6d0732025121161598420a9353d686e9dc6`, Core API 1.2.0, Node 22.22.2, Python Playwright 1.60.0, Chrome 159.0.8154.113, layout facts v9. Both sides use 1280 × 900 CSS pixels. Candidate capture used 1,600 ms after load. The original live capture files do not record the reference delay or browser build. The command below gives the matching public-page recipe with the same delay for a fresh comparison.
 
 Run from the checkout root. The reference files are already packaged. No live page is required to rescore them. For a fresh candidate start the Web Host with the package registry, run `layout`, profile `sandbox`. As in [the capture script](../../scripts/capture-evidence.cjs), use a separate Infra client with the same run and state directory, call `env.snapshot` for the current version, then `env.load_seed` with [the full snapshot](../../fixtures/seed-full.json) and `virtual_now` of `2026-12-31T12:00:00-05:00`. The synthetic account is `acct_inventor_01`. Use the Host's origin as `URL` and its single-use access link as `ACCESS`. Use a scratch directory as `OUT`.
 

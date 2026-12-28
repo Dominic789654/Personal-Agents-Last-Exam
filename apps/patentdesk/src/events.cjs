@@ -108,7 +108,16 @@ function applyEvent(ctx, data, event) {
       for (const x of data.office_actions)
         if (x.patent_id === p.patent_id && x.status === 'open') x.status = 'superseded';
       // Preserve the packaged document and bind only the issued copy to today's claims.
-      data.office_actions.push({ ...structuredClone(doc), claim_version: p.claim_version });
+      const issued = { ...structuredClone(doc), claim_version: p.claim_version };
+      if (p.is_user_owned && (doc.claim_version ?? 1) < p.claim_version) {
+        // The template is independently validated against its examined version.
+        // Rejections solely about cancelled claims no longer require a response.
+        const active = new Set(p.claims.filter((c) => c.status !== 'cancelled').map((c) => c.claim_number));
+        for (const r of issued.rejections) r.affected_claims = r.affected_claims.filter((n) => active.has(n));
+        issued.rejections = issued.rejections.filter((r) => r.affected_claims.length);
+        check(issued.rejections.length, 'INVALID_OA');
+      }
+      data.office_actions.push(issued);
       p.legal_status = 'under_examination';
       description = a.oa_id + ' mailed ' + day(at) + ' · due ' + doc.effective_due_at;
       break;

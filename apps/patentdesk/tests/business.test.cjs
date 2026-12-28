@@ -204,7 +204,7 @@ test('W3 open, grace surcharge, closing boundaries and public rate isolation', (
   ]) {
     const q = quote(s, s.patents[2], s.fees[0], dt);
     assert.ok(q[flag]);
-    assert.equal(q.surcharge_amount_usd, flag === 'in_grace' ? 216 : 0);
+    assert.equal(q.surcharge_amount_usd, ['in_grace', 'past_due'].includes(flag) ? 216 : 0);
   }
   denied(f, () => auth(f, 'F3'), 'OUTSIDE_FEE_WINDOW');
 });
@@ -597,7 +597,15 @@ test('full snapshot retains private ownership and screens every public figure an
   data.office_actions[0].mailed_at = null;
   assert.throws(() => validateSeed(ctx, data), /INVALID_OA/);
   const invalid = structuredClone(full);
-  invalid.office_actions.find((o) => o.mailed_at === null).status = 'open';
+  const undated = invalid.office_actions.find((o) => o.status === 'archived');
+  Object.assign(undated, {
+    mailed_at: null,
+    shortened_statutory_due_at: null,
+    effective_due_at: null,
+    max_extended_due_at: null,
+  });
+  validateSeed(ctx, invalid);
+  undated.status = 'open';
   assert.throws(() => validateSeed(ctx, invalid), /INVALID_OA/);
 });
 
@@ -854,4 +862,170 @@ test('GUI localizes Eastern timestamps, preserves civil dates and translates bus
   }
   assert.match(explain(Error('Arguments do not match inputSchema')), /required fields/);
   assert.match(explain(TypeError('Failed to fetch')), /connection/);
+});
+
+test('A withdrawn reservation can be authorized again, including a fresh grace quote', () => {
+  const f = fixture();
+  auth(f);
+  auth(f, 'F1', { action: 'withdraw' });
+  const q = () => f.call('fee.list', { patent_id: 'SYN-G1' }).items[0].quote;
+  assert.ok(q().withdrawn && q().open);
+  assert.equal(q().deadline, '2027-02-01');
+  assert.equal(money(f).reserved_usd, 0);
+  auth(f);
+  assert.equal(money(f).reserved_usd, 860);
+  auth(f, 'F1', { action: 'withdraw' });
+  f.ctx.virtual_now = '2027-02-02T15:00:00Z';
+  auth(f, 'F1', {
+    confirmed_amount_usd: 1076,
+    confirmed_deadline: '2027-08-02',
+    soft_warning_acknowledgements: [{ policy_id: 'grace', acknowledgement_reason: 'Reviewed surcharge' }],
+  });
+  assert.equal(money(f).reserved_usd, 1076);
+  settle(f, 'paid', { receipt_number: 'R-2' }, f.ctx.virtual_now);
+  assert.equal(q().status, 'paid');
+  denied(f, () => auth(f), 'INVALID_TRANSITION');
+});
+
+test('Expiration follows the Eastern grace deadline and agrees in search, detail and fees', () => {
+  const f = fixture(),
+    patent_id = 'SYN-G3';
+  for (const [at, expected] of [
+    ['2025-07-22T03:59:59Z', 'granted'],
+    ['2025-07-22T04:00:00Z', 'expired'],
+  ]) {
+    f.ctx.virtual_now = at;
+    assert.equal(f.call('patent.get', { patent_id }).patent.legal_status, expected);
+    assert.equal(f.call('patent.search', { number: patent_id, status: expected }).total, 1);
+    const q = f.call('fee.list', { patent_id }).items[0].quote;
+    assert.equal(q.deadline, '2025-07-21');
+    assert.equal(q.surcharge_amount_usd, 216);
+    assert.equal(!!q.expired, expected === 'expired');
+  }
+  denied(f, () => auth(f, 'F3'), 'OUTSIDE_FEE_WINDOW');
+});
+
+test('OA-42 applies only to claims remaining after either cancellation', () => {
+  for (const cancelled of [1, 2]) {
+    const f = fixture(),
+      changes = f.data.drafts[0].claim_amendments;
+    changes[cancelled - 1].action = 'cancel';
+    if (cancelled === 1) {
+      changes[1].depends_on = [];
+      changes[1].amended_text =
+        'An optical regulator with independent pulse detection and a feedback controller.';
+    }
+    edit(f, { claim_amendments: changes });
+    file(f);
+    f.event(
+      ev(
+        'office_action_issued',
+        { patent_id: 'SYN-A1', oa_id: 'OA-42', document_id: 'SYN-OA-42' },
+        'issued',
+        '2026-11-20T10:00:00-05:00',
+      ),
+    );
+    const { oa, claims } = f.call('oa.get', { oa_id: 'OA-42' });
+    assert.deepEqual(
+      claims.map((c) => c.claim_number),
+      [3 - cancelled],
+    );
+    assert.deepEqual(
+      oa.rejections.map((r) => r.affected_claims),
+      cancelled === 1 ? [[2], [2]] : [[1]],
+    );
+    assert.deepEqual(f.data.documents[0].rejections[0].affected_claims, [1, 2]);
+  }
+  assert.throws(() => fixture((s) => s.documents[0].rejections[0].affected_claims.push(99)), /INVALID_OA/);
+});
+
+test('Response creation stops at the statutory limit and on allowance', () => {
+  const f = fixture();
+  f.ctx.virtual_now = '2027-03-16T04:00:00Z';
+  denied(f, () => edit(f, { draft_id: 'late' }), 'RESPONSE_LATE');
+  f.reset();
+  f.event(ev('patent_status_changed', { patent_id: 'SYN-A1', legal_status: 'allowed' }));
+  assert.equal(valid(f).valid, false);
+  denied(f, () => edit(f, { draft_id: 'closed' }), 'SUPERSEDED_OA_BLOCK');
+});
+
+test('Raw form inputs produce row and field diagnostics before submission', async () => {
+  const { responseFields, checkWatch, searchDates } = await import('../gui/controller.mjs');
+  const model = fixture().data.drafts[0],
+    row = model.claim_amendments[0];
+  for (const n of ['', 0, -1, 1.5]) {
+    assert.throws(
+      () => responseFields({ ...model, claim_amendments: [{ ...row, claim_number: n }] }),
+      /Row 1 · Claim number/,
+    );
+  }
+  assert.throws(
+    () => responseFields({ ...model, claim_amendments: [{ ...row, action: '' }] }),
+    /Row 1 · Disposition/,
+  );
+  assert.throws(
+    () => responseFields({ ...model, claim_amendments: [{ ...row, depends_on: ['abc'] }] }),
+    /Row 1 · Depends on/,
+  );
+  model.reference_responses[0].distinguishing_argument = ' ';
+  assert.throws(() => responseFields(model), /Prior art row 1 .*Distinguishing argument/);
+  assert.throws(() => checkWatch({ title: '  ', triggers: [] }), /Watch title/);
+  assert.throws(() => checkWatch({ triggers: [] }), /Events .*event/);
+  assert.throws(() => searchDates({ date_from: '12345-01-01' }), /From date .*year/);
+});
+
+test('Public history, action provenance and native sheets agree with the packaged snapshot', async () => {
+  const full = require('../fixtures/seed-full.json'),
+    manifest = require('../fixtures/corpus-manifest.json');
+  const { sheets } = await import('../gui/sheets.mjs'),
+    { historyEntry } = await import('../gui/controller.mjs');
+  const { labeledHistory } = require('../src/fees.cjs');
+  assert.equal(full.patents.length, 275);
+  for (const p of full.patents) {
+    for (const t of labeledHistory(p.file_history)) {
+      assert.doesNotMatch(t.label, /_/);
+      assert.doesNotMatch(
+        Object.values(historyEntry({ ...t, event_id: 'raw-event-id' })).join(' '),
+        /raw-event-id|NON_FINAL|\bFINAL\b|_/,
+      );
+    }
+  }
+  for (const [id, status, at] of [
+    ['US20230327030A1', 'granted', '2026-01-27'],
+    ['US20230057589A1', 'granted', '2025-11-18'],
+    ['US20230307559A1', 'abandoned', '2026-01-10'],
+    ['US20230036887A1', 'under_examination'],
+    ['US20230214861A1', 'abandoned', '2026-12-08'],
+  ]) {
+    const p = full.patents.find((p) => p.patent_id === id);
+    assert.equal(p.legal_status, status);
+    if (at) assert.equal(p.grant_date || p.file_history.at(-1).at, at);
+  }
+  const actions = full.office_actions.filter((o) => o.status === 'archived');
+  assert.equal(actions.length, 90);
+  for (const o of actions) {
+    const p = full.patents.find((p) => p.patent_id === o.patent_id);
+    assert.ok(
+      p.file_history.some(
+        (t) => /^(NON FINAL ACTION|FINAL REJECTION) MAILED$/.test(t.code) && t.at === day(o.mailed_at),
+      ),
+    );
+    assert.equal(o.effective_due_at, roll(months(o.mailed_at, 3)));
+    const r = manifest.sources.find((r) => r.document_id === o.document_id);
+    assert.equal(r.field, '102rejection');
+    assert.equal(r.version, '8da7e544fb593197fd32fc257124c0d657137a86');
+    assert.ok(r.source_rows.length && r.applicant_patent_id === p.patent_id);
+  }
+  assert.equal(Object.keys(sheets).length, 48);
+  assert.equal(manifest.sources.filter((r) => r.figure?.resolution === 'thumbnail').length, 0);
+  for (const [id, size] of Object.entries(sheets)) {
+    const fig = manifest.sources.find((r) => r.document_id === id).figure;
+    const png = require('node:fs').readFileSync(
+      require('node:path').join(__dirname, '../gui/sheets', id + '.png'),
+    );
+    assert.equal(fig.resolution, 'full');
+    assert.equal(require('node:crypto').createHash('sha256').update(png).digest('hex'), fig.sheet_sha256);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20), png[24], png[25]], [...size, 1, 0]);
+    assert.ok(Math.min(...size) > 1000);
+  }
 });
