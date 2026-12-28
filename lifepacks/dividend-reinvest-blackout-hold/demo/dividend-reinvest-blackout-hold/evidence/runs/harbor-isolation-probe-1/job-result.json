@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "8806e278-6cba-47dd-934d-ee3cbff92cd2",
+  "started_at": "2026-12-28T01:35:58.005540",
+  "updated_at": "2026-12-28T01:36:54.023563",
+  "finished_at": "2026-12-28T01:36:54.023563",
+  "n_total_trials": 1,
+  "stats": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "oracle__adhoc": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "E1": 0.0,
+            "E2": 0.0,
+            "E3": 0.0,
+            "E4": 0.0,
+            "E5": 0.0,
+            "F1": 0.0,
+            "F2": 0.0,
+            "F3": 0.0,
+            "max_score": 20.0,
+            "pass": 0.0,
+            "reward": 0.0,
+            "score": 0.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "pass": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "score": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "max_score": {
+            "20": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "E1": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "E2": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "E3": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "E4": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "E5": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "F1": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "F2": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          },
+          "F3": {
+            "0": [
+              "pr656-v52-b2-probe__bcGXFkj"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "ce1cb9a8-5439-48d3-a46d-ed22a7811633",
+  "started_at": "2026-12-28T01:36:58.502355",
+  "updated_at": "2026-12-28T01:41:07.374245",
+  "finished_at": "2026-12-28T01:41:07.374245",
+  "n_total_trials": 1,
+  "stats": {
+    "n_completed_trials": 1,
+    "n_errored_trials": 0,
+    "n_running_trials": 0,
+    "n_pending_trials": 0,
+    "n_cancelled_trials": 0,
+    "n_retries": 0,
+    "evals": {
+      "claude-code__claude-opus-5-5__adhoc": {
+        "n_trials": 1,
+        "n_errors": 0,
+        "metrics": [
+          {
+            "E1": 6.0,
+            "E2": 5.0,
+            "E3": 4.0,
+            "E4": 3.0,
+            "E5": 2.0,
+            "F1": 0.0,
+            "F2": 0.0,
+            "F3": 0.0,
+            "max_score": 20.0,
+            "pass": 1.0,
+            "reward": 1.0,
+            "score": 20.0
+          }
+        ],
+        "pass_at_k": {},
+        "reward_stats": {
+          "reward": {
+            "1": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "pass": {
+            "1": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "score": {
+            "20": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "max_score": {
+            "20": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "E1": {
+            "6": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "E2": {
+            "5": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "E3": {
+            "4": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "E4": {
+            "3": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "E5": {
+            "2": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "F1": {
+            "0": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "F2": {
+            "0": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          },
+          "F3": {
+            "0": [
+              "pr656-v52-b2-hinted__qKQvUGC"
+            ]
+          }
+        },
+        "exception_stats": {}
+      }
+    },
+    "n_input_tokens": 1658401,
+    "n_cache_tokens": 1457976,
+    "n_output_tokens": 14781,
+    "cost_usd": 1.5892962000000002
+  }
+}

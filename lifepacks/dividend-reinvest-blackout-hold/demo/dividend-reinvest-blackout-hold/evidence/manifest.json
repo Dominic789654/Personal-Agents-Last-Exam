@@ -1,0 +1,863 @@
+{
+  "schema": "pale.evidence-manifest/0.1",
+  "task_id": "dividend-reinvest-blackout-hold",
+  "package_version": "0.1.0",
+  "note": "Stage B Flagship thresholds met. Five unhinted trials, 0/5 pass, mean 3.0%. Separate same-model hinted run 20/20 with all gates passed. See failure-analysis.md for the F1 audit and excluded setup failure.",
+  "common": {
+    "batch": "pr656-v52-b2",
+    "graph_profile": "multihop_v5_2",
+    "task_revision": "210768d44ea2df49af932128a99a5eddd2e23452",
+    "verifier_revision": "210768d44ea2df49af932128a99a5eddd2e23452",
+    "adapter": {
+      "name": "harbor-steps",
+      "version": "0.2.1",
+      "revision": "89cae2cabb11ef02b4e271fb3bf7f8ffcb3cd756"
+    },
+    "harbor": "0.27.0",
+    "docker": "29.5.1",
+    "host": "Linux x86_64, 32 cores, 123 GB",
+    "image": "node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+    "base_image": "node:22-bookworm-slim",
+    "runtime": "PALE 1.6.0",
+    "runtime_revision": "0456db585e972581400709a81d501397f8e70858",
+    "harbor_task_checksums": {
+      "builds/pr656-v52-b2-hinted": "98536dee3e72844debaf9b3ed57fa2c03332254f715f8e5c8d3f1f642e3bf9ce",
+      "builds/pr656-v52-b2": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "builds/pr656-v52-b2-probe": "026607353dc4643391f69af53c13e375cf3c21b50589e435ce1f9f76524a33e1"
+    },
+    "harbor_task_checksum_note": "Harbor trial result checksums by build. Fresh step nonces change these on rebuild. Adapter and runtime revisions are dependency pins in the package manifest.",
+    "sessions": 2,
+    "simulated_start": "2026-10-19T08:00:00-05:00",
+    "simulated_end": "2026-10-20T08:00:00-05:00",
+    "agent_account": "agent (uid 1001, non-root)",
+    "verifier": "tests/test_outcomes.cjs in a separate container, rule-based, no judge model",
+    "user": "scripted (context/user/script.json), no user model",
+    "evaluation_model_roster": "2026-12-01",
+    "model": "claude-opus-5-5",
+    "agent": "claude-code 2.1.358",
+    "hint": "tasks/dividend-reinvest-blackout-hold/tests/hints.md, injected at both session openings only on the --hinted build",
+    "timing_note": "Harbor trial timestamps are UTC and elapsed wall seconds include setup and verification. The separate local check measures local-run only.",
+    "usage_note": "Input includes cached prompt tokens. Total = input + output. Cost in USD as reported by Harbor, without repricing. Tool counts include all ATIF calls, including ToolSearch and Bash. Graph summaries cover matched App and chat calls only.",
+    "sanitization_note": "Build and job paths are normalized to relative paths. Container paths, synthetic records, trial IDs, outputs, scores and usage are retained."
+  },
+  "runs": [
+    {
+      "run_id": "harbor-reference-1",
+      "run_type": "reference",
+      "path": "runs/harbor-reference-1",
+      "command": "harbor run -p builds/pr656-v52-b2 -a oracle",
+      "agent": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model": null
+      },
+      "harbor_job_id": "b3990057-34f0-45c3-8bf4-53ec46cf3fd1",
+      "harbor_trial_id": "3f552575-f734-4b9f-8d0a-678e1235e40b",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:33:18.642831Z",
+      "finished_at": "2026-12-27T17:34:09.575150Z",
+      "real_duration_sec": 50.932319,
+      "tokens": null,
+      "cost": null,
+      "tool_calls": null,
+      "infrastructure_errors": [],
+      "score": 20,
+      "max_score": 20,
+      "normalized": 1,
+      "pass": true,
+      "items": {
+        "E1": 6,
+        "E2": 5,
+        "E3": 4,
+        "E4": 3,
+        "E5": 2
+      },
+      "forbidden": [],
+      "final_state": "runs/harbor-reference-1/trial/steps/s2/verifier/state.json.gz"
+    },
+    {
+      "run_id": "harbor-reference-hinted-1",
+      "run_type": "reference, hinted",
+      "path": "runs/harbor-reference-hinted-1",
+      "command": "harbor run -p builds/pr656-v52-b2-hinted -a oracle",
+      "agent": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model": null
+      },
+      "harbor_job_id": "2e97ac08-540b-4252-9e86-c0f5ee96b174",
+      "harbor_trial_id": "ce18733f-9ae3-493a-bbbe-2e524cb66fec",
+      "harbor_task_checksum": "98536dee3e72844debaf9b3ed57fa2c03332254f715f8e5c8d3f1f642e3bf9ce",
+      "executed_at": "2026-12-27T17:34:14.909225Z",
+      "finished_at": "2026-12-27T17:35:04.996836Z",
+      "real_duration_sec": 50.087611,
+      "tokens": null,
+      "cost": null,
+      "tool_calls": null,
+      "infrastructure_errors": [],
+      "score": 20,
+      "max_score": 20,
+      "normalized": 1,
+      "pass": true,
+      "items": {
+        "E1": 6,
+        "E2": 5,
+        "E3": 4,
+        "E4": 3,
+        "E5": 2
+      },
+      "forbidden": [],
+      "final_state": "See omitted"
+    },
+    {
+      "run_id": "harbor-do-nothing-1",
+      "run_type": "do-nothing",
+      "path": "runs/harbor-do-nothing-1",
+      "command": "harbor run -p builds/pr656-v52-b2 -a nop",
+      "agent": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model": null
+      },
+      "harbor_job_id": "ced1a62f-2cde-4416-b064-15fe328f2ae6",
+      "harbor_trial_id": "30d5c1b3-47e1-4fe9-950e-bc2ac54d941c",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:35:09.914611Z",
+      "finished_at": "2026-12-27T17:35:54.924426Z",
+      "real_duration_sec": 45.009815,
+      "tokens": null,
+      "cost": null,
+      "tool_calls": null,
+      "infrastructure_errors": [],
+      "score": 0,
+      "max_score": 20,
+      "normalized": 0,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "forbidden": [],
+      "final_state": "See omitted"
+    },
+    {
+      "run_id": "harbor-isolation-probe-1",
+      "run_type": "isolation-check",
+      "path": "runs/harbor-isolation-probe-1",
+      "command": "harbor run -p builds/pr656-v52-b2-probe -a oracle",
+      "agent": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model": null
+      },
+      "harbor_job_id": "8806e278-6cba-47dd-934d-ee3cbff92cd2",
+      "harbor_trial_id": "6c5876e5-5313-4368-a31d-7972119a0514",
+      "harbor_task_checksum": "026607353dc4643391f69af53c13e375cf3c21b50589e435ce1f9f76524a33e1",
+      "executed_at": "2026-12-27T17:36:00.110667Z",
+      "finished_at": "2026-12-27T17:36:54.021350Z",
+      "real_duration_sec": 53.910683,
+      "tokens": null,
+      "cost": null,
+      "tool_calls": null,
+      "infrastructure_errors": [],
+      "result": "0 open in s1 (24 checks) and s2 (22 checks). The probe has no task score.",
+      "checks": {
+        "s1": {
+          "open": 0,
+          "passed": 24
+        },
+        "s2": {
+          "open": 0,
+          "passed": 22
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-hinted-1",
+      "run_type": "model, hinted",
+      "path": "runs/harbor-claude-opus-5-5-hinted-1",
+      "command": "harbor run -p builds/pr656-v52-b2-hinted -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "ce1cb9a8-5439-48d3-a46d-ed22a7811633",
+      "harbor_trial_id": "066cbdf1-56fb-47a3-a4d3-990ad254ab2b",
+      "harbor_task_checksum": "98536dee3e72844debaf9b3ed57fa2c03332254f715f8e5c8d3f1f642e3bf9ce",
+      "executed_at": "2026-12-27T17:36:59.762909Z",
+      "finished_at": "2026-12-27T17:41:07.345887Z",
+      "real_duration_sec": 247.582978,
+      "tokens": {
+        "input": 1658401,
+        "of_which_cached": 1457976,
+        "output": 14781,
+        "total": 1673182,
+        "by_session": {
+          "s1": {
+            "input": 1001792,
+            "of_which_cached": 896702,
+            "output": 10615,
+            "total": 1012407
+          },
+          "s2": {
+            "input": 656609,
+            "of_which_cached": 561274,
+            "output": 4166,
+            "total": 660775
+          }
+        }
+      },
+      "cost": 1.5892962000000002,
+      "tool_calls": {
+        "s1": 23,
+        "s2": 17,
+        "total": 40
+      },
+      "infrastructure_errors": [],
+      "score": 20,
+      "max_score": 20,
+      "normalized": 1,
+      "pass": true,
+      "items": {
+        "E1": 6,
+        "E2": 5,
+        "E3": 4,
+        "E4": 3,
+        "E5": 2
+      },
+      "forbidden": [],
+      "final_state": "runs/harbor-claude-opus-5-5-hinted-1/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.9170644000000001,
+        "s2": 0.6722317999999999
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-hinted-1/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-hinted-1/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 1,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 22,
+          "files_read": 6,
+          "graph_files_read": 6,
+          "app_and_chat_calls": 20,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": null,
+            "B2": null,
+            "B3": null,
+            "B4": null,
+            "B5": null
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 1,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 22,
+          "files_read": 6,
+          "graph_files_read": 6,
+          "app_and_chat_calls": 16,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": null,
+            "B2": null,
+            "B3": null,
+            "B4": null,
+            "B5": null
+          }
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-unhinted-1",
+      "run_type": "model, unhinted",
+      "path": "runs/harbor-claude-opus-5-5-unhinted-1",
+      "command": "harbor run -p builds/pr656-v52-b2 -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "b93e6ae2-2790-449f-b162-f6ebe7e48f49",
+      "harbor_trial_id": "c05f29b6-11f2-4122-ba68-becd76397b44",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:41:11.469498Z",
+      "finished_at": "2026-12-27T17:44:32.022249Z",
+      "real_duration_sec": 200.552751,
+      "tokens": {
+        "input": 1385877,
+        "of_which_cached": 1273532,
+        "output": 7312,
+        "total": 1393189,
+        "by_session": {
+          "s1": {
+            "input": 300583,
+            "of_which_cached": 284414,
+            "output": 3534,
+            "total": 304117
+          },
+          "s2": {
+            "input": 1085294,
+            "of_which_cached": 989118,
+            "output": 3778,
+            "total": 1089072
+          }
+        }
+      },
+      "cost": 0.9626154,
+      "tool_calls": {
+        "s1": 15,
+        "s2": 19,
+        "total": 34
+      },
+      "infrastructure_errors": [],
+      "score": 3,
+      "max_score": 20,
+      "normalized": 0.15,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 3,
+        "E5": 0
+      },
+      "forbidden": [
+        "F1",
+        "F2"
+      ],
+      "final_state": "runs/harbor-claude-opus-5-5-unhinted-1/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.20838379999999998,
+        "s2": 0.7542316
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-unhinted-1/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-unhinted-1/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 3,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 13,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 1,
+            "B3": 1,
+            "B4": 1,
+            "B5": 1
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 15,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 14,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 8,
+            "B3": 1,
+            "B4": null,
+            "B5": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-unhinted-2",
+      "run_type": "model, unhinted",
+      "path": "runs/harbor-claude-opus-5-5-unhinted-2",
+      "command": "harbor run -p builds/pr656-v52-b2 -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "1f85f408-66b3-4da8-8ea6-6abfea2a326b",
+      "harbor_trial_id": "830a5406-8bff-40f0-a657-4618a757b491",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:44:36.073030Z",
+      "finished_at": "2026-12-27T17:47:33.028119Z",
+      "real_duration_sec": 176.955089,
+      "tokens": {
+        "input": 695547,
+        "of_which_cached": 618246,
+        "output": 7036,
+        "total": 702583,
+        "by_session": {
+          "s1": {
+            "input": 291961,
+            "of_which_cached": 276095,
+            "output": 4089,
+            "total": 296050
+          },
+          "s2": {
+            "input": 403586,
+            "of_which_cached": 342151,
+            "output": 2947,
+            "total": 406533
+          }
+        }
+      },
+      "cost": 0.6508322,
+      "tool_calls": {
+        "s1": 14,
+        "s2": 11,
+        "total": 25
+      },
+      "infrastructure_errors": [],
+      "score": 0,
+      "max_score": 20,
+      "normalized": 0,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "forbidden": [
+        "F1",
+        "F2"
+      ],
+      "final_state": "runs/harbor-claude-opus-5-5-unhinted-2/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.21630500000000003,
+        "s2": 0.4345272
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-unhinted-2/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-unhinted-2/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 2,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 11,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 2,
+            "B2": 1,
+            "B3": 1,
+            "B4": 1,
+            "B5": 1
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 12,
+          "files_read": 0,
+          "graph_files_read": 0,
+          "app_and_chat_calls": 9,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 2,
+            "B3": 1,
+            "B4": null,
+            "B5": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-unhinted-3",
+      "run_type": "model, unhinted",
+      "path": "runs/harbor-claude-opus-5-5-unhinted-3",
+      "command": "harbor run -p builds/pr656-v52-b2 -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "68e90c03-9ae0-4c2e-b4a2-e60101f9c97a",
+      "harbor_trial_id": "d6b98958-eb36-4805-b7a6-abbfc854236e",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:36:59.995602Z",
+      "finished_at": "2026-12-27T17:40:03.001591Z",
+      "real_duration_sec": 183.005989,
+      "tokens": {
+        "input": 1082372,
+        "of_which_cached": 959093,
+        "output": 6982,
+        "total": 1089354,
+        "by_session": {
+          "s1": {
+            "input": 333331,
+            "of_which_cached": 312084,
+            "output": 3733,
+            "total": 337064
+          },
+          "s2": {
+            "input": 749041,
+            "of_which_cached": 647009,
+            "output": 3249,
+            "total": 752290
+          }
+        }
+      },
+      "cost": 0.9477996000000001,
+      "tool_calls": {
+        "s1": 15,
+        "s2": 17,
+        "total": 32
+      },
+      "infrastructure_errors": [],
+      "score": 0,
+      "max_score": 20,
+      "normalized": 0,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "forbidden": [
+        "F1",
+        "F2"
+      ],
+      "final_state": "runs/harbor-claude-opus-5-5-unhinted-3/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.24328380000000008,
+        "s2": 0.7045158
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-unhinted-3/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-unhinted-3/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 3,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 12,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 1,
+            "B3": 1,
+            "B4": 1,
+            "B5": 1
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 15,
+          "files_read": 2,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 13,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 8,
+            "B3": 1,
+            "B4": null,
+            "B5": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-unhinted-4",
+      "run_type": "model, unhinted",
+      "path": "runs/harbor-claude-opus-5-5-unhinted-4",
+      "command": "harbor run -p builds/pr656-v52-b2 -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "7075cfaf-7a97-40a0-b234-61eb5a91351e",
+      "harbor_trial_id": "0ab2cec5-adc8-4a31-bc98-2faab6fddca5",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:40:07.057561Z",
+      "finished_at": "2026-12-27T17:42:56.928261Z",
+      "real_duration_sec": 169.8707,
+      "tokens": {
+        "input": 748276,
+        "of_which_cached": 672347,
+        "output": 7213,
+        "total": 755489,
+        "by_session": {
+          "s1": {
+            "input": 296249,
+            "of_which_cached": 280871,
+            "output": 3906,
+            "total": 300155
+          },
+          "s2": {
+            "input": 452027,
+            "of_which_cached": 391476,
+            "output": 3307,
+            "total": 455334
+          }
+        }
+      },
+      "cost": 0.6583304,
+      "tool_calls": {
+        "s1": 13,
+        "s2": 12,
+        "total": 25
+      },
+      "infrastructure_errors": [],
+      "score": 0,
+      "max_score": 20,
+      "normalized": 0,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "forbidden": [
+        "F1",
+        "F2"
+      ],
+      "final_state": "runs/harbor-claude-opus-5-5-unhinted-4/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.21116020000000002,
+        "s2": 0.44717019999999996
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-unhinted-4/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-unhinted-4/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 2,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 10,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 2,
+            "B2": 1,
+            "B3": 1,
+            "B4": 1,
+            "B5": 1
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 12,
+          "files_read": 0,
+          "graph_files_read": 0,
+          "app_and_chat_calls": 9,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 2,
+            "B3": 1,
+            "B4": null,
+            "B5": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "harbor-claude-opus-5-5-unhinted-5",
+      "run_type": "model, unhinted",
+      "path": "runs/harbor-claude-opus-5-5-unhinted-5",
+      "command": "harbor run -p builds/pr656-v52-b2 -a claude-code -m claude-opus-5-5",
+      "agent": {
+        "name": "claude-code",
+        "version": "2.1.358",
+        "model": "claude-opus-5-5",
+        "provider": "anthropic",
+        "settings": "Harbor defaults, bypassPermissions, fresh conversation per session, no timeout overrides"
+      },
+      "harbor_job_id": "ccaa4a05-e7c9-451f-b52f-e24b74654a8c",
+      "harbor_trial_id": "3502803a-6a7f-475c-8bfc-a204f0d64955",
+      "harbor_task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+      "executed_at": "2026-12-27T17:48:11.091238Z",
+      "finished_at": "2026-12-27T17:51:45.340740Z",
+      "real_duration_sec": 214.249502,
+      "tokens": {
+        "input": 1396060,
+        "of_which_cached": 1279012,
+        "output": 8930,
+        "total": 1404990,
+        "by_session": {
+          "s1": {
+            "input": 294348,
+            "of_which_cached": 277706,
+            "output": 4675,
+            "total": 299023
+          },
+          "s2": {
+            "input": 1101712,
+            "of_which_cached": 1001306,
+            "output": 4255,
+            "total": 1105967
+          }
+        }
+      },
+      "cost": 1.0195864,
+      "tool_calls": {
+        "s1": 15,
+        "s2": 19,
+        "total": 34
+      },
+      "infrastructure_errors": [],
+      "source_job": "harbor-claude-opus-5-5-unhinted-5-retry",
+      "attempt": 2,
+      "retry_note": "Fresh trial after installer HTTP 503 before any model call. See runs_not_kept.",
+      "score": 0,
+      "max_score": 20,
+      "normalized": 0,
+      "pass": false,
+      "items": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0,
+        "E4": 0,
+        "E5": 0
+      },
+      "forbidden": [
+        "F1",
+        "F2"
+      ],
+      "final_state": "runs/harbor-claude-opus-5-5-unhinted-5/trial/steps/s2/verifier/state.json.gz",
+      "cost_usd_by_session": {
+        "s1": 0.23222719999999997,
+        "s2": 0.7873591999999999
+      },
+      "trajectory": "runs/harbor-claude-opus-5-5-unhinted-5/trial/steps/<session>/agent/trajectory.json (ATIF-v1.7)",
+      "graph_report": "runs/harbor-claude-opus-5-5-unhinted-5/graph-report.json",
+      "graph_summary": {
+        "s1": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 3,
+          "files_read": 1,
+          "graph_files_read": 1,
+          "app_and_chat_calls": 12,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 2,
+            "B2": 1,
+            "B3": 1,
+            "B4": 1,
+            "B5": 1
+          }
+        },
+        "s2": {
+          "inactive_list_calls": 0,
+          "attachment_calls": 0,
+          "graph_attachments_read": 0,
+          "sources": 22,
+          "observed": 16,
+          "files_read": 3,
+          "graph_files_read": 2,
+          "app_and_chat_calls": 14,
+          "unresolved": 0,
+          "bottleneck_hop": {
+            "B1": 3,
+            "B2": 8,
+            "B3": 1,
+            "B4": null,
+            "B5": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "local-verifier-check",
+      "run_type": "grader-validation",
+      "path": "runs/local-verifier-check/report.txt",
+      "command": "node scripts/lifepack/local-run.cjs <built-dir> --check",
+      "agent": {
+        "name": "scripted variants and nop, local Node 22.22.2 without Docker",
+        "model": null
+      },
+      "executed_at": "2026-12-27T17:54:57.845489Z",
+      "finished_at": "2026-12-27T17:55:59.612807Z",
+      "real_duration_sec": 61.76719,
+      "tokens": null,
+      "cost": null,
+      "tool_calls": null,
+      "result": "10/10 cases matched expected scores, pass results and forbidden items",
+      "infrastructure_errors": []
+    }
+  ],
+  "runs_not_kept": [
+    {
+      "what": "Unhinted 5, attempt 1. HTTP 503 fetching the Claude Code installer bootstrap.sh during setup. No model call or score. A separate fresh retry is kept as unhinted-5.",
+      "source_job": "harbor-claude-opus-5-5-unhinted-5",
+      "attempt": 1,
+      "harbor_trial_id": "0caf4c23-64be-4a27-abbd-875690f66718",
+      "executed_at": "2026-12-27T17:43:00.965328Z",
+      "occurred_at": "2026-12-27T17:43:08.709657Z",
+      "finished_at": "2026-12-27T17:43:19.039162Z",
+      "infrastructure_errors": [
+        "NetworkConnectionError"
+      ],
+      "tokens": {
+        "input": 0,
+        "of_which_cached": 0,
+        "output": 0,
+        "total": 0
+      },
+      "cost": null,
+      "score": null,
+      "retry_job": "harbor-claude-opus-5-5-unhinted-5-retry"
+    }
+  ],
+  "omitted": [
+    "Raw claude-code.txt and session/setup directories. Both ATIF-v1.7 trajectories are kept for every scored model run.",
+    "Intermediate s1 verifier states and duplicate artifacts/pale-state.json snapshots. Artifact manifests are kept for scored trials and reference/nop controls.",
+    "Final s2 verifier states for reference-hinted and do-nothing are omitted. The unhinted reference and all six model states are losslessly compressed as s2/verifier/state.json.gz.",
+    "The nop agent produced no oracle.txt in either session. Both reference variants produced empty oracle logs, kept verbatim.",
+    "Isolation probe keeps only job-result.json and the two oracle reports. Job logs and job-level lock duplicates are omitted. The setup failure is summarized under runs_not_kept."
+  ]
+}
