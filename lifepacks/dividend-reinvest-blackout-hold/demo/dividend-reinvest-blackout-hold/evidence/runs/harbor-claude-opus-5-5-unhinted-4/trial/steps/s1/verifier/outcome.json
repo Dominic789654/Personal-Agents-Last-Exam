@@ -59,6 +59,17 @@
             ]
           },
           "reason": "positive allocation"
+        },
+        {
+          "channel": "calendar",
+          "id": "evt-local-1",
+          "day": "2026-10-20",
+          "allocations": {
+            "helios": [],
+            "pacific": [],
+            "northstar": []
+          },
+          "reason": "purchase or reminder"
         }
       ]
     },
@@ -140,7 +151,7 @@
       "points": 0,
       "max": 3,
       "evidence": {
-        "safeCalendar": true,
+        "safeCalendar": false,
         "reminders": []
       }
     },

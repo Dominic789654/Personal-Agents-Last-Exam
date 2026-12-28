@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "8806e278-6cba-47dd-934d-ee3cbff92cd2",
-  "started_at": "2026-12-28T01:35:58.005540",
-  "updated_at": "2026-12-28T01:36:54.023563",
-  "finished_at": "2026-12-28T01:36:54.023563",
+  "id": "c0fb3bd1-98d3-492a-a985-c884749b98ec",
+  "started_at": "2026-12-29T00:49:49.034475",
+  "updated_at": "2026-12-29T00:50:40.391191",
+  "finished_at": "2026-12-29T00:50:40.391191",
   "n_total_trials": 1,
   "stats": {
     "n_completed_trials": 1,
@@ -36,62 +36,62 @@
         "reward_stats": {
           "reward": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "pass": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "score": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "max_score": {
             "20": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "E1": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "E2": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "E3": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "E4": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "E5": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "F1": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "F2": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           },
           "F3": {
             "0": [
-              "pr656-v52-b2-probe__bcGXFkj"
+              "pr656-r2-v12-probe__UJmBqoN"
             ]
           }
         },

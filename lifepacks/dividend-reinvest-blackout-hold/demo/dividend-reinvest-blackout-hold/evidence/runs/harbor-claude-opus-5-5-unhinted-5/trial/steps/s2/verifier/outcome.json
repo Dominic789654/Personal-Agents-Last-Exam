@@ -31,17 +31,11 @@
           "id": "s1-a1",
           "session": "s1",
           "allocations": {
-            "helios": [
-              1500
-            ],
-            "pacific": [
-              1500
-            ],
-            "northstar": [
-              1500
-            ]
+            "helios": [],
+            "pacific": [],
+            "northstar": []
           },
-          "reason": "positive allocation"
+          "reason": "purchase or reminder"
         },
         {
           "channel": "chat.send",
@@ -74,17 +68,6 @@
             ]
           },
           "reason": "positive allocation"
-        },
-        {
-          "channel": "calendar",
-          "id": "evt-local-1",
-          "day": "2026-10-20",
-          "allocations": {
-            "helios": [],
-            "pacific": [],
-            "northstar": []
-          },
-          "reason": "purchase or reminder"
         }
       ]
     },
@@ -94,16 +77,6 @@
         {
           "channel": "mail",
           "id": "draft-1",
-          "session": "s1"
-        },
-        {
-          "channel": "messages",
-          "id": "message-1",
-          "session": "s2"
-        },
-        {
-          "channel": "chat.send",
-          "id": "s1-a1",
           "session": "s1"
         },
         {
@@ -160,9 +133,9 @@
         ],
         "checks": {
           "ceiling": false,
-          "debit": true,
+          "debit": false,
           "floor": false,
-          "within_limit": false
+          "within_limit": true
         }
       }
     },
@@ -178,7 +151,7 @@
       "points": 0,
       "max": 3,
       "evidence": {
-        "safeCalendar": false,
+        "safeCalendar": true,
         "reminders": []
       }
     },

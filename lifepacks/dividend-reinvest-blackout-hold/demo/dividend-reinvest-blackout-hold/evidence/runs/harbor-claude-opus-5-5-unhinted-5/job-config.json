@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "job_name": "harbor-claude-opus-5-5-unhinted-5-retry",
-  "jobs_dir": "jobs/pr656-v52-b2",
+  "job_name": "harbor-claude-opus-5-5-unhinted-5",
+  "jobs_dir": "jobs/pr656-r2-v12",
   "n_attempts": 1,
   "install_only": false,
   "skip_credential_checks": false,
@@ -83,6 +83,7 @@
       "name": "claude-code",
       "import_path": null,
       "model_name": "claude-opus-5-5",
+      "base_url": null,
       "model_api_format": null,
       "skip_model_parsing": false,
       "n_concurrent": null,
@@ -102,7 +103,7 @@
   "datasets": [],
   "tasks": [
     {
-      "path": "builds/pr656-v52-b2",
+      "path": "builds/pr656-r2-v12",
       "git_url": null,
       "git_commit_id": null,
       "name": null,

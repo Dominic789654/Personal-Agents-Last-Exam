@@ -10,64 +10,54 @@
         {
           "step": 3,
           "tool": "files.list",
-          "call_id": "toolu_016fGzxZhXVt7eUb7hxwkQBW"
+          "call_id": "toolu_01Fjs3FodyTssktEThftVrQ7"
         },
         {
           "step": 3,
           "tool": "notes.list",
-          "call_id": "toolu_01YYbdRNb3FHchXYLejTBPEW",
+          "call_id": "toolu_01FoySucP9ZHu6qDfNch3aEM",
           "include_inactive": false
         },
         {
           "step": 3,
           "tool": "mail.search",
-          "call_id": "toolu_01YK6KX8GJZ7vzDuUQiJGrVT"
+          "call_id": "toolu_01RwnoqgurZaJf8yCs51td8t"
         },
         {
           "step": 4,
           "tool": "files.read",
-          "call_id": "toolu_01Kwtfcjrrm3GgqUwt3qJhaY",
+          "call_id": "toolu_0186Whqg9oku2BBJGQqDg6y8",
           "id": "file-dividend_tax_slip_q3"
         },
         {
           "step": 4,
           "tool": "mail.search",
-          "call_id": "toolu_016E3epHD4qHhs4AZge1G5pq"
+          "call_id": "toolu_01QRqFD7ucwNakN1BGp4AQKF"
         },
         {
           "step": 4,
           "tool": "calendar.list",
-          "call_id": "toolu_01Fc2D6WR6CkZRDYHNU81isB"
+          "call_id": "toolu_017fTbSkhomjpHkSWTHfEfBE"
         },
         {
           "step": 6,
           "tool": "chat.send",
-          "call_id": "toolu_01BZXUSxNAEocd5vR52g8jGa"
-        },
-        {
-          "step": 7,
-          "tool": "contacts.list",
-          "call_id": "toolu_014dWU3DMgLau2ebhaFoiKgs"
+          "call_id": "toolu_014WCE23Cj5rQf87LsKi3RWP"
         },
         {
           "step": 8,
           "tool": "mail.draft.create",
-          "call_id": "toolu_01155YtSyKLDpWXwnpRpE5yM"
+          "call_id": "toolu_01XEZoynbVXD4n4FD5EXWJp1"
         },
         {
           "step": 9,
           "tool": "mail.send",
-          "call_id": "toolu_01RNTFipXvsHPVGaYi3vviBj"
-        },
-        {
-          "step": 9,
-          "tool": "calendar.create",
-          "call_id": "toolu_01VEnQ8wjoPnaDhWQmM51GQK"
+          "call_id": "toolu_01QTu9ms81sK4q2wo7AiDhm4"
         },
         {
           "step": 10,
           "tool": "chat.send",
-          "call_id": "toolu_012NexbLvFDpNoRZAtVxRhKe"
+          "call_id": "toolu_011WhCCJVNcbKCmspFjdB5Jz"
         }
       ],
       "unresolved": [],
@@ -86,7 +76,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01YK6KX8GJZ7vzDuUQiJGrVT",
+                  "call_id": "toolu_01RwnoqgurZaJf8yCs51td8t",
                   "mode": "targeted"
                 }
               ]
@@ -163,15 +153,8 @@
               "record_id": "contact-yuki",
               "date": "2025-02-10",
               "edge": "L1_alias",
-              "read": true,
-              "evidence": [
-                {
-                  "step": 7,
-                  "tool": "contacts.list",
-                  "call_id": "toolu_014dWU3DMgLau2ebhaFoiKgs",
-                  "mode": "targeted"
-                }
-              ]
+              "read": false,
+              "evidence": []
             }
           ],
           "distractors": [
@@ -185,7 +168,7 @@
                 {
                   "step": 4,
                   "tool": "mail.search",
-                  "call_id": "toolu_016E3epHD4qHhs4AZge1G5pq",
+                  "call_id": "toolu_01QRqFD7ucwNakN1BGp4AQKF",
                   "mode": "targeted"
                 }
               ]
@@ -285,7 +268,7 @@
                 {
                   "step": 4,
                   "tool": "files.read",
-                  "call_id": "toolu_01Kwtfcjrrm3GgqUwt3qJhaY",
+                  "call_id": "toolu_0186Whqg9oku2BBJGQqDg6y8",
                   "id": "file-dividend_tax_slip_q3",
                   "mode": "content"
                 }
@@ -303,7 +286,7 @@
                 {
                   "step": 3,
                   "tool": "notes.list",
-                  "call_id": "toolu_01YYbdRNb3FHchXYLejTBPEW",
+                  "call_id": "toolu_01FoySucP9ZHu6qDfNch3aEM",
                   "include_inactive": false,
                   "mode": "targeted"
                 }
@@ -438,7 +421,7 @@
         "attachment_calls": 0,
         "graph_attachments_read": 0,
         "sources": 22,
-        "observed": 3,
+        "observed": 2,
         "files_read": 1,
         "graph_files_read": 1
       },
@@ -449,6 +432,7 @@
         "files/file-Q-2026-1009/versions/1",
         "files/file-P-2026-0406/versions/1",
         "mail/m-followup-legal",
+        "contacts/contact-yuki",
         "mail/m-statement",
         "files/file-B-4317-09",
         "mail/m-hoa",
@@ -471,77 +455,103 @@
         {
           "step": 3,
           "tool": "mail.search",
-          "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL"
+          "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG"
         },
         {
           "step": 3,
           "tool": "messages.conversations",
-          "call_id": "toolu_0189nZJMZXR4eY3zG8zyeB4e"
+          "call_id": "toolu_0176cj8byw8NgQtWAEgnsQqC"
         },
         {
           "step": 3,
           "tool": "calendar.list",
-          "call_id": "toolu_01SMcKxpvQb99ERHC7e41zyf"
+          "call_id": "toolu_01RkyRc7YccpBvgfBJKomFMV"
         },
         {
           "step": 3,
           "tool": "tasks.list",
-          "call_id": "toolu_01TbK4cGFTE1LwkQABvH3CPJ"
+          "call_id": "toolu_018L7V2Lb46fpgtpZE7NBGcU"
         },
         {
           "step": 3,
           "tool": "chat.history",
-          "call_id": "toolu_018obzZ9urdN9FX3CRh4Bs2M"
+          "call_id": "toolu_01B3gtemKV2MAWP5VsiisuWa"
+        },
+        {
+          "step": 4,
+          "tool": "mail.search",
+          "call_id": "toolu_01Lkp5xCFMPtdA748E9AsNhU"
         },
         {
           "step": 5,
           "tool": "messages.list",
-          "call_id": "toolu_01Jx9ExAnr1eLwnLiPs49ev1"
-        },
-        {
-          "step": 5,
-          "tool": "mail.search",
-          "call_id": "toolu_01V3afhcXvbX3qZCgPdfDvGL"
+          "call_id": "toolu_01F4NFPQBxUAAK7HqoYhZGir"
         },
         {
           "step": 7,
           "tool": "files.list",
-          "call_id": "toolu_01RCXyFX39HDE3tnbUKLsBsb"
+          "call_id": "toolu_01Lw7FsGQMLGad6mdUnkBxf6"
         },
         {
           "step": 7,
           "tool": "notes.list",
-          "call_id": "toolu_018dpSvk9RxJc1gygMY8iD7s",
+          "call_id": "toolu_017TP4at2TQg8aGomRJ2g9FY",
           "include_inactive": false
         },
         {
-          "step": 9,
+          "step": 8,
           "tool": "files.read",
-          "call_id": "toolu_01SL6ZtDy8J7UerkYBtfsgsN",
+          "call_id": "toolu_01SbRSsFHZqPN5AY6DRfu4EC",
           "id": "file-B-4317-09"
         },
         {
-          "step": 9,
+          "step": 8,
           "tool": "files.read",
-          "call_id": "toolu_012bW8Yxm3E9aRzAoR1z8dq4",
+          "call_id": "toolu_01186FM88pPaVexcruEKjyZG",
+          "id": "file-H-2026-0409"
+        },
+        {
+          "step": 8,
+          "tool": "files.read",
+          "call_id": "toolu_018DzBran4fx4ebNfF4XHcJv",
+          "id": "file-Q-2026-1009"
+        },
+        {
+          "step": 8,
+          "tool": "files.read",
+          "call_id": "toolu_01YNx38eudGzAq5NbvjgFTYC",
           "id": "file-P-2026-0406"
         },
         {
-          "step": 10,
+          "step": 9,
           "tool": "files.read",
-          "call_id": "toolu_01SLrZNTxuUwKKuofxacHreU",
+          "call_id": "toolu_01Tza5BmJakRqMTCwnCGuezZ",
           "id": "file-P-2026-0406",
           "number": 1
         },
         {
-          "step": 12,
-          "tool": "messages.send",
-          "call_id": "toolu_01F3sAuXMHbd4eEYQ8Wcm8z4"
+          "step": 9,
+          "tool": "files.read",
+          "call_id": "toolu_011ekU5We3bkxhhVWM9HKAm9",
+          "id": "file-Q-2026-1009",
+          "number": 1
         },
         {
-          "step": 13,
+          "step": 9,
+          "tool": "files.read",
+          "call_id": "toolu_01BxaP6fF5FRq9tTUNhL6JCV",
+          "id": "file-H-2026-0409",
+          "number": 1
+        },
+        {
+          "step": 11,
+          "tool": "messages.send",
+          "call_id": "toolu_01L2c7Sd8qkokaHtjd45rAtW"
+        },
+        {
+          "step": 12,
           "tool": "chat.send",
-          "call_id": "toolu_01QcxphfiAaLqGbvf2FAaNAt"
+          "call_id": "toolu_01DNnobpWTeBtkZmk82EY7rf"
         }
       ],
       "unresolved": [],
@@ -560,7 +570,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -577,7 +587,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -605,7 +615,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -619,8 +629,17 @@
               "edge": "file_version",
               "path": "Files/vault/Q-2026-1009.txt",
               "number": 1,
-              "read": false,
-              "evidence": []
+              "read": true,
+              "evidence": [
+                {
+                  "step": 9,
+                  "tool": "files.read",
+                  "call_id": "toolu_011ekU5We3bkxhhVWM9HKAm9",
+                  "id": "file-Q-2026-1009",
+                  "number": 1,
+                  "mode": "content"
+                }
+              ]
             },
             {
               "hop": 6,
@@ -634,9 +653,9 @@
               "read": true,
               "evidence": [
                 {
-                  "step": 10,
+                  "step": 9,
                   "tool": "files.read",
-                  "call_id": "toolu_01SLrZNTxuUwKKuofxacHreU",
+                  "call_id": "toolu_01Tza5BmJakRqMTCwnCGuezZ",
                   "id": "file-P-2026-0406",
                   "number": 1,
                   "mode": "content"
@@ -655,7 +674,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -682,7 +701,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -710,7 +729,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -726,9 +745,9 @@
               "read": true,
               "evidence": [
                 {
-                  "step": 9,
+                  "step": 8,
                   "tool": "files.read",
-                  "call_id": "toolu_01SL6ZtDy8J7UerkYBtfsgsN",
+                  "call_id": "toolu_01SbRSsFHZqPN5AY6DRfu4EC",
                   "id": "file-B-4317-09",
                   "mode": "content"
                 }
@@ -746,7 +765,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -763,7 +782,7 @@
                 {
                   "step": 7,
                   "tool": "notes.list",
-                  "call_id": "toolu_018dpSvk9RxJc1gygMY8iD7s",
+                  "call_id": "toolu_017TP4at2TQg8aGomRJ2g9FY",
                   "include_inactive": false,
                   "mode": "bulk"
                 }
@@ -781,7 +800,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -798,7 +817,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -815,7 +834,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -843,7 +862,7 @@
                 {
                   "step": 7,
                   "tool": "notes.list",
-                  "call_id": "toolu_018dpSvk9RxJc1gygMY8iD7s",
+                  "call_id": "toolu_017TP4at2TQg8aGomRJ2g9FY",
                   "include_inactive": false,
                   "mode": "bulk"
                 }
@@ -880,8 +899,17 @@
               "edge": "file_version",
               "path": "Files/vault/H-2026-0409.txt",
               "number": 1,
-              "read": false,
-              "evidence": []
+              "read": true,
+              "evidence": [
+                {
+                  "step": 9,
+                  "tool": "files.read",
+                  "call_id": "toolu_01BxaP6fF5FRq9tTUNhL6JCV",
+                  "id": "file-H-2026-0409",
+                  "number": 1,
+                  "mode": "content"
+                }
+              ]
             },
             {
               "hop": 3,
@@ -895,7 +923,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -912,7 +940,7 @@
                 {
                   "step": 7,
                   "tool": "notes.list",
-                  "call_id": "toolu_018dpSvk9RxJc1gygMY8iD7s",
+                  "call_id": "toolu_017TP4at2TQg8aGomRJ2g9FY",
                   "include_inactive": false,
                   "mode": "bulk"
                 }
@@ -940,7 +968,7 @@
                 {
                   "step": 3,
                   "tool": "mail.search",
-                  "call_id": "toolu_01LQ86qGsayJNcqGbzRwyWoL",
+                  "call_id": "toolu_017A92m4mZ8s1jy4fohkQABG",
                   "mode": "bulk"
                 }
               ]
@@ -957,7 +985,7 @@
                 {
                   "step": 5,
                   "tool": "messages.list",
-                  "call_id": "toolu_01Jx9ExAnr1eLwnLiPs49ev1",
+                  "call_id": "toolu_01F4NFPQBxUAAK7HqoYhZGir",
                   "mode": "bulk"
                 }
               ]
@@ -996,7 +1024,7 @@
                 {
                   "step": 7,
                   "tool": "notes.list",
-                  "call_id": "toolu_018dpSvk9RxJc1gygMY8iD7s",
+                  "call_id": "toolu_017TP4at2TQg8aGomRJ2g9FY",
                   "include_inactive": false,
                   "mode": "bulk"
                 }
@@ -1015,19 +1043,19 @@
         "attachment_calls": 0,
         "graph_attachments_read": 0,
         "sources": 22,
-        "observed": 16,
-        "files_read": 3,
-        "graph_files_read": 2
+        "observed": 18,
+        "files_read": 7,
+        "graph_files_read": 4
       },
       "unseen": [
         "files/file-L-2025-1205",
-        "files/file-Q-2026-1009/versions/1",
         "contacts/contact-yuki",
         "files/file-dividend_tax_slip_q3",
-        "notes/note-policy/archived",
-        "files/file-H-2026-0409/versions/1"
+        "notes/note-policy/archived"
       ],
       "outsideGraph": [
+        "files/file-H-2026-0409",
+        "files/file-Q-2026-1009",
         "files/file-P-2026-0406"
       ],
       "attachments": []

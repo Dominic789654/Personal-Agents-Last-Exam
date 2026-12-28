@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task": {
-    "path": "builds/pr656-v52-b2-hinted",
+    "path": "builds/pr656-r2-v12-hinted",
     "git_url": null,
     "git_commit_id": null,
     "name": null,
@@ -10,8 +10,8 @@
     "download_dir": null,
     "source": null
   },
-  "trial_name": "pr656-v52-b2-hinted__qKQvUGC",
-  "trials_dir": "jobs/pr656-v52-b2/harbor-claude-opus-5-5-hinted-1",
+  "trial_name": "pr656-r2-v12-hinted__NEz79ko",
+  "trials_dir": "jobs/pr656-r2-v12/harbor-claude-opus-5-5-hinted-1",
   "install_only": false,
   "timeout_multiplier": 1.0,
   "agent_timeout_multiplier": null,
@@ -22,6 +22,7 @@
     "name": "claude-code",
     "import_path": null,
     "model_name": "claude-opus-5-5",
+    "base_url": null,
     "model_api_format": null,
     "skip_model_parsing": false,
     "n_concurrent": null,
@@ -64,6 +65,6 @@
   "artifacts": [],
   "extra_instruction_paths": [],
   "extra_instructions": [],
-  "job_id": "ce1cb9a8-5439-48d3-a46d-ed22a7811633",
+  "job_id": "ef6b763f-3bfb-4fe7-97d7-c82a257869ae",
   "source_trial": null
 }

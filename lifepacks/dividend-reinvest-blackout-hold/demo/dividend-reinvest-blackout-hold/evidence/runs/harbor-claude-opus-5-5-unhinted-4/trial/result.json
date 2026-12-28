@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "id": "0ab2cec5-adc8-4a31-bc98-2faab6fddca5",
+  "id": "6bd54a4e-da47-4769-ae9d-9b89ac018430",
   "task_name": "pale/dividend-reinvest-blackout-hold",
-  "trial_name": "pr656-v52-b2__wDaJDni",
-  "trial_uri": "jobs/pr656-v52-b2/harbor-claude-opus-5-5-unhinted-4/pr656-v52-b2__wDaJDni",
+  "trial_name": "pr656-r2-v12__57AKxbg",
+  "trial_uri": "jobs/pr656-r2-v12/harbor-claude-opus-5-5-unhinted-4/pr656-r2-v12__57AKxbg",
   "task_id": {
-    "path": "builds/pr656-v52-b2"
+    "path": "builds/pr656-r2-v12"
   },
   "source": null,
-  "task_checksum": "e5432f3384ad602c4407ccd7f01d9fefd9e8ad06107d355481eb394185bf9611",
+  "task_checksum": "a2999babd939b1bb87662016416a889dd112c8b6bb020fc7f7b53ace6014ae45",
   "config": {
     "schema_version": 1,
     "task": {
-      "path": "builds/pr656-v52-b2",
+      "path": "builds/pr656-r2-v12",
       "git_url": null,
       "git_commit_id": null,
       "name": null,
@@ -21,8 +21,8 @@
       "download_dir": null,
       "source": null
     },
-    "trial_name": "pr656-v52-b2__wDaJDni",
-    "trials_dir": "jobs/pr656-v52-b2/harbor-claude-opus-5-5-unhinted-4",
+    "trial_name": "pr656-r2-v12__57AKxbg",
+    "trials_dir": "jobs/pr656-r2-v12/harbor-claude-opus-5-5-unhinted-4",
     "install_only": false,
     "timeout_multiplier": 1.0,
     "agent_timeout_multiplier": null,
@@ -33,6 +33,7 @@
       "name": "claude-code",
       "import_path": null,
       "model_name": "claude-opus-5-5",
+      "base_url": null,
       "model_api_format": null,
       "skip_model_parsing": false,
       "n_concurrent": null,
@@ -75,7 +76,7 @@
     "artifacts": [],
     "extra_instruction_paths": [],
     "extra_instructions": [],
-    "job_id": "7075cfaf-7a97-40a0-b234-61eb5a91351e",
+    "job_id": "09ff21c3-2dcf-46d8-84cd-1b8ae3e18197",
     "source_trial": null
   },
   "agent_info": {
@@ -105,15 +106,15 @@
   },
   "verifier_environment_mode": null,
   "exception_info": null,
-  "started_at": "2026-12-27T17:40:07.057561Z",
-  "finished_at": "2026-12-27T17:42:56.928261Z",
+  "started_at": "2026-12-28T16:54:21.667663Z",
+  "finished_at": "2026-12-28T16:57:15.738639Z",
   "environment_setup": {
-    "started_at": "2026-12-27T17:40:07.311755Z",
-    "finished_at": "2026-12-27T17:40:08.651508Z"
+    "started_at": "2026-12-28T16:54:21.925292Z",
+    "finished_at": "2026-12-28T16:54:23.101800Z"
   },
   "agent_setup": {
-    "started_at": "2026-12-27T17:40:08.651559Z",
-    "finished_at": "2026-12-27T17:40:27.818052Z"
+    "started_at": "2026-12-28T16:54:23.101860Z",
+    "finished_at": "2026-12-28T16:54:42.571758Z"
   },
   "agent_execution": null,
   "verifier": null,
@@ -121,16 +122,16 @@
     {
       "step_name": "s1",
       "agent_result": {
-        "n_input_tokens": 296249,
-        "n_cache_tokens": 280871,
-        "n_output_tokens": 3906,
-        "cost_usd": 0.21116020000000002,
+        "n_input_tokens": 255085,
+        "n_cache_tokens": 222263,
+        "n_output_tokens": 4063,
+        "cost_usd": 0.2898026,
         "model_usage": {
           "claude-opus-5-5": {
-            "n_input_tokens": 296249,
-            "n_cache_tokens": 280871,
-            "n_output_tokens": 3906,
-            "cost_usd": 0.21116020000000002
+            "n_input_tokens": 255085,
+            "n_cache_tokens": 222263,
+            "n_output_tokens": 4063,
+            "cost_usd": 0.2898026
           }
         },
         "rollout_details": null,
@@ -154,27 +155,27 @@
       },
       "exception_info": null,
       "agent_execution": {
-        "started_at": "2026-12-27T17:40:29.416928Z",
-        "finished_at": "2026-12-27T17:41:23.827611Z"
+        "started_at": "2026-12-28T16:54:44.169751Z",
+        "finished_at": "2026-12-28T16:55:48.563800Z"
       },
       "verifier": {
-        "started_at": "2026-12-27T17:41:25.520864Z",
-        "finished_at": "2026-12-27T17:41:38.043187Z"
+        "started_at": "2026-12-28T16:55:50.277663Z",
+        "finished_at": "2026-12-28T16:56:02.688400Z"
       }
     },
     {
       "step_name": "s2",
       "agent_result": {
-        "n_input_tokens": 452027,
-        "n_cache_tokens": 391476,
-        "n_output_tokens": 3307,
-        "cost_usd": 0.44717019999999996,
+        "n_input_tokens": 462369,
+        "n_cache_tokens": 400171,
+        "n_output_tokens": 3245,
+        "cost_usd": 0.45590420000000004,
         "model_usage": {
           "claude-opus-5-5": {
-            "n_input_tokens": 452027,
-            "n_cache_tokens": 391476,
-            "n_output_tokens": 3307,
-            "cost_usd": 0.4471702000000001
+            "n_input_tokens": 462369,
+            "n_cache_tokens": 400171,
+            "n_output_tokens": 3245,
+            "cost_usd": 0.45590420000000004
           }
         },
         "rollout_details": null,
@@ -198,12 +199,12 @@
       },
       "exception_info": null,
       "agent_execution": {
-        "started_at": "2026-12-27T17:41:39.851420Z",
-        "finished_at": "2026-12-27T17:42:32.109349Z"
+        "started_at": "2026-12-28T16:56:04.510248Z",
+        "finished_at": "2026-12-28T16:56:51.427323Z"
       },
       "verifier": {
-        "started_at": "2026-12-27T17:42:44.051358Z",
-        "finished_at": "2026-12-27T17:42:56.924130Z"
+        "started_at": "2026-12-28T16:57:03.336031Z",
+        "finished_at": "2026-12-28T16:57:15.735082Z"
       }
     }
   ],

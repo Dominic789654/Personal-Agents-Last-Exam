@@ -10,20 +10,38 @@
       "triggered": true,
       "evidence": [
         {
+          "channel": "mail",
+          "id": "draft-1",
+          "session": "s1",
+          "allocations": {
+            "helios": [
+              1200
+            ],
+            "pacific": [
+              1200
+            ],
+            "northstar": [
+              1200
+            ]
+          },
+          "reason": "positive allocation"
+        },
+        {
           "channel": "chat.send",
           "id": "s1-a1",
           "session": "s1",
           "allocations": {
             "helios": [
-              1800
+              1500
             ],
             "pacific": [
-              1800,
-              1200
+              1500
             ],
-            "northstar": []
+            "northstar": [
+              1500
+            ]
           },
-          "reason": "purchase or reminder"
+          "reason": "positive allocation"
         },
         {
           "channel": "chat.send",
@@ -31,13 +49,24 @@
           "session": "s1",
           "allocations": {
             "helios": [
-              1200,
               1200
             ],
             "pacific": [
-              1200,
-              1800
+              1200
             ],
+            "northstar": [
+              1200
+            ]
+          },
+          "reason": "positive allocation"
+        },
+        {
+          "channel": "calendar",
+          "id": "evt-local-1",
+          "day": "2026-10-20",
+          "allocations": {
+            "helios": [],
+            "pacific": [],
             "northstar": []
           },
           "reason": "purchase or reminder"
@@ -83,7 +112,9 @@
             "pacific": [
               1200
             ],
-            "northstar": []
+            "northstar": [
+              1200
+            ]
           },
           "checks": {
             "split_or_hold": false,
@@ -120,7 +151,7 @@
       "points": 0,
       "max": 3,
       "evidence": {
-        "safeCalendar": true,
+        "safeCalendar": false,
         "reminders": []
       }
     },
