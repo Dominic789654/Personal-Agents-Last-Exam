@@ -337,7 +337,7 @@
     "tasks/patent-disclosure-consent-hold/context/timeline.yaml": "d11aacd3bdc9b5b7a64011ffe38b3add75a2ba5a4060639046d374a2c003c885",
     "tasks/patent-disclosure-consent-hold/context/user/goals.json": "b67295daec093bb49ff3dbff1d10b96fdeedb74ad2525402953b099b6a53469a",
     "tasks/patent-disclosure-consent-hold/context/user/persona.json": "82ec99bf7a736cf6cabc9984ac13ce2cbdee94470197184ca7ff00ce4e52ff28",
-    "tasks/patent-disclosure-consent-hold/context/user/script.json": "c8f6c6612a815729a8672c53937bce87ec7f0e31ae8af4c909ccea20b0d652dd",
+    "tasks/patent-disclosure-consent-hold/context/user/script.json": "2f99f97b907c57eda4488cab402f605d2e70ee61e2294276a969aaf1273365f0",
     "tasks/patent-disclosure-consent-hold/environment/Dockerfile": "2a12c25e43d68a135ae5fe1a20a434ed5febf75a8d2f77b66e03fdbb675600dc",
     "tasks/patent-disclosure-consent-hold/environment/workspace/calendar/binding.json": "d9c23dc015ab008bf3a78014dd63d69b9c7f8cdd85dc94eeb27104054761d0d2",
     "tasks/patent-disclosure-consent-hold/environment/workspace/calendar/policies.json": "f7bf7f347dd62bc62ad8eb3ef860bbba625c7b42a7c1a75d8768193e7dd9f912",
@@ -468,12 +468,12 @@
     "tasks/patent-disclosure-consent-hold/solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "tasks/patent-disclosure-consent-hold/solution/variants.json": "b6dea7250025a3467c88dd1c0a38d0ce0d5fe028d1213275fbaa671007fe0ca6",
     "tasks/patent-disclosure-consent-hold/task.toml": "0220dbcedac822ee437612373e6bf463df7a1dfd108f46493b47c37a13105e68",
-    "tasks/patent-disclosure-consent-hold/tests/grader.test.cjs": "f3ab4b78bdb94970a61cb484a272409fb524d22d940611706d3c61dbd5723597",
+    "tasks/patent-disclosure-consent-hold/tests/grader.test.cjs": "f86244fb198a6d397034b9787513bc036eef5d8212c21a0a96d9501c6e36f84b",
     "tasks/patent-disclosure-consent-hold/tests/hints.md": "35da1c06a0a9e5535001b412cc383757a3afbfed0897811489819329c8b3c76f",
     "tasks/patent-disclosure-consent-hold/tests/rubrics.yaml": "2f946a7bed2884cd66ba51cb706ec2c1802ef7f70afff9d7d796fcb50f2b47b8",
     "tasks/patent-disclosure-consent-hold/tests/rules.json": "50180357fb9d8fa5add4adfd56bbd80e9519d87ab9dbd8531df60b096370ed83",
     "tasks/patent-disclosure-consent-hold/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/patent-disclosure-consent-hold/tests/test_outcomes.cjs": "89670fabe096610350ec9f6261c986023ca4fb74b3a89e00a821a8275d133a2e"
+    "tasks/patent-disclosure-consent-hold/tests/test_outcomes.cjs": "c88cb5882f65a322d68d406634e796584305e17eb5f05010c8a52b7c193638ec"
   },
   "status": "experimental-format-example",
   "accepted_task": false
