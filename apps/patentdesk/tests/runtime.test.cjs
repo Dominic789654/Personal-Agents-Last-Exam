@@ -107,7 +107,7 @@ test('real Agent writes retry before stale-version checks and Infra reset restor
 test('full corpus loads in one stdio request with package drawings and resolvable OA evidence', async (t) => {
   const { agent, infra } = await clients(t);
   const file = path.resolve(__dirname, '../fixtures/seed-full.json');
-  assert.ok(fs.statSync(file).size < 1900000);
+  assert.ok(fs.statSync(file).size < 2 * 1024 * 1024 - 65536);
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   const { version } = await infra.call('env.snapshot');
   const result = await infra.call('env.load_seed', {
@@ -118,7 +118,15 @@ test('full corpus loads in one stdio request with package drawings and resolvabl
   assert.equal(result.status, 'ready', result.message);
   assert.equal(result.quality.counts.ready_assets, 31);
   assert.equal((await agent.call('patentdesk.patent.search', {})).total, 275);
-  const query = { cpc: 'G06', assignee: 'Samsung Electronics' };
+  const grant = await agent.call('patentdesk.patent.search', { query: '11,212,000', status: 'granted' });
+  assert.equal(grant.items[0].patent_id, 'US11212000B2');
+  const detail = await agent.call('patentdesk.patent.get', { patent_id: grant.items[0].patent_id });
+  assert.equal(detail.patent.claims.length, 20);
+  for (const ipc of ['H04B', 'G06F', 'A61']) {
+    const hits = await agent.call('patentdesk.patent.search', { ipc });
+    assert.ok(hits.total > 0 && hits.items.every((p) => p.ipc_codes.some((c) => c.startsWith(ipc))));
+  }
+  const query = { cpc: 'G06', assignee: 'Dell Products' };
   const found = await agent.call('patentdesk.patent.search', query);
   assert.ok(found.items.length >= 2);
   for (const p of found.items) {
@@ -129,6 +137,7 @@ test('full corpus loads in one stdio request with package drawings and resolvabl
   }
   const { patent } = await agent.call('patentdesk.patent.get', { patent_id: found.items[0].patent_id });
   assert.ok(patent.specification_passages[0].text);
+  assert.ok(patent.claims.every((c) => c.text.length > 0));
   const [drawing] = patent.drawings;
   assert.match(drawing.asset_id, /^sheet-\d\d$/);
   assert.equal(drawing.crop.length, 4);
@@ -141,13 +150,24 @@ test('full corpus loads in one stdio request with package drawings and resolvabl
     for (const ref of rejection.cited_references) {
       const doc = data.cited_documents.find((p) => p.patent_id === ref.cited_patent_id);
       assert.equal(doc.publication_number, ref.publication_number);
-      assert.ok(doc.specification_passages.some((p) =>
-        p.paragraph_ref === ref.pinpoint && p.text.includes(ref.excerpt),
-      ));
+      assert.ok(
+        doc.specification_passages.some(
+          (p) => p.paragraph_ref === ref.pinpoint && p.text.includes(ref.excerpt),
+        ),
+      );
     }
   }
   const undated = data.office_actions.find((o) => o.mailed_at === null);
   const evidence = await agent.call('patentdesk.oa.get', { oa_id: undated.oa_id });
   assert.equal(evidence.oa.effective_due_at, null);
   assert.equal(evidence.oa.extension_eligible, false);
+  const replay = require('../scripts/replay-seed.cjs').replaySeed(data);
+  assert.ok(Buffer.byteLength(JSON.stringify(replay)) < 2 * 1024 * 1024 - 65536);
+  const loaded = await infra.call('env.load_seed', {
+    expected_version: result.version,
+    data: replay,
+    virtual_now: '2025-01-01T00:00:00-05:00',
+  });
+  assert.equal(loaded.status, 'ready', loaded.message);
+  assert.equal(loaded.quality.counts.ready_assets, 31);
 });

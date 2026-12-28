@@ -1,8 +1,8 @@
 # PatentDesk
 
-Offline US patent research, docket monitoring, simulated prosecution and maintenance. The audited [full seed](fixtures/seed-full.json) packages 270 public records and five synthetic private cases. The 30 monochrome drawing sheets and one synthetic figure total 670,028 bytes. The default smoke fixture has two historical records and the five private cases.
+Offline US patent research, docket monitoring, simulated prosecution and maintenance. The audited [full seed](fixtures/seed-full.json) packages 270 public records and five synthetic private cases. The 30 monochrome sheets and one optical probe drawing total 1,047,962 bytes. The default smoke fixture has two historical records and the five private cases.
 
-See the [eight-route GUI sequences, MCP receipts and Mail checks](evidence/README.md) and [corpus coverage and provenance](evidence/corpus-coverage.md). Human visual and rights review and some reference comparisons remain open. No real filing, payment or external account is involved.
+See the [eight-route GUI sequences, MCP receipts and Mail checks](evidence/README.md) and [corpus coverage and provenance](evidence/corpus-coverage.md). The [layout comparison](evidence/layout/report/index.html) scored 0.86 across three public pages. Human visual and rights review remains open. No real filing, payment or external account is involved.
 
 ## Run
 
@@ -50,7 +50,7 @@ Every write requires `expected_version` from the observed read and a new `reques
 
 MPEP §§ 2506 and 710 guide civil-date arithmetic. Deadlines are inclusive in America/New_York. Count months from the unadjusted anchor, clamp month ends and roll the final deadline over weekends and observed federal holidays. The simulation covers eligible three-month Office Actions under 37 CFR 1.136(a). Zero months keeps the current deadline. Higher totals credit the amounts already paid. The statutory cap is six months from mailing, with the same final business-day rule. Emergency closures and special prosecution procedures are outside the model.
 
-US465588A and US10000000B2 supply bibliographic facts via Google Patents, two short historical figure descriptions and the M1551 and M1552 payment records. The summaries are authored for demonstration. All private claims, examiner scenarios, assignments, drawings, notices and decisions are synthetic. MIT applies to the code and authored fixtures. Source patent materials retain their own status. [Dataset](contribution/dataset.json) tracks pending review.
+US465588A and US10000000B2 supply bibliographic facts via Google Patents, two short historical figure descriptions and the M1551 and M1552 payment records. The summaries are authored for demonstration. Private claims, examiner scenarios, assignments, notices and decisions are synthetic. The SYN-A1 illustration comes from [US10031021B2](https://patents.google.com/patent/US10031021B2/en). MIT applies to the code and authored fixtures. Source patent materials retain their own status. [Dataset](contribution/dataset.json) tracks pending review.
 
 ## Optional Mail 1.3.0
 
@@ -64,6 +64,8 @@ After a local event commits, Infra may call [publish](src/publisher.cjs) with tr
 
 Load [seed-full.json](fixtures/seed-full.json) as `data` in `env.load_seed` with the current `expected_version`. Use `virtual_now` of `2026-12-31T12:00:00-05:00` for the complete view. The [integration test](tests/runtime.test.cjs) exercises the actual request, combined CPC and assignee search, drawings and citation retrieval. The package contains 31 figure-sheet parent objects alongside the case records. Core counts both types during seed import. Each crop uses pixel coordinates in x, y, width, height order.
 
-The public OA view combines transaction dates with Patent Mechanics first-action family labels. The mappings to 102 and 103 and the overlapping cited paragraphs are derived. Original examiner letters are not included. Closed public evidence without a recorded mailing has null mailing and deadline dates. The original labels and matched published claim numbers are in [the manifest](fixtures/corpus-manifest.json).
+[USPTO Patent Public Search](https://ppubs.uspto.gov/) supplies the issued and published text and classifications. All 270 public records have IPC and CPC codes, three whole paragraphs and all numbered claims. The seed carries claim metadata for all 5,010 numbers, including cancellations. To fit Core's 2 MiB inbound limit, the plug-in resolves text by publication and one-based claim number from [the packaged claim text](fixtures/public-claims.json) when absent inline. US11212000B2 carries its 20 claims inline. Search, patent reads and OA reads use the full text.
+
+The 90 public [USPTO Office Action](https://patentcenter.uspto.gov/) files contain examiner excerpts and 102 verified paragraph links. Each link includes the cited publication, pinpoint and complete paragraph. Published claims can differ from amended claims. The UI preserves the examiner's numbering and shows matches to the publication separately. [Google Patents](https://patents.google.com/) supplies available legal events and drawing images. Where the mailing cannot be uniquely identified, dates remain null and no citation is replayed. See [source limits](evidence/corpus-coverage.md#source-limits).
 
 For chronological scenarios use [replay-seed.cjs](scripts/replay-seed.cjs) to prepare the starting data and load it with the clock at `2025-01-01T00:00:00-05:00`. Apply the manifest's `replay` envelopes in order. The research snapshot already contains the observed windows and actions.

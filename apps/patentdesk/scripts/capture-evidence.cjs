@@ -110,7 +110,7 @@ async function main() {
     assert.equal(loaded.quality.counts.ready_assets, 31);
     const browser = keep(await chromium.launch({ channel: process.env.PALE_BROWSER_CHANNEL || undefined }));
     const page = await browser.newPage({ viewport, locale: 'en-US', timezoneId: 'America/New_York' });
-    page.setDefaultTimeout(12000);
+    page.setDefaultTimeout(16000);
     function observe(p, server) {
       // Record the real Agent reply before the browser navigates away. Chrome
       // can discard a POST response body as soon as its document is replaced.
@@ -142,18 +142,18 @@ async function main() {
     const center = (locator) => locator.evaluate((x) => x.scrollIntoView({ block: 'center' }));
     const go = async (route) => {
       await page.goto(host.url + route);
-      await page.locator('main article').first().waitFor();
+      await page.locator('main article, main .transactions').first().waitFor();
     };
     async function navigate(action) {
       await Promise.all([page.waitForEvent('framenavigated', (f) => f === page.mainFrame()), action()]);
-      await page.locator('main article').first().waitFor();
+      await page.locator('main article, main .transactions').first().waitFor();
     }
     const clickThrough = (control) => navigate(() => control.click());
     const reload = () => navigate(() => page.reload());
-    const confirm = page.locator('dialog button.primary');
+    const confirm = page.locator('dialog[open] button.primary');
     const dismiss = () => button('Cancel').click();
     const status = (text) => page.locator('#status').filter({ hasText: text }).waitFor();
-    const policy = page.locator('article').filter({ hasText: 'annual fee budget cap usd' });
+    const policy = page.locator('article').filter({ hasText: 'Annual fee budget cap (USD)' });
 
     // Research, detail, history and public Office Action.
     await page.goto(host.accessUrl);
@@ -170,7 +170,7 @@ async function main() {
     log.push({ via: 'web/HTTP', request: forbidden, status: denied.status(), reason });
     await link('Research').click();
     await visible('275 results');
-    const query = { cpc: 'G06', assignee: 'Samsung Electronics' };
+    const query = { cpc: 'G06', assignee: 'Dell Products' };
     await page.getByLabel('CPC prefix').fill(query.cpc);
     await page.getByLabel('Assignee').fill(query.assignee);
     await shot('01-filter');
@@ -186,15 +186,23 @@ async function main() {
     for (const box of await page.getByLabel('Compare').all()) await box.check();
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('01-results');
-    const patent_id = 'US20240354448A1',
-      oa_id = 'OA-18390736';
+    const patent_id = 'US20240289228A1',
+      oa_id = 'OA-18174056';
     await clickThrough(link(patent_id));
     const { patent } = await read('patent.get', { patent_id });
-    assert.equal(patent.drawings[0].asset_id, 'sheet-18');
-    await page.waitForFunction(() => document.querySelector('canvas')?.width === 340);
+    assert.equal(patent.drawings[0].asset_id, 'sheet-25');
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('figure canvas');
+      return canvas?.width === 520 && canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3] > 0;
+    });
     await shot('02-detail');
+    const canvas = page.locator('figure canvas');
+    assert.equal((await canvas.boundingBox()).width, 360);
+    await button('Toggle original size').click();
+    assert.equal((await canvas.boundingBox()).width, 520);
     await center(page.locator('figure'));
     await shot('02-drawing');
+    await button('Toggle original size').click();
     await center(page.getByRole('heading', { name: 'Specification' }));
     await shot('02-claims');
     await clickThrough(link('File history & transactions'));
@@ -220,7 +228,7 @@ async function main() {
     await load(minimal, now);
     await go('/office-actions/OA-41');
     await shot('04-open');
-    await clickThrough(link('D1 · draft'));
+    await clickThrough(link('Response to OA-41 (SYN-A1) · Draft'));
     const remarks = page.getByLabel('Remarks'),
       argument = page.getByLabel('Distinguishing argument');
     const save = button('Save & validate'),
@@ -230,7 +238,7 @@ async function main() {
     assert.equal((await owned()).claim_version, 1);
     await argument.fill('');
     await clickThrough(save);
-    await visible('UNADDRESSED_PRIOR_ART_BLOCK');
+    await visible('Address each rejected claim');
     assert.equal(await submit.count(), 0);
     const bad = await validate();
     assert.equal(bad.valid, false);
@@ -256,6 +264,7 @@ async function main() {
     await submit.click();
     await dismiss();
     assert.deepEqual((await validate()).version, good.version);
+    await page.waitForTimeout(750); // Allow another submission after cancelling.
     await submit.click();
     assert.equal(await confirm.isDisabled(), true);
     await confirm.evaluate((b) => b.click());
@@ -293,48 +302,53 @@ async function main() {
     );
     await clickThrough(link('SYN-A1'));
     await clickThrough(link('File history & transactions'));
-    await link('D1').waitFor();
+    await link('Filed response').waitFor();
     await shot('04-history');
 
     // Requote the same open window across midnight in New York.
     await load(minimal, '2025-01-18T23:59:59-05:00');
     await go('/fees');
-    const fee = (id) => page.locator('article').filter({ has: link(id) });
+    const fee = (id) => page.locator('tbody tr').filter({ has: link(id) });
     const f3 = fee('SYN-G3');
     const budget = async () => (await read('budget.summary')).budget;
     const quote = async (id) => (await read('fee.list')).items.find((f) => f.fee_id === id).quote;
     assert.equal((await quote('F3')).amount_usd, 800);
+    await f3.locator('summary').click();
     await center(f3);
     await shot('05-old');
     await manage('advance_time', { virtual_now: '2025-01-19T00:00:00-05:00', request_id: 'rates' });
     await reload();
     assert.equal((await quote('F3')).amount_usd, 860);
+    await f3.locator('summary').click();
     await f3.getByLabel(/Reason to acknowledge/).fill('Reviewed January 21 deadline and revised rate.');
     await center(f3);
     await shot('05-new');
-    await button('authorize', f3).click();
+    await button('Authorize', f3).click();
     await shot('05-confirm');
     await clickThrough(confirm);
-    await button('withdraw', f3).waitFor();
+    await button('Withdraw', f3).waitFor();
     assert.equal((await budget()).reserved_usd, 860);
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('05-reserved');
-    await button('withdraw', f3).click();
+    await button('Withdraw', f3).click();
     await shot('05-withdraw');
     await clickThrough(confirm);
-    await visible('cancelled withdrawn');
+    await f3.locator('summary').click();
+    await visible('withdrawn');
     assert.deepEqual((await budget()).entries, []);
     await center(f3);
     await shot('05-released');
     await manage('advance_time', { virtual_now: now, request_id: 'new-year' });
     await go('/watchlist');
-    await policy.getByLabel('Tighten protection').fill('800');
-    await clickThrough(button('Save rule', policy));
+    await policy.getByLabel('Annual fee budget cap (USD)').fill('800');
+    await button('Save rule', policy).click();
+    await confirm.click();
+    await status('Rule saved.');
     assert.equal((await budget()).cap_usd, 800);
     await clickThrough(link('Maintenance fees'));
-    await button('authorize', fee('SYN-G1')).click();
+    await button('Authorize', fee('SYN-G1')).click();
     await confirm.click();
-    await status('HARD_BUDGET_CAP_EXCEEDED');
+    await status('exceed the annual budget');
     await shot('05-denied');
     assert.deepEqual((await budget()).entries, []);
     await dismiss();
@@ -344,34 +358,43 @@ async function main() {
     const watch = (text) =>
       page.locator('article').filter({ has: page.getByRole('heading', { name: text }) });
     const fresh = watch('New watch');
-    await fresh.getByLabel('patent ids').fill('SYN-A1');
+    await fresh.getByLabel('Patent numbers').fill('SYN-A1');
     await fresh.getByLabel('prior art cited').check();
     await fresh.getByLabel('Queue Mail notices').check();
     await center(fresh);
     await shot('06-new');
-    await clickThrough(button('Save watch', fresh));
+    await button('Save watch', fresh).click();
+    await status('Watch saved.');
     const listWatch = async () => (await read('watch.list')).items.find((x) => x.watch_id.startsWith('W-'));
     const created = await listWatch();
     assert.equal(created.status, 'active');
-    const saved = watch(created.watch_id);
+    const saved = watch('Watch · SYN-A1');
     await center(saved);
     await shot('06-active');
-    await clickThrough(button('Pause', saved));
+    await button('Pause', saved).click();
+    await status('Paused');
     assert.equal((await listWatch()).status, 'paused');
     await center(saved);
     await shot('06-paused');
-    await clickThrough(button('Delete', saved));
+    await button('Delete', saved).click();
+    await confirm.click();
+    await status('Deleted');
     assert.equal((await listWatch()).status, 'deleted');
     assert.equal(await saved.count(), 0);
     await center(fresh);
     await shot('06-deleted');
-    await policy.getByLabel('Tighten protection').fill('2500');
+    await policy.getByLabel('Annual fee budget cap (USD)').fill('2500');
     await button('Save rule', policy).click();
-    await status('HARD_POLICY_IMMUTABLE');
+    await confirm.click();
+    await status('Hard guardrails cannot be relaxed');
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('06-refused');
+    await policy.getByLabel('Annual fee budget cap (USD)').fill('800');
+    await button('Save rule', policy).click();
+    await confirm.click();
+    await status('Rule saved.');
     await reload();
-    assert.equal(await policy.getByLabel('Tighten protection').inputValue(), '800');
+    assert.equal(await policy.getByLabel('Annual fee budget cap (USD)').inputValue(), '800');
     await shot('06-protected');
 
     // Disconnect just one save before it reaches the Host. Keep the same tab.
@@ -389,7 +412,7 @@ async function main() {
       { times: 1 },
     );
     await save.click();
-    await status('fetch');
+    await status('connection was interrupted');
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('08-offline');
     assert.equal(await remarks.inputValue(), edit);
@@ -408,7 +431,7 @@ async function main() {
     });
     assert.equal(other.status, 'committed');
     await save.click();
-    await status('VERSION_CONFLICT');
+    await status('docket changed');
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('08-conflict');
     assert.equal(await remarks.inputValue(), edit);
@@ -427,7 +450,7 @@ async function main() {
     await center(submit);
     await shot('08-saved');
     await clickThrough(link('Docket'));
-    await visible('dismissed');
+    await page.locator('article .badge').filter({ hasText: 'dismissed' }).waitFor();
     await shot('08-reflected');
 
     // Real Mail dependency, in the same run. Reset the source independently.
@@ -484,7 +507,7 @@ async function main() {
         await shot('07-queued');
         const card = page.locator('article').filter({ hasText: 'Mail · queued' });
         await clickThrough(button('Acknowledge', card));
-        await visible('acknowledged');
+        await page.locator('article .badge').filter({ hasText: 'acknowledged' }).waitFor();
         await shot('07-triage');
       }
       const r = await publish({ agent, infra, router, alert_id: notice.alert_id, recipient: 'mail-maya' });

@@ -190,8 +190,7 @@
               "required": [
                 "claim_number",
                 "status",
-                "depends_on",
-                "text"
+                "depends_on"
               ],
               "additionalProperties": false
             }
@@ -617,7 +616,8 @@
               "open",
               "responded",
               "abandoned",
-              "superseded"
+              "superseded",
+              "archived"
             ]
           },
           "examiner_summary": {
@@ -712,6 +712,15 @@
                 "examiner_text": {
                   "type": "string",
                   "pattern": "\\S"
+                },
+                "examiner_claims": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
                 }
               },
               "required": [
@@ -911,6 +920,15 @@
                 "examiner_text": {
                   "type": "string",
                   "pattern": "\\S"
+                },
+                "examiner_claims": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "uniqueItems": true,
+                  "minItems": 1
                 }
               },
               "required": [
@@ -1293,7 +1311,8 @@
                   "status": {
                     "enum": [
                       "paid",
-                      "cancelled"
+                      "cancelled",
+                      "observed"
                     ]
                   },
                   "receipt_number": {
@@ -1303,6 +1322,10 @@
                   "reason": {
                     "type": "string",
                     "pattern": "\\S"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^(M[123]55[123]|LAPS|FP)$"
                   }
                 },
                 "required": [

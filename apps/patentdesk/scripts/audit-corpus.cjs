@@ -43,6 +43,37 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
     'Cohorts must be 150 / 90 / 30',
   );
   expect(new Set(pub.flatMap((p) => p.cpc_codes.map((c) => c.slice(0, 3)))).size >= 6, 'Six CPC classes');
+  const source = new Map((manifest.sources || []).map((s) => [s.document_id, s]));
+  const seedBytes = Buffer.byteLength(JSON.stringify(seed));
+  expect(seedBytes <= 2 * 1024 * 1024 - 65536, 'Insufficient room for the stdio request envelope');
+  for (const p of pub) {
+    const id = p.patent_id;
+    expect(
+      p.ipc_codes.length && p.ipc_codes.every((x) => /^[A-H]\d{2}[A-Z]\d+\/\d+$/.test(x)),
+      'Missing or invalid IPC ' + id,
+    );
+    const grant = p.file_history.find((x) => x.code === 'GRANT');
+    if (/B[12]$/.test(id) || grant || p.grant_date || p.legal_status === 'granted') {
+      expect(
+        p.grant_date && p.grant_date === grant?.at && ['granted', 'expired'].includes(p.legal_status),
+        'Inconsistent grant date or status ' + id,
+      );
+    }
+    expect(p.claims.length && p.claims.length === source.get(id)?.claims, 'Incomplete claim set ' + id);
+    for (const c of p.claims) {
+      try {
+        const text = claimText(p, c);
+        expect(text.trim() && !text.startsWith(c.claim_number + '. '), 'Invalid claim text ' + id);
+        expect(
+          c.depends_on.every((n) => n < c.claim_number && p.claims.some((q) => q.claim_number === n)),
+          'Missing parent claim ' + id,
+        );
+      } catch {
+        errors.push('Missing claim text ' + id + ' ' + c.claim_number);
+      }
+    }
+    expect(p.specification_passages.length >= 3, 'Missing specification paragraphs ' + id);
+  }
   const inScope = (d) => d >= '2025-01-01' && d <= '2026-12-31';
   for (const stage of stages) {
     const rows = grants.filter((p) => p.selected_stage === stage);
@@ -109,6 +140,8 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
       b.length === a.integrity.bytes &&
         crypto.createHash('sha256').update(b).digest('hex') === a.integrity.sha256 &&
         b.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' &&
+        b[24] === 1 &&
+        b[25] === 0 &&
         a.mime_type === 'image/png',
       a.asset_id + ' invalid image',
     );
@@ -126,6 +159,14 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
     const [x, y, w, h] = d.crop,
       [width, height] = assets.get(d.asset_id) || [];
     expect(x + w <= width && y + h <= height && w > 0 && h > 0, 'Crop out of range ' + p.patent_id);
+    const figure = source.get(p.patent_id)?.figure;
+    expect(
+      w >= 500 &&
+        h >= 500 &&
+        figure?.asset_id === d.asset_id &&
+        JSON.stringify(figure.crop) === JSON.stringify(d.crop),
+      'Incorrect source crop ' + p.patent_id,
+    );
     sheets.add(d.asset_id);
     crops.add([d.asset_id, ...d.crop].join(':'));
   }
@@ -137,14 +178,32 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
   );
   for (const o of [...seed.office_actions, ...seed.documents]) {
     if (pub.some((x) => x.patent_id === o.patent_id)) checkDoc(o.document_id);
-    for (const r of o.rejections)
+    for (const r of o.rejections) {
+      const isPublic = apps.some((p) => p.patent_id === o.patent_id);
+      if (isPublic) {
+        const ground = /^35_USC_(102|103|112)$/.exec(r.statutory_ground);
+        expect(ground && r.examiner_text.includes(ground[1]), 'Missing examiner ground ' + o.oa_id);
+      }
       for (const ref of r.cited_references) {
+        if (isPublic) {
+          const pin = /^¶\[(\d{4})\]$/.exec(ref.pinpoint);
+          const cited = seed.cited_documents.find((d) => d.patent_id === ref.cited_patent_id);
+          expect(
+            pin &&
+              r.examiner_text.includes(pin[1]) &&
+              cited?.specification_passages.some(
+                (x) => x.paragraph_ref === ref.pinpoint && x.text === ref.excerpt,
+              ),
+            'Missing exact public pinpoint ' + ref.reference_id,
+          );
+        }
         try {
           pluginReference(seed, ref);
         } catch {
           errors.push('Unresolved pinpoint ' + ref.reference_id);
         }
       }
+    }
   }
   const months = Object.fromEntries(
     Array.from({ length: 24 }, (_, i) => [
@@ -198,6 +257,9 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
     passed: !errors.length,
     errors,
     counts,
+    seedBytes,
+    claims: pub.reduce((n, p) => n + p.claims.length, 0),
+    ipc: pub.filter((p) => p.ipc_codes.length).length,
     bytes,
     assets: catalog.assets.length,
     months,
@@ -210,7 +272,7 @@ function audit(seed, manifest, catalog = require('../contribution/assets.catalog
     replay: replayIds.size,
   };
 }
-const { resolveReference: pluginReference } = require('../src/model.cjs').domain;
+const { resolveReference: pluginReference, claimText } = require('../src/model.cjs').domain;
 module.exports = { audit };
 if (require.main === module) {
   try {

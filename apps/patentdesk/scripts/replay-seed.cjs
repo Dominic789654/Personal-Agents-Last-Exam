@@ -14,9 +14,22 @@ function replaySeed(snapshot) {
   const changed = byOperation('patent_status_changed', 'patent_id');
   const issued = byOperation('office_action_issued', 'patent_id');
   data.fees = data.fees.filter((f) => !windows.has(f.fee_id));
+  // An installment already open at the beginning of the period can be paid
+  // before its regular deadline. Retain its window but rewind the observation.
+  const observed = byOperation('maintenance_fee_settled', 'fee_id');
+  for (const f of data.fees) {
+    if (!observed.has(f.fee_id)) continue;
+    f.history = [];
+    f.status = 'scheduled';
+    f.available_at = f.window_open_at;
+  }
   for (const p of data.patents) {
-    if (grants.has(p.patent_id) || changed.has(p.patent_id) || issued.has(p.patent_id))
-      p.legal_status = p.grant_date ? 'granted' : 'pending';
+    if (grants.has(p.patent_id)) p.legal_status = 'granted';
+    else if (changed.has(p.patent_id) || issued.has(p.patent_id)) {
+      const first = events.find((e) => e.payload.patent_id === p.patent_id);
+      p.legal_status = first.payload.legal_status === 'granted' ? 'allowed' : 'pending';
+      p.grant_date = null;
+    }
   }
   for (const o of data.office_actions) {
     if (!actions.has(o.oa_id)) continue;

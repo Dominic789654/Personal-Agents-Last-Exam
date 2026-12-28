@@ -38,7 +38,7 @@
     "real_delivery": false
   },
   "limitations": [
-    "Offline simulation on public runtime 1.6.0. Smoke fixture by default. Full public OA evidence uses family labels and selected passages. Original examiner letters are unavailable."
+    "Offline simulation on public runtime 1.6.0. Smoke fixture by default. Public Office Actions contain examiner excerpts and selected cited paragraphs. Published claims may differ from later amendments."
   ],
   "dataset": "contribution/dataset.json",
   "resources": {

@@ -79,7 +79,12 @@ function applyEvent(ctx, data, event) {
   const fee = operation.endsWith('maintenance_fee_settled') ? get(data, 'fees', a.fee_id, at) : null;
   const p = get(data, 'patents', oa?.patent_id || fee?.patent_id || a.patent_id, at);
   if (!p.is_user_owned) {
-    if (a.legal_status === 'abandoned' || (oa && operation.endsWith('deadline_extended')) || fee) owned(p);
+    if (
+      a.legal_status === 'abandoned' ||
+      (oa && operation.endsWith('deadline_extended')) ||
+      (fee && a.status !== 'observed')
+    )
+      owned(p);
     check(
       data.public_events.some((e) => equal(e, event)),
       'PUBLIC_SOURCE_REQUIRED',
@@ -164,6 +169,22 @@ function applyEvent(ctx, data, event) {
       description = oa.oa_id + ' · new deadline ' + oa.effective_due_at;
       break;
     case 'patentdesk.maintenance_fee_settled':
+      // A recorded public payment or lapse has no account reservation or private receipt.
+      if (a.status === 'observed') {
+        check(
+          !p.is_user_owned &&
+            a.code &&
+            !a.receipt_number &&
+            !a.reason &&
+            !fee.history.some((h) => h.code === a.code && h.at === day(at)),
+          'INVALID_RECEIPT',
+        );
+        fee.status = 'observed';
+        fee.history.push({ at: day(at), code: a.code });
+        description = fee.fee_id + ' · ' + a.code;
+        break;
+      }
+      check(!a.code, 'INVALID_RECEIPT');
       owned(p);
       settle(data, p, fee, a, at);
       description = fee.fee_id + ' · ' + fee.status + ' · ' + (a.receipt_number || a.reason);

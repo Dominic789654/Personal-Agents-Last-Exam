@@ -500,14 +500,15 @@ test('corpus preflight rejects smoke data, missing months, uncleared sources and
   const s = fixture().data;
   s.office_actions[0].rejections[0].cited_references[0].pinpoint = 'invalid';
   const { assets } = require('../contribution/assets.catalog.json');
-  const smoke = assets.filter((a) => a.asset_id === 'web-path');
+  const smoke = assets.filter((a) => a.asset_id === 'probe-illustration');
   const result = audit(s, { sources: [{ document_id: 'test' }] }, { assets: smoke });
   assert.equal(result.passed, false);
   assert.equal(result.gaps.length, 24);
   assert.equal(result.counts.public, 2);
   assert.match(result.errors.join(' '), /Unresolved pinpoint/);
   assert.match(result.errors.join(' '), /1.71/);
-  assert.equal(result.bytes, 9856);
+  assert.ok(result.bytes > 0);
+  assert.equal(result.bytes, smoke[0].integrity.bytes);
 });
 test('re-saving the same argument cannot clear a new pinpoint on the same patent', () => {
   const f = fixture();
@@ -622,6 +623,19 @@ test('chronological public replay resolves all source documents and transitions'
     plugin.validateSeed(ctx, data);
   }
   assert.ok(valid(data));
+  const full = require('../fixtures/seed-full.json');
+  for (const f of data.fees.filter((x) => x.status === 'observed')) {
+    const expected = full.fees.find((x) => x.fee_id === f.fee_id);
+    const observations = (fee) => fee.history.map(({ at, code }) => [at, code]);
+    assert.deepEqual(observations(f), observations(expected));
+  }
+  assert.equal(data.fees.filter((f) => f.status === 'observed').length, 150);
+  assert.deepEqual(data.ledger, full.ledger);
+  for (const p of data.patents) {
+    const expected = full.patents.find((x) => x.patent_id === p.patent_id);
+    assert.equal(p.grant_date, expected.grant_date, p.patent_id);
+    assert.equal(p.legal_status, expected.legal_status, p.patent_id);
+  }
   assert.equal(data.patents.flatMap((p) => p.file_history).filter((h) => h.event_id).length, replay.length);
 });
 
@@ -635,7 +649,7 @@ test('Search combines tokens across fields, normalizes identifiers and returns t
   for (const ipc of ['h01m', 'h01m10/0525']) {
     const hits = find({ query: 'battery vehicle SPINDLE controller B65H H01M', ipc });
     assert.equal(hits.length, 1);
-    assert.equal(hits[0].representative_drawing.figure_number, '1');
+    assert.equal(hits[0].representative_drawing.asset_id, 'probe-illustration');
   }
   assert.equal(find({ query: 'battery vehicle missing' }).length, 0);
   assert.equal(find({ query: 'battery', ipc: 'B65H' }).length, 0);

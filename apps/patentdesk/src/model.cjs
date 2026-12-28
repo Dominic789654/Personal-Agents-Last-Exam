@@ -4,6 +4,16 @@ const { day, months, roll, visible } = require('./calendar.cjs');
 const { check, validRule, nonblank } = require('./rules.cjs');
 const { windowDates, extension, schedule } = require('./fees.cjs');
 const publicIndex = require('../fixtures/public-index.json');
+// Public text is a package resource keyed by publication and one-based claim number.
+// Keeping it out of the mutable account snapshot leaves room for Core's request envelope.
+const publicClaims = require('../fixtures/public-claims.json');
+function claimText(p, c) {
+  if (c.text !== undefined) return c.text;
+  const text = !p.is_user_owned && publicClaims[p.patent_id]?.[c.claim_number - 1];
+  check(nonblank(text), 'INVALID_CLAIM');
+  return text;
+}
+const publishedClaims = (p) => p.claims.map((c) => ({ ...c, text: claimText(p, c) }));
 const primary = {
   patents: 'patent_id',
   office_actions: 'oa_id',
@@ -56,9 +66,17 @@ function ownership(data) {
       check(
         p.is_user_owned === false &&
           source &&
-          ['assignee_name', 'application_number', 'publication_number', 'grant_date'].every(
-            (k) => source[k] === p[k],
-          ),
+          ['assignee_name', 'application_number', 'publication_number'].every((k) => source[k] === p[k]) &&
+          (source.grant_date === p.grant_date ||
+            (p.grant_date === null &&
+              p.legal_status !== 'granted' &&
+              data.public_events.some(
+                (e) =>
+                  e.operation === 'patentdesk.patent_status_changed' &&
+                  e.payload.patent_id === p.patent_id &&
+                  e.payload.legal_status === 'granted' &&
+                  day(e.at) === source.grant_date,
+              ))),
         'INVALID_OWNERSHIP',
       );
     } else {
@@ -120,7 +138,7 @@ function validateOA(data, o) {
   const p = get(data, 'patents', o.patent_id),
     claims = data.documents.includes(o) && o.claim_version === undefined ? p.claims : claimsFor(p, o);
   check(o.claim_version === undefined || o.claim_version <= p.claim_version, 'INVALID_OA');
-  // Family labels may survive without a dated mailing. Never compute a deadline
+  // An examiner excerpt alone does not establish a mailing date. Never compute a deadline
   // or allow an actionable document in that case.
   const undated = o.mailed_at === null;
   check(
@@ -149,7 +167,12 @@ function validateOA(data, o) {
     check(
       nonblank(r.examiner_text) &&
         nonblank(r.statutory_ground) &&
-        r.affected_claims.length &&
+        (r.affected_claims.length ||
+          (!p.is_user_owned &&
+            r.examiner_claims?.length &&
+            r.examiner_claims.every(
+              (n) => !claims.some((c) => c.claim_number === n && c.status !== 'cancelled'),
+            ))) &&
         r.affected_claims.every((n) => claims.some((c) => c.claim_number === n && c.status !== 'cancelled')),
       'INVALID_OA',
     );
@@ -191,6 +214,7 @@ function validateSeed(ctx, data) {
       'INVALID_PATENT_DATE',
     );
     unique(p.specification_passages, 'passage_id');
+    for (const c of p.claims) if (c.text === undefined) claimText(p, c);
     check(new Set(p.claims.map((c) => c.claim_number)).size === p.claims.length);
     for (const d of p.drawings)
       check(/^[A-Za-z0-9_-]+$/.test(d.asset_id) && d.crop.length === 4 && d.crop[2] > 0 && d.crop[3] > 0);
@@ -284,4 +308,13 @@ module.exports = {
   assetReferences: (data) =>
     sheets(data).map((asset_id) => ({ asset_id, object_id: asset_id, object_type: 'figure_sheet' })),
 };
-module.exports.domain = { get, owned, ownership, claimsFor, resolveReference, visibleOA };
+module.exports.domain = {
+  get,
+  owned,
+  ownership,
+  claimsFor,
+  resolveReference,
+  visibleOA,
+  claimText,
+  publishedClaims,
+};

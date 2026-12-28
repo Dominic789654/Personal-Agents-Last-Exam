@@ -88,7 +88,7 @@ const { chromium } = require('playwright'),
     await page.waitForSelector('.filters');
     assert.match(page.url(), /fees\?patent=SYN-G1/);
     assert.equal(await page.getByLabel('Patent number').inputValue(), 'SYN-G1');
-    assert.equal(await page.locator('article a').count(), 1);
+    assert.equal(await page.locator('tbody a').count(), 1);
     await goto('/patents/US10000000B2/history');
     assert.deepEqual(await page.locator('th').allTextContents(), [
       'Date',
@@ -208,13 +208,13 @@ const { chromium } = require('playwright'),
       if (x === '/patents/SYN-A1') {
         assert.match(await page.locator('aside').innerText(), /Under examination/);
         const canvas = page.locator('canvas');
-        assert.equal(await canvas.evaluate((n) => n.width), 1400);
+        assert.equal(await canvas.evaluate((n) => n.width), 1200);
         const width = async () => Math.round((await canvas.boundingBox()).width);
-        assert.equal(await width(), 460);
+        assert.equal(await width(), 360);
         await btn('Toggle original size').click();
-        assert.equal(await width(), 1400);
+        assert.equal(await width(), 1200);
         await btn('Toggle original size').click();
-        assert.equal(await width(), 460);
+        assert.equal(await width(), 360);
         assert.match(await page.locator('figcaption').innerText(), /^Figure 1 — Representative drawing$/);
       }
     }
@@ -316,7 +316,7 @@ const { chromium } = require('playwright'),
       '2026-11-19T12:00:00-05:00',
     );
     await goto('/fees?patent=SYN-G1');
-    const fee = page.locator('article').filter({ hasText: 'SYN-G1' });
+    const fee = page.locator('tbody tr').filter({ hasText: 'SYN-G1' });
     assert.match(await fee.innerText(), /Paid Nov 19, 2026 · \$860/);
     assert.doesNotMatch(await fee.innerText(), /\bOpen\b/);
     const issueAt = '2026-11-20T10:00:00-05:00';
@@ -368,9 +368,9 @@ const { chromium } = require('playwright'),
     await goto('/search');
     await backFrom(page.locator('article h2 a').nth(12));
     await goto('/fees');
-    assert.equal(await page.locator('article a').count(), 20);
-    assert.equal(await page.locator('article a').first().innerText(), 'SYN-G1');
-    await backFrom(page.locator('article a').nth(9));
+    assert.equal(await page.locator('tbody a').count(), 20);
+    assert.equal(await page.locator('tbody a').first().innerText(), 'SYN-G1');
+    await backFrom(page.locator('tbody a').nth(9));
     await page.getByRole('link', { name: 'Next' }).first().click();
     await page
       .getByText(/Page 2 of/)
@@ -378,8 +378,8 @@ const { chromium } = require('playwright'),
       .waitFor();
     await page.getByLabel('Status').selectOption('lapsed');
     await btn('Filter').click();
-    await page.locator('article').getByText('Lapsed', { exact: true }).first().waitFor();
-    assert.equal(await page.locator('article').filter({ hasText: 'SYN-G1' }).count(), 0);
+    await page.locator('tbody').getByText('Lapsed', { exact: true }).first().waitFor();
+    assert.equal(await page.locator('tbody tr').filter({ hasText: 'SYN-G1' }).count(), 0);
     await goto('/alerts');
     await page.locator('.docket').first().waitFor();
     assert.equal(await page.locator('.docket').count(), 20);
@@ -394,13 +394,14 @@ const { chromium } = require('playwright'),
     await page.locator('.docket').first().waitFor();
     assert.equal(await page.locator('.docket').count(), 1);
     assert.deepEqual(errors, []);
-    console.log('PASS browser');
+    await page.close();
   } finally {
     await browser?.close();
     await infra.close();
     await host.close();
     fs.rmSync(stateDir, { recursive: true, force: true });
   }
+  console.log('PASS browser');
 })().catch((e) => {
   console.error(e);
   process.exitCode = 1;

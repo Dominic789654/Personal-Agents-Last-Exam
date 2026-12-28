@@ -267,7 +267,8 @@
             "status": {
               "enum": [
                 "paid",
-                "cancelled"
+                "cancelled",
+                "observed"
               ]
             },
             "receipt_number": {
@@ -277,6 +278,10 @@
             "reason": {
               "type": "string",
               "pattern": "\\S"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^(M[123]55[123]|LAPS|FP)$"
             }
           },
           "required": [

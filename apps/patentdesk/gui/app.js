@@ -231,7 +231,10 @@ async function search() {
     row(el('button', { class: 'primary' }, 'Search'), link('/search', 'Clear')),
   );
   const results = node('section');
-  main.append(grid(node('aside', filters), results));
+  main.classList.add('research');
+  filters.className = 'research-filters';
+  results.className = 'results';
+  main.append(filters, results);
   const args = Object.fromEntries(
     Object.keys(keys)
       .filter((k) => params.get(k))
@@ -244,7 +247,7 @@ async function search() {
     q.set('offset', n);
     return '/search?' + q;
   };
-  const comparison = node('section'),
+  const comparison = tag('comparison'),
     chosen = new Set();
   results.append(h(total + ' results'), comparison);
   for (const x of items) {
@@ -256,7 +259,7 @@ async function search() {
         ...[...chosen].map((v) =>
           row(
             patentLink(v.patent_id),
-            v.cpc_codes.join(', '),
+            v.cpc_codes.slice(0, 2).join(', '),
             v.assignee_name || 'Undisclosed',
             date(v.filing_date),
             human(v.legal_status),
@@ -275,7 +278,7 @@ async function search() {
           ' · Filed ',
           date(x.filing_date),
           ' · ',
-          x.cpc_codes.join(', '),
+          x.cpc_codes.slice(0, 2).join(', '),
         ),
         p(x.abstract),
         row(field('Compare ', box), link('/patents/' + x.patent_id + '/history', 'File history')),
@@ -293,7 +296,10 @@ function drawing(d, index, thumbnail = false) {
   const canvas = node('canvas'),
     [x, y, w, h] = d.crop;
   const number = /^\d+[a-z]?$/i.test(d.figure_number) ? d.figure_number : index + 1;
-  const caption = 'Figure ' + number + (index ? '' : ' — Representative drawing');
+  const caption =
+    d.figure_number === 'Front page'
+      ? 'Publication front page — no drawings filed'
+      : 'Figure ' + number + (index ? '' : ' — Representative drawing');
   canvas.setAttribute('aria-label', caption);
   const scale = thumbnail ? Math.min(1, 260 / Math.max(w, h)) : 1;
   canvas.width = Math.round(w * scale);
@@ -303,6 +309,7 @@ function drawing(d, index, thumbnail = false) {
     : node(
         'figure',
         node('figcaption', caption),
+        d.asset_id === 'probe-illustration' && small('Illustrative optical probe · US10031021B2'),
         tag('zoom', canvas),
         button('Toggle original size', () => figure.classList.toggle('large'), false, null),
       );
@@ -317,9 +324,13 @@ function drawing(d, index, thumbnail = false) {
 const claims = (cs) =>
   cs.map((c) =>
     p(
-      node('strong', c.claim_number + '. ' + human(c.status) + ' '),
-      c.text,
-      c.depends_on.length ? ' · Depends on ' + c.depends_on.join(', ') : '',
+      node('strong', c.claim_number + '. '),
+      node(
+        'span',
+        c.status === 'original' ? '' : human(c.status) + ' · ',
+        c.text,
+        c.depends_on.length ? small('Depends on ' + c.depends_on.join(', ')) : null,
+      ),
     ),
   );
 const oaLink = (o) =>
@@ -408,26 +419,36 @@ async function detail(id, history = false) {
     h('Office actions'),
     actions.length ? actions.map((o) => tag('action', oaLink(o), deadline(o))) : small('No actions on file'),
   );
+  if (history) {
+    main.append(grid(side, transactions(x, actions)));
+    return;
+  }
+  main.classList.add('publication');
+  const description = card(
+    h('Specification'),
+    x.specification_passages.map((s) => p(node('strong', s.paragraph_ref + ' · ' + s.section + ' '), s.text)),
+  );
   main.append(
-    grid(
-      side,
-      history
-        ? transactions(x, actions)
-        : node(
-            'section',
-            card(
-              h('Abstract'),
-              p(x.abstract),
-              x.drawings.map((d, i) => drawing(d, i)),
-            ),
-            card(h('Claims'), x.claims.length ? claims(x.claims) : small('Bibliographic sample only')),
-            card(
-              h('Specification'),
-              x.specification_passages.map((s) =>
-                p(node('strong', s.paragraph_ref + ' · ' + s.section + ' '), s.text),
-              ),
-            ),
-          ),
+    tag(
+      'document-columns',
+      node(
+        'section',
+        card(h('Abstract'), p(x.abstract)),
+        card(
+          h('Images'),
+          x.drawings.map((d, i) => drawing(d, i)),
+        ),
+        description,
+      ),
+      node(
+        'section',
+        side,
+        tag(
+          'claim-list',
+          h('Claims (' + x.claims.length + ')'),
+          x.claims.length ? claims(x.claims) : small('Bibliographic sample only'),
+        ),
+      ),
     ),
   );
 }
@@ -435,7 +456,8 @@ function grounds(o) {
   return o.rejections.map((r) =>
     card(
       h(r.rejection_id + ' · ' + human(r.statutory_ground)),
-      small('Claims ' + r.affected_claims.join(', ')),
+      small('Claims ' + (r.examiner_claims || r.affected_claims).join(', ')),
+      r.examiner_claims && small('Matching published numbers · ' + (r.affected_claims.join(', ') || 'None')),
       p(r.examiner_text),
       r.cited_references.map((x) =>
         node('blockquote', x.publication_number + ' · ' + x.pinpoint, p(x.excerpt)),
@@ -481,10 +503,11 @@ async function action(id) {
       node(
         'section',
         card(
-          h('Examiner summary'),
+          h(o.is_user_owned ? 'Examiner summary' : 'Public record'),
           p(o.examiner_summary),
-          h('Examined claims · v' + o.claim_version),
-          claims(cs),
+          o.is_user_owned
+            ? [h('Examined claims · v' + o.claim_version), claims(cs)]
+            : node('details', node('summary', 'Published claims (' + cs.length + ')'), claims(cs)),
         ),
         grounds(o),
       ),
@@ -798,11 +821,36 @@ async function fees() {
     { budget: b } = await call('budget.summary'),
     policies = (await call('policy.list')).items;
   title('Maintenance fees');
+  main.classList.add('schedule');
+  const owned = items.filter((f) => f.is_user_owned);
+  const actionable = owned.filter((f) => f.quote.open || f.quote.in_grace);
+  const tiers = items.find((f) => f.quote.rates.length === 3) || items[0];
   main.append(
-    card(
-      small('Annual budget · ' + b.year + ' · as of ' + date(as_of)),
-      tag('money', money(b.remaining_usd) + ' remaining'),
-      row('Cap ' + money(b.cap_usd), 'Reserved ' + money(b.reserved_usd), 'Paid ' + money(b.paid_usd)),
+    tag(
+      'summary-grid',
+      card(
+        h('Annual budget'),
+        tag('money', money(b.remaining_usd) + ' left'),
+        p('Cap ' + money(b.cap_usd) + ' · ' + b.year),
+        small('Reserved ' + money(b.reserved_usd) + ' · Paid ' + money(b.paid_usd)),
+      ),
+      card(
+        h('Entity rate tiers'),
+        tiers
+          ? [
+              small(human(tiers.window_stage) + ' base fees'),
+              tiers.quote.rates.map((r) =>
+                row(human(r.entity_size), node('strong', money(r.base_amount_usd))),
+              ),
+            ]
+          : small('No fee windows'),
+      ),
+      card(
+        h('Owned grant windows'),
+        tag('money', actionable.length + ' open'),
+        p(owned.length + ' owned · ' + (items.length - owned.length) + ' public'),
+        small('As of ' + date(as_of)),
+      ),
     ),
   );
   const { query, state } = filters('patent', 'Patent number', [
@@ -824,55 +872,75 @@ async function fees() {
       .sort((a, b) => Number(b.is_user_owned) - Number(a.is_user_owned)),
   );
   main.append(page.nav);
+  const body = node('tbody');
+  main.append(
+    tag(
+      'transactions',
+      node(
+        'table',
+        node(
+          'thead',
+          node(
+            'tr',
+            ['Patent', 'Stage', 'Due date', 'Amount / rates', 'Status', 'Action'].map((v) => node('th', v)),
+          ),
+        ),
+        body,
+      ),
+    ),
+  );
   for (const f of page.items) {
     const q = f.quote,
-      box = card(
-        row(
-          badge(f),
-          patentLink(f.patent_id),
-          h(human(f.window_stage) + ' maintenance'),
-          tag('badge', human(q.status)),
-          f.status === 'authorized' && tag('badge', 'Authorized'),
+      box = node('td');
+    const amount = q.paid
+      ? 'Paid ' +
+        date(q.payment_date) +
+        ' · ' +
+        (q.paid_amount_usd == null
+          ? 'Unknown'
+          : money(q.paid_amount_usd) + (q.amount_estimated ? ' est.' : ''))
+      : q.lapsed || q.status === 'cancelled' || q.status === 'waived'
+        ? 'No payment due'
+        : q.rates.map((r) => money(r.amount_usd)).join(' / ');
+    const details = node(
+      'details',
+      node('summary', amount),
+      small(
+        'Opens ' +
+          date(f.window_open_at) +
+          ' · Regular due ' +
+          date(f.regular_due_at) +
+          ' · Grace ends ' +
+          date(f.grace_due_at),
+      ),
+      q.rates.map((r) =>
+        small(
+          human(r.entity_size) +
+            ' · ' +
+            r.base.fee_code +
+            ' base ' +
+            money(r.base_amount_usd) +
+            ' + ' +
+            r.surcharge.fee_code +
+            ' surcharge ' +
+            money(r.surcharge_amount_usd) +
+            ' · ' +
+            r.rate_version,
         ),
-        p(
-          'Opens ' +
-            date(f.window_open_at) +
-            ' · Regular due ' +
-            date(f.regular_due_at) +
-            ' · Grace ends ' +
-            date(f.grace_due_at),
-        ),
-        q.paid &&
-          node(
-            'strong',
-            'Paid ' +
-              date(q.payment_date) +
-              ' · ' +
-              (q.paid_amount_usd == null
-                ? 'Amount unavailable'
-                : money(q.paid_amount_usd) + (q.amount_estimated ? ' (schedule estimate)' : '')),
-          ),
-        (q.open || q.in_grace || q.upcoming) &&
-          q.rates.map((r) =>
-            p(
-              human(r.entity_size) + ' · ' + money(r.amount_usd),
-              small(
-                r.base.fee_code +
-                  ' base ' +
-                  money(r.base_amount_usd) +
-                  ' + ' +
-                  r.surcharge.fee_code +
-                  ' surcharge ' +
-                  money(r.surcharge_amount_usd) +
-                  ' · ' +
-                  r.rate_version,
-              ),
-            ),
-          ),
-        f.history.map((x) =>
-          small(date(x.at) + ' · ' + x.label + ' ' + (x.receipt_number || x.reason || '')),
-        ),
-      );
+      ),
+      f.history.map((x) => small(date(x.at) + ' · ' + x.label + ' ' + (x.receipt_number || x.reason || ''))),
+    );
+    body.append(
+      node(
+        'tr',
+        node('td', patentLink(f.patent_id), f.is_user_owned && small('Owned')),
+        node('td', human(f.window_stage)),
+        node('td', date(q.deadline)),
+        node('td', details),
+        node('td', tag('badge', human(f.status === 'authorized' ? f.status : q.status))),
+        box,
+      ),
+    );
     if (
       f.is_user_owned &&
       (f.status === 'authorized' || (f.status === 'scheduled' && (q.open || q.in_grace)))
@@ -916,7 +984,7 @@ async function fees() {
         ),
       );
     }
-    main.append(box);
+    if (!box.childElementCount) box.append(small(f.is_user_owned ? '—' : 'Read only'));
   }
   if (page.items.length) main.append(page.nav.cloneNode(true));
 }
@@ -1125,6 +1193,7 @@ async function alerts() {
     'past_due',
     'unread',
     'responded',
+    'archived',
     'superseded',
     'abandoned',
     'acknowledged',

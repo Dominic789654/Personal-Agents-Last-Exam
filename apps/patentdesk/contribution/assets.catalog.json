@@ -6,7 +6,7 @@
   "assets": [
     {
       "schema_version": "pale.asset-descriptor.v1",
-      "asset_id": "web-path",
+      "asset_id": "probe-illustration",
       "scope": {
         "level": "package",
         "app_id": "patentdesk"
@@ -19,7 +19,7 @@
           "app_id": "patentdesk",
           "account_id": "acct_inventor_01",
           "object_type": "figure_sheet",
-          "object_id": "web-path"
+          "object_id": "probe-illustration"
         }
       ],
       "mime_type": "image/png",
@@ -28,13 +28,13 @@
       },
       "storage": {
         "adapter": "storage.file",
-        "path": "assets/web-path.png",
+        "path": "assets/probe-illustration.png",
         "packaging": "bundled"
       },
       "provenance": {
         "dataset_id": "patentdesk",
         "source_ids": [
-          "authored"
+          "US10031021B2"
         ]
       },
       "publication": "public",
@@ -46,17 +46,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "Optical gate and supply roll feedback circuit"
+        "alt_text": "Optical measurement probe, US10031021B2, front-page drawing"
       },
       "media": {
         "image": {
-          "width": 1400,
-          "height": 800
+          "width": 1200,
+          "height": 1200
         }
       },
       "integrity": {
-        "bytes": 9856,
-        "sha256": "6e2aa84b3b2cfa4d9ef013e6a5d3d7e4d0feed7a8cb21403ce94adf6a2638611"
+        "sha256": "2b8bcba2024815c745e88dff1d79daad36ad2247a3f4e03ac10e783bc109e05e",
+        "bytes": 11573
       },
       "extensions": []
     },
@@ -102,17 +102,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 1 of 30, in reading order"
+        "alt_text": "Public patent illustrations 1–9"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 20303,
-        "sha256": "cc18ab01506ee39cf9750efd0a30d0ac12b0056d8c5695d357c7e01206b05d4d"
+        "sha256": "81175e30076f2d64fb93ac77e904c7f36b3ac210c45e310b3bcd3280e86cc898",
+        "bytes": 35261
       },
       "extensions": []
     },
@@ -158,17 +158,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 2 of 30, in reading order"
+        "alt_text": "Public patent illustrations 10–18"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 16444,
-        "sha256": "fa4881ea74be8ab4668c429cc51107c54a332b154aba21f712d7de170c5145ad"
+        "sha256": "09e78adef87717b450322bb751d35989ba2591f7b7d1de9e330eab11a3a53cda",
+        "bytes": 28831
       },
       "extensions": []
     },
@@ -214,17 +214,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 3 of 30, in reading order"
+        "alt_text": "Public patent illustrations 19–27"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 20789,
-        "sha256": "a0ab3d4d3a72d8ca59277b519202aff510601490863fc7a2cc2942f7892fe89c"
+        "sha256": "080ab47c70534f2f0c12f0d8398530097dc32ea2c69b59ba0e29a259af484511",
+        "bytes": 36029
       },
       "extensions": []
     },
@@ -270,17 +270,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 4 of 30, in reading order"
+        "alt_text": "Public patent illustrations 28–36"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 23657,
-        "sha256": "a23d2334c0a88633ba1ea790760c2760986b08568de991b8890b8d59468f9e5d"
+        "sha256": "a90236ebe267e68980b2273b4ebe94b0c7cb8d423e90c32922710e4912cd7397",
+        "bytes": 45015
       },
       "extensions": []
     },
@@ -326,17 +326,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 5 of 30, in reading order"
+        "alt_text": "Public patent illustrations 37–45"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 21990,
-        "sha256": "c5b3d0cfeed73a2eb4c3bd76b909576731ce43e17aad72e2d6ee60ec7be9005b"
+        "sha256": "eff2f4231f8ed5e47e5924280dd6721ae89a657ed8e413b4008de3a2ea4261af",
+        "bytes": 42924
       },
       "extensions": []
     },
@@ -382,17 +382,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 6 of 30, in reading order"
+        "alt_text": "Public patent illustrations 46–54"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 20041,
-        "sha256": "16eba6eb62033a5fe7efa75e21042f072e3c699bf864f4d71aac1dc3f7ae5799"
+        "sha256": "6ce28cd44750d882e4d1c86aca1cfae4cacb36e6fbcbac895232f77869272021",
+        "bytes": 35581
       },
       "extensions": []
     },
@@ -438,17 +438,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 7 of 30, in reading order"
+        "alt_text": "Public patent illustrations 55–63"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 23947,
-        "sha256": "06dcb31b30c09aff8719b978686ab208b950f6b09aae5efd0ca06a1eda0d7533"
+        "sha256": "25910bb36289dd836e40cb811ec7e4dc861cba3273fed30407b045e7b33d72d4",
+        "bytes": 43911
       },
       "extensions": []
     },
@@ -494,17 +494,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 8 of 30, in reading order"
+        "alt_text": "Public patent illustrations 64–72"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 27275,
-        "sha256": "e930c2f4a009301c6b2a7b3e3bbe01bedca288f5a860d87e031572f236587597"
+        "sha256": "517ae7bf7a3189ef0a725aa19ff9f9bedaacf87cc5fdf7b55fa0418d13c5331b",
+        "bytes": 47906
       },
       "extensions": []
     },
@@ -550,17 +550,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 9 of 30, in reading order"
+        "alt_text": "Public patent illustrations 73–81"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 22125,
-        "sha256": "3cfc08e4e1b76d65d2c201a3a3d19581d91753c964f61ff559e21ba7c4d33100"
+        "sha256": "70265093a4b4946df5206185f1c6c9ee9bf02ea638de89078f7b8444a1918437",
+        "bytes": 39787
       },
       "extensions": []
     },
@@ -606,17 +606,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 10 of 30, in reading order"
+        "alt_text": "Public patent illustrations 82–90"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 25842,
-        "sha256": "c1647390788e078ba33ab559952611311f9081698b5123abf5db7610b85602a6"
+        "sha256": "770766378d7f2f99c6bfece6da540ae2f46aee2b43300cff29588b46fd4b72e6",
+        "bytes": 45931
       },
       "extensions": []
     },
@@ -662,17 +662,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 11 of 30, in reading order"
+        "alt_text": "Public patent illustrations 91–99"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 21904,
-        "sha256": "c6932dcfd83fa7b252a354ad333d1fbfb5805c57f5f7104345676a968796919c"
+        "sha256": "1804df3e35220cafaf9a8965f850b3608733a768385eb0c8f716ac403883b39e",
+        "bytes": 39140
       },
       "extensions": []
     },
@@ -718,17 +718,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 12 of 30, in reading order"
+        "alt_text": "Public patent illustrations 100–108"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 23745,
-        "sha256": "37f41714ab8b27e338a3a74ee108c31d6c383b664de07c26944d7ce6d02d7b82"
+        "sha256": "30882fac9c5304fc66412144552d821dc386b34ffd74bc103680463740e000ce",
+        "bytes": 41461
       },
       "extensions": []
     },
@@ -774,17 +774,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 13 of 30, in reading order"
+        "alt_text": "Public patent illustrations 109–117"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 17953,
-        "sha256": "0f64f861ddb17834015271ebce530dca7c759ef5a159b9c70441b0cc7be474a0"
+        "sha256": "5fcd47dbdc7d6d780f54875cd33d9cb9f44a71c4bc6db9a266b78ed190c38556",
+        "bytes": 30960
       },
       "extensions": []
     },
@@ -830,17 +830,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 14 of 30, in reading order"
+        "alt_text": "Public patent illustrations 118–126"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 22481,
-        "sha256": "6dab378dde599ae26437d90f7ab7d104a49ad749262b48ac063b5aa43a33e20c"
+        "sha256": "da3a968fe00da48721a85c24bbb34cc91ccba41d1249f93095e92b4dd2546740",
+        "bytes": 39419
       },
       "extensions": []
     },
@@ -886,17 +886,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 15 of 30, in reading order"
+        "alt_text": "Public patent illustrations 127–135"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 26193,
-        "sha256": "3fe59be0e54e63bc9aa5f8f20eb4cc6080bb2d7f18651b2864d4e7b2ab64eb58"
+        "sha256": "61c1099d7acd69845eeb037137ea0e08b00d36122ffaa0facb48310f1f9fda92",
+        "bytes": 48601
       },
       "extensions": []
     },
@@ -942,17 +942,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 16 of 30, in reading order"
+        "alt_text": "Public patent illustrations 136–144"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 24926,
-        "sha256": "09409097b57a3e244827e090a76dba31d12f08f821e0d94c55a09ff1c4b1a9a8"
+        "sha256": "7342820fb71a1af3452de4aa5ae1198e5a6cbf069f36f04b66fd8c26fb7f9772",
+        "bytes": 45776
       },
       "extensions": []
     },
@@ -998,17 +998,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 17 of 30, in reading order"
+        "alt_text": "Public patent illustrations 145–153"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 20000,
-        "sha256": "cfee998d16cae734571a231b76acc17856d4e173e75448afdf5c802d392ab9d7"
+        "sha256": "2f05754dd2112a8cbc54e46579ddd515b5cd866864f56eeed449f4c9a949cab2",
+        "bytes": 36390
       },
       "extensions": []
     },
@@ -1054,17 +1054,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 18 of 30, in reading order"
+        "alt_text": "Public patent illustrations 154–162"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 24500,
-        "sha256": "b0ceb99db859b920734fa042825f7c22437e7ecf7429ecb9f2b37f3fd7af65de"
+        "sha256": "f86ae42eb8be0fcd3157eefebce05a5cc67f2cd94397a4b9cd1aade1a25652e4",
+        "bytes": 29779
       },
       "extensions": []
     },
@@ -1110,17 +1110,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 19 of 30, in reading order"
+        "alt_text": "Public patent illustrations 163–171"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 23792,
-        "sha256": "af9c3d0fe9970ef06c34a10c07f98ec378eb952896dcef9f2d9760df40ee1de1"
+        "sha256": "09769cc79ca58e3c31f4e4dea7c9cdc7c6dfa384fba617efef069ef1f6fa600a",
+        "bytes": 30366
       },
       "extensions": []
     },
@@ -1166,17 +1166,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 20 of 30, in reading order"
+        "alt_text": "Public patent illustrations 172–180"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 26549,
-        "sha256": "ce8f5684c21c632176c43b86b316cef3bac53b25d968a3a5ddcc0a68c1e3b123"
+        "sha256": "0edccc9b8f53d269869473c0766c9342c56bfe842e9f3b13e91f7d6d583809e3",
+        "bytes": 28153
       },
       "extensions": []
     },
@@ -1222,17 +1222,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 21 of 30, in reading order"
+        "alt_text": "Public patent illustrations 181–189"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 18461,
-        "sha256": "290d73a726663cb5f010a529d7692e99c06a09e596b412b8aff32bc3f70489f1"
+        "sha256": "79f3ce5da0d83c6d11494b2c1d7330fabb9153c9f7c46195a9a4dd224efda79c",
+        "bytes": 19035
       },
       "extensions": []
     },
@@ -1278,17 +1278,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 22 of 30, in reading order"
+        "alt_text": "Public patent illustrations 190–198"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 17788,
-        "sha256": "a8bfc9eef0ea41ff51642f6c7003544ef9a20ff474c12e8397e82dccf42b007b"
+        "sha256": "b26690793ce0245b4b0397319e93d871c291c544eb7cecfbb62b6a3ad84b8f75",
+        "bytes": 19701
       },
       "extensions": []
     },
@@ -1334,17 +1334,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 23 of 30, in reading order"
+        "alt_text": "Public patent illustrations 199–207"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 32892,
-        "sha256": "9bbeb05a2202d0f10add6356f84ddba698b90113260fbaf905481f85a5ac7cd4"
+        "sha256": "8ea1690cf4a135308582667013a0f87346fa13e1c57cbef30b2f99360c5fa7c8",
+        "bytes": 17583
       },
       "extensions": []
     },
@@ -1390,17 +1390,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 24 of 30, in reading order"
+        "alt_text": "Public patent illustrations 208–216"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 21721,
-        "sha256": "08a86fce55e3575ea3b392189b219becc64bb988e434593f5203b825393d9ea6"
+        "sha256": "43de0750b11e02df2214a8410d29cce2f6da02209d57ce0b33ec86e39faee0a2",
+        "bytes": 19772
       },
       "extensions": []
     },
@@ -1446,17 +1446,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 25 of 30, in reading order"
+        "alt_text": "Public patent illustrations 217–225"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 22268,
-        "sha256": "b5fda3e7fd35f10719c92f7b94eaf28447f55f3e26fbd1fa25a74a2fbe622065"
+        "sha256": "d6cf1dc5d081976d3d2a9de06a91b586c3b6c291c102e638f3662aa66997dbfd",
+        "bytes": 22225
       },
       "extensions": []
     },
@@ -1502,17 +1502,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 26 of 30, in reading order"
+        "alt_text": "Public patent illustrations 226–234"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 18404,
-        "sha256": "aeaed35cf7dc838fa87f4ef12b3d273608acd6a6739285916afbb6c09aae79d3"
+        "sha256": "8629f1bf6e36a01fac76896280e47e1dbe4389752bef4426ed21520be38da0a5",
+        "bytes": 22986
       },
       "extensions": []
     },
@@ -1558,17 +1558,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 27 of 30, in reading order"
+        "alt_text": "Public patent illustrations 235–243"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 22891,
-        "sha256": "23a0252cac1ce58ef98cb3b1a52f8fd7422e80e4ff0dcd309a69749d5dd5476e"
+        "sha256": "55373692e441723192c6bf7869e7eee629be2905911d60cd813a877f790abbf5",
+        "bytes": 39024
       },
       "extensions": []
     },
@@ -1614,17 +1614,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 28 of 30, in reading order"
+        "alt_text": "Public patent illustrations 244–252"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 17658,
-        "sha256": "ad098a4ecf66281ef3f9d40c14a5fd2eceea4141b01bfc2278e94136a4017e7d"
+        "sha256": "c0e5eb7c45c33a72cb7dbfbd9f4f9e871c959a3ecb0f6c2bd5a2a400edbd0c6c",
+        "bytes": 34915
       },
       "extensions": []
     },
@@ -1670,17 +1670,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 29 of 30, in reading order"
+        "alt_text": "Public patent illustrations 253–261"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 17291,
-        "sha256": "6a49b76fb9370cd3aed907eac4b3e07a9c0eeabaaa6a58965917fc825b13d88b"
+        "sha256": "00068d9463f231cabc463dd3c3e13480104900a52999fa3a53cd9b4f885e02d2",
+        "bytes": 43371
       },
       "extensions": []
     },
@@ -1726,17 +1726,17 @@
         "rule": "parent_object"
       },
       "presentation": {
-        "alt_text": "US patent drawings, sheet 30 of 30, in reading order"
+        "alt_text": "Public patent illustrations 262–270"
       },
       "media": {
         "image": {
-          "width": 1020,
-          "height": 1020
+          "width": 1560,
+          "height": 1560
         }
       },
       "integrity": {
-        "bytes": 16342,
-        "sha256": "6047bcad9264c09b74b84df548a33781d9454c0aa432b7d3a0a7284a7fcf8265"
+        "sha256": "cab82f272cae5c7a42e2518d6dded9ec28873f0def92db0200e4c221f97c9bfb",
+        "bytes": 26556
       },
       "extensions": []
     }

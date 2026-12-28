@@ -66,15 +66,15 @@
       ],
       "drawings": [
         {
-          "figure_number": "1",
-          "asset_id": "web-path",
-          "source_page": 1,
+          "asset_id": "probe-illustration",
           "crop": [
             0,
             0,
-            1400,
-            800
-          ]
+            1200,
+            1200
+          ],
+          "source_page": 1,
+          "figure_number": "US10031021-20180724-D00000"
         }
       ],
       "file_history": [

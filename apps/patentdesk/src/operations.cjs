@@ -1,6 +1,7 @@
 'use strict';
 const { visible, day } = require('./calendar.cjs');
-const { get, owned, ownership, claimsFor, visibleOA } = require('./model.cjs').domain;
+const { get, owned, ownership, claimsFor, claimText, publishedClaims, visibleOA } =
+  require('./model.cjs').domain;
 const { check, budget, upsertPolicy } = require('./rules.cjs');
 const fees = require('./fees.cjs'),
   drafts = require('./drafts.cjs');
@@ -30,7 +31,7 @@ function search(p, a) {
     p.publication_number,
     ...p.cpc_codes,
     ...p.ipc_codes,
-    ...p.claims.map((c) => c.text),
+    ...p.claims.map((c) => claimText(p, c)),
   ]
     .filter(Boolean)
     .map((v) => v.toUpperCase());
@@ -138,6 +139,7 @@ function read(data, name, a, now) {
       return {
         patent: {
           ...p,
+          claims: publishedClaims(p),
           file_history: fees.labeledHistory(p.file_history.filter(shown)),
           specification_passages: p.specification_passages.filter(shown),
           drawings: p.drawings.filter(shown),
@@ -147,7 +149,8 @@ function read(data, name, a, now) {
     }
     case 'oa.get': {
       const oa = action(get(data, 'office_actions', a.oa_id, now));
-      return { oa, claims: claimsFor(patent(oa.patent_id), oa) };
+      const p = patent(oa.patent_id);
+      return { oa, claims: p.claim_version === oa.claim_version ? publishedClaims(p) : claimsFor(p, oa) };
     }
     case 'oa.list':
       return { items: list('office_actions').map(action) };
