@@ -13,24 +13,35 @@ function classification(code) {
     check(/^[A-HY](?:\d{2}(?:[A-Z](?:\d{1,4}(?:\/\d{1,6})?)?)?)?$/.test(norm(code)), 'INVALID_CPC_FILTER');
 }
 const matches = (codes, query) => codes.some((x) => norm(x).startsWith(norm(query)));
+const numberKey = (x) =>
+  norm(x)
+    .replace(/[,\-\/]/g, '')
+    .replace(/^US(?=\d)/, '')
+    .replace(/^(\d{5,})[A-Z]\d?$/, '$1');
 function search(p, a) {
+  const numbers = [p.patent_id, p.publication_number, p.application_number].map(numberKey);
+  const numberMatches = (v) => !!numberKey(v) && numbers.some((n) => n.includes(numberKey(v)));
+  const fields = [
+    p.title,
+    p.abstract,
+    p.assignee_name,
+    p.patent_id,
+    p.application_number,
+    p.publication_number,
+    ...p.cpc_codes,
+    ...p.ipc_codes,
+    ...p.claims.map((c) => c.text),
+  ]
+    .filter(Boolean)
+    .map((v) => v.toUpperCase());
+  const tokens = (a.query || '')
+    .toUpperCase()
+    .replace(/\b(?:US[\s-]*)?\d(?:[\s,/-]*\d){4,}(?:[\s-]*[A-Z]\d?)?\b/g, numberKey)
+    .split(/\s+/)
+    .filter(Boolean);
   return (
-    (!a.number ||
-      [p.patent_id, p.publication_number, p.application_number].some((x) =>
-        norm(x).includes(norm(a.number)),
-      )) &&
-    (!a.query ||
-      norm(
-        [
-          p.title,
-          p.abstract,
-          p.patent_id,
-          p.assignee_name,
-          p.application_number,
-          p.publication_number,
-          ...p.claims.map((x) => x.text),
-        ].join(' '),
-      ).includes(norm(a.query))) &&
+    (!a.number || numberMatches(a.number)) &&
+    tokens.every((t) => fields.some((x) => x.includes(t)) || numberMatches(t)) &&
     (!a.cpc || matches(p.cpc_codes, a.cpc)) &&
     (!a.ipc || matches(p.ipc_codes, a.ipc)) &&
     (!a.assignee || norm(p.assignee_name).includes(norm(a.assignee))) &&
@@ -91,7 +102,7 @@ function read(data, name, a, now) {
         shown(x) &&
         (key !== 'drafts' || data.office_actions.some((o) => o.oa_id === x.oa_id && shown(o))) &&
         (!a.patent_id || a.patent_id === x.patent_id) &&
-        (!a.status || x.status === a.status) &&
+        (key === 'fees' || !a.status || x.status === a.status) &&
         (!a.oa_id || x.oa_id === a.oa_id),
     );
   function action(o) {
@@ -99,6 +110,7 @@ function read(data, name, a, now) {
     const { rejections } = o;
     return {
       ...label(o),
+      ...fees.deadlineInfo(data, o, now),
       rejections,
       cited_prior_art_ids: [
         ...new Set(rejections.flatMap((r) => r.cited_references.map((x) => x.cited_patent_id))),
@@ -115,10 +127,10 @@ function read(data, name, a, now) {
         total: found.length,
         items: found
           .slice(start, start + (a.limit || 50))
-          .map(
-            ({ claims, claim_versions, file_history, specification_passages, drawings, ...summary }) =>
-              summary,
-          ),
+          .map(({ claims, claim_versions, file_history, specification_passages, drawings, ...summary }) => ({
+            ...summary,
+            representative_drawing: drawings.find(shown) || null,
+          })),
       };
     }
     case 'patent.get': {
@@ -126,7 +138,7 @@ function read(data, name, a, now) {
       return {
         patent: {
           ...p,
-          file_history: p.file_history.filter(shown),
+          file_history: fees.labeledHistory(p.file_history.filter(shown)),
           specification_passages: p.specification_passages.filter(shown),
           drawings: p.drawings.filter(shown),
           family: p.family.filter((id) => !data.patents.some((x) => x.patent_id === id && !shown(x))),
@@ -141,11 +153,13 @@ function read(data, name, a, now) {
       return { items: list('office_actions').map(action) };
     case 'fee.list':
       return {
-        items: list('fees').map((f) => ({
-          ...label(f),
-          history: f.history.filter(shown),
-          quote: fees.quote(data, patent(f.patent_id), f, now),
-        })),
+        items: list('fees')
+          .map((f) => ({
+            ...label(f),
+            history: fees.labeledHistory(f.history.filter(shown)),
+            quote: fees.quote(data, patent(f.patent_id), f, now),
+          }))
+          .filter((f) => !a.status || f.status === a.status || f.quote.status === a.status),
         as_of: day(now),
       };
     case 'watch.list':

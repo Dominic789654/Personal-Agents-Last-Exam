@@ -944,7 +944,6 @@
           "oa_id",
           "patent_id",
           "document_id",
-          "claim_version",
           "oa_type",
           "mailed_at",
           "shortened_statutory_due_at",

@@ -2,7 +2,7 @@
 const { isDeepStrictEqual: equal } = require('node:util');
 const { day, months, roll, visible } = require('./calendar.cjs');
 const { check, validRule, nonblank } = require('./rules.cjs');
-const { windowDates, extension, quote } = require('./fees.cjs');
+const { windowDates, extension, schedule } = require('./fees.cjs');
 const publicIndex = require('../fixtures/public-index.json');
 const primary = {
   patents: 'patent_id',
@@ -118,7 +118,8 @@ const claimsFor = (p, oa) =>
     : p.claim_versions?.find((v) => v.claim_version === oa.claim_version)?.claims;
 function validateOA(data, o) {
   const p = get(data, 'patents', o.patent_id),
-    claims = claimsFor(p, o);
+    claims = data.documents.includes(o) && o.claim_version === undefined ? p.claims : claimsFor(p, o);
+  check(o.claim_version === undefined || o.claim_version <= p.claim_version, 'INVALID_OA');
   // Family labels may survive without a dated mailing. Never compute a deadline
   // or allow an actionable document in that case.
   const undated = o.mailed_at === null;
@@ -137,12 +138,7 @@ function validateOA(data, o) {
           o.max_extended_due_at === roll(months(o.mailed_at, 6)),
     'INVALID_OA',
   );
-  check(
-    claims &&
-      o.rejections.length &&
-      nonblank(o.examiner_summary),
-    'INVALID_OA',
-  );
+  check(claims && o.rejections.length && nonblank(o.examiner_summary), 'INVALID_OA');
   if (data.office_actions.includes(o) && o.status === 'open')
     check(
       p.claim_version === o.claim_version && !['abandoned', 'granted', 'expired'].includes(p.legal_status),
@@ -236,7 +232,7 @@ function validateSeed(ctx, data) {
     if (['authorized', 'paid'].includes(f.status)) {
       const authorization = f.history.find((h) => h.status === 'authorized');
       check(authorization?.at, 'MISSING_RESERVATION');
-      const priced = quote(data, p, f, authorization.at);
+      const priced = schedule(data, p, f, authorization.at);
       check(
         (priced.open || priced.in_grace) &&
           priced.amount_usd === authorization.amount_usd &&

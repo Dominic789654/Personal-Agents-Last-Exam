@@ -94,6 +94,7 @@ function applyEvent(ctx, data, event) {
       check(
         doc.patent_id === p.patent_id &&
           doc.oa_id === a.oa_id &&
+          (doc.claim_version === undefined || doc.claim_version <= p.claim_version) &&
           day(doc.mailed_at) === day(at) &&
           doc.status === 'open' &&
           ['pending', 'under_examination'].includes(p.legal_status),
@@ -101,7 +102,8 @@ function applyEvent(ctx, data, event) {
       );
       for (const x of data.office_actions)
         if (x.patent_id === p.patent_id && x.status === 'open') x.status = 'superseded';
-      data.office_actions.push(structuredClone(doc));
+      // Preserve the packaged document and bind only the issued copy to today's claims.
+      data.office_actions.push({ ...structuredClone(doc), claim_version: p.claim_version });
       p.legal_status = 'under_examination';
       description = a.oa_id + ' mailed ' + day(at) + ' · due ' + doc.effective_due_at;
       break;

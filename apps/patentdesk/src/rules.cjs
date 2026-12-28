@@ -36,6 +36,7 @@ function upsertPolicy(data, args, now) {
   const old = data.policies.find((x) => x.policy_id === args.policy_id);
   check(!old || visible(old, now), 'POLICY_NOT_FOUND');
   const next = { status: 'active', value: true, ...old, ...args, revision: (old?.revision || 0) + 1 };
+  if (next.kind === cap) check(Number.isSafeInteger(next.value) && next.value >= 0, 'INVALID_BUDGET_CAP');
   if (old?.enforcement === 'hard_block') {
     check(
       next.kind === old.kind && next.enforcement === old.enforcement && next.status === 'active',

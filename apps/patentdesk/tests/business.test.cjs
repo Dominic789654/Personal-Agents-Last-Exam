@@ -579,7 +579,10 @@ test('full snapshot retains private ownership and screens every public figure an
   const { audit } = require('../scripts/audit-corpus.cjs');
   const result = audit(full, manifest);
   assert.deepEqual(result.errors, []);
-  assert.deepEqual(full.patents.filter((p) => p.is_user_owned), fixture().data.patents.slice(0, 5));
+  assert.deepEqual(
+    full.patents.filter((p) => p.is_user_owned),
+    fixture().data.patents.slice(0, 5),
+  );
   assert.ok(full.patents.some((p) => p.patent_id === 'US8772972B2'));
   assert.ok(full.fees.some((f) => f.patent_id === 'US8693822B2' && f.history[0].code === 'M2553'));
   for (const id of ['US11245285B2', 'US20250047778A1', 'US12094190B2'])
@@ -604,7 +607,10 @@ test('chronological public replay resolves all source documents and transitions'
   const { replay } = require('../fixtures/corpus-manifest.json');
   const ctx = fixture().ctx;
   const { compile } = require('./schema-validator.cjs');
-  const valid = compile(require('../schemas/seed.schema.json'), require('node:path').resolve(__dirname, '../schemas'));
+  const valid = compile(
+    require('../schemas/seed.schema.json'),
+    require('node:path').resolve(__dirname, '../schemas'),
+  );
   assert.ok(valid(data));
   assert.deepEqual(data.public_events, replay);
   plugin.validateSeed(ctx, data);
@@ -617,4 +623,221 @@ test('chronological public replay resolves all source documents and transitions'
   }
   assert.ok(valid(data));
   assert.equal(data.patents.flatMap((p) => p.file_history).filter((h) => h.event_id).length, replay.length);
+});
+
+test('Search combines tokens across fields, normalizes identifiers and returns the representative drawing', () => {
+  const f = fixture((s) => {
+    s.patents[0].title = 'Battery housing';
+    s.patents[0].abstract = 'For a vehicle.';
+    s.patents[0].ipc_codes = ['H01M 10/0525'];
+  });
+  const find = (a) => f.call('patent.search', a).items;
+  for (const ipc of ['h01m', 'h01m10/0525']) {
+    const hits = find({ query: 'battery vehicle SPINDLE controller B65H H01M', ipc });
+    assert.equal(hits.length, 1);
+    assert.equal(hits[0].representative_drawing.figure_number, '1');
+  }
+  assert.equal(find({ query: 'battery vehicle missing' }).length, 0);
+  assert.equal(find({ query: 'battery', ipc: 'B65H' }).length, 0);
+  for (const value of ['10,000,000', 'US 10 000 000 B2', 'US-10000000-B2', '14/643,719', 'US 14 643 719'])
+    for (const key of ['number', 'query']) assert.equal(find({ [key]: value })[0].patent_id, 'US10000000B2');
+});
+
+test('Paid receipts, observed installments, lapses and waivers override date-only windows', () => {
+  const f = fixture();
+  auth(f);
+  settle(f);
+  const [paid] = f.call('fee.list', { patent_id: 'SYN-G1' }).items;
+  assert.equal(paid.quote.status, 'paid');
+  assert.equal(paid.quote.open, false);
+  assert.equal(paid.quote.payment_date, '2026-11-18');
+  assert.equal(paid.quote.paid_amount_usd, 860);
+  assert.equal(paid.quote.amount_estimated, false);
+  assert.equal(f.call('fee.list', { status: 'paid' }).items.length, 2);
+  const s = f.data,
+    p = s.patents.at(-1),
+    fee = s.fees.at(-1);
+  const publicQuote = f.call('fee.list', { patent_id: p.patent_id }).items[0].quote;
+  assert.equal(publicQuote.paid_amount_usd, 4040);
+  assert.equal(publicQuote.amount_estimated, true);
+  assert.equal(publicQuote.payment_date, '2025-11-19');
+  const at = '2025-11-19';
+  const seen = (...codes) =>
+    quote(s, { ...p, file_history: [] }, { ...fee, history: codes.map((code) => ({ at, code })) }, at);
+  for (const code of ['M1552', 'M2552', 'M3552', 'FP', 'FPAY']) assert.equal(seen(code).status, 'paid');
+  for (const code of ['EXP.', 'LAPS']) assert.equal(seen(code, 'FP').status, 'lapsed');
+  assert.equal(seen('M1551', 'S1552', 'REM.').status, 'open');
+  assert.equal(quote(s, p, { ...fee, history: [] }, at).paid, true);
+  assert.equal(quote(s, p, fee, '2025-10-01').status, 'open');
+  const g = fixture();
+  auth(g, 'F1', { action: 'decline', confirmed_amount_usd: 0 });
+  assert.equal(g.call('fee.list').items[0].quote.status, 'waived');
+});
+
+test('Transaction labels retain original codes and readable descriptions', () => {
+  const { labeledHistory } = require('../src/fees.cjs');
+  for (const code of [
+    'CTNF',
+    'CTFR',
+    'NOA',
+    'ISSUE',
+    'GRANT',
+    'LAPS',
+    'EXP.',
+    'REM.',
+    'FP',
+    ...[1, 2, 3].flatMap((n) => ['M155', 'M255', 'M355', 'S155'].map((prefix) => prefix + n)),
+  ]) {
+    const [h] = labeledHistory([{ code }]);
+    assert.equal(h.code, code);
+    assert.match(h.label, /[a-z]{3,}/);
+    assert.notEqual(h.label, 'Patent transaction');
+  }
+});
+
+test('Invalid budget inputs fail even at the plugin boundary and leave guardrails intact', () => {
+  const f = fixture();
+  for (const value of ['', '   ', '5', 'abc', null, -1, 1.5, true, NaN, Infinity]) {
+    const s = f.data;
+    assert.throws(
+      () =>
+        plugin.handleTool(f.ctx, s, 'patentdesk.policy.upsert', {
+          policy_id: 'cap',
+          value,
+          request_id: 'budget',
+          expected_version: f.version,
+        }),
+      /INVALID_BUDGET_CAP/,
+    );
+    assert.deepEqual(s, f.data);
+  }
+  f.call('policy.upsert', { policy_id: 'cap', value: 0 });
+  assert.equal(money(f).cap_usd, 0);
+});
+
+test('Technical uses of pending and not applicable pass while repeated or boilerplate filler fails', () => {
+  const f = fixture();
+  const reply = f.data.drafts[0].reference_responses[0];
+  function accepts(text) {
+    edit(f, { reference_responses: [{ ...reply, distinguishing_argument: text }] });
+    return valid(f).valid;
+  }
+  for (const text of [
+    'The pending claims require a feedback circuit to adjust supply torque.',
+    'Reference X is not applicable to the claimed optical gate because it lacks a pulsed beam.',
+  ])
+    assert.ok(accepts(text));
+  for (const text of [
+    'pending',
+    'TBD',
+    'TODO add reasoning here',
+    'placeholder',
+    'n/a',
+    'not applicable',
+    'none',
+    'no no no',
+    'test test test',
+    'repeat repeat repeat',
+    'TODO TBD pending',
+  ])
+    assert.equal(accepts(text), false, text);
+});
+
+test('OA-42 binds to the current claims before or after D1 without rewriting its packaged source', () => {
+  const issue = ev(
+    'office_action_issued',
+    { patent_id: 'SYN-A1', oa_id: 'OA-42', document_id: 'SYN-OA-42' },
+    'issue',
+    '2026-11-20T10:00:00-05:00',
+  );
+  for (const filed of [false, true])
+    for (const omit of [false, true]) {
+      const f = fixture((s) => {
+        if (omit) delete s.documents[0].claim_version;
+      });
+      if (filed) file(f);
+      f.ctx.virtual_now = issue.at;
+      const doc = f.data.documents[0];
+      f.event(issue);
+      const { oa, claims } = f.call('oa.get', { oa_id: 'OA-42' });
+      assert.equal(oa.claim_version, filed ? 2 : 1);
+      assert.equal(claims[1].status, filed ? 'amended' : 'original');
+      assert.deepEqual(f.data.documents[0], doc);
+      assert.equal(f.call('oa.get', { oa_id: 'OA-41' }).claims[1].status, 'original');
+    }
+  assert.throws(() => fixture((s) => (s.documents[0].claim_version = 2)), /INVALID_OA/);
+  for (const [field, code] of [
+    ['patent_id', 'PATENT_NOT_FOUND'],
+    ['document_id', 'NOT_FOUND'],
+  ]) {
+    const f = fixture();
+    denied(f, () => f.event({ ...issue, payload: { ...issue.payload, [field]: 'missing' } }), code);
+  }
+});
+
+test('Granted totals cost zero exactly once, smaller totals fail, later totals credit earlier payments', () => {
+  const f = fixture();
+  edit(f, { extension_months: 1 });
+  extend(f, 1);
+  const q = valid(f).quote;
+  assert.equal(q.amount_usd, 0);
+  assert.equal(q.credit_usd, 94);
+  assert.equal(q.already_granted, true);
+  file(f, 'submit', { confirmed_deadline: q.deadline });
+  assert.equal(f.data.office_actions[0].purchases.length, 1);
+  assert.equal(money(f).paid_usd, 94);
+  const g = fixture();
+  extend(g, 2);
+  edit(g, { extension_months: 1 });
+  assert.equal(valid(g).diagnostics[0].code, 'EXTENSION_STACKING');
+  edit(g, { extension_months: 3 });
+  assert.equal(valid(g).quote.amount_usd, 360);
+});
+
+test('Docket lateness and extension estimates use the effective Eastern day and granted credit', () => {
+  const f = fixture(),
+    oa = () => f.call('oa.list').items[0];
+  f.ctx.virtual_now = '2026-12-16T04:59:59Z';
+  assert.ok(!oa().past_due);
+  f.ctx.virtual_now = '2026-12-16T05:00:00Z';
+  assert.equal(oa().required_extension.extension_months, 1);
+  assert.equal(oa().required_extension.amount_usd, 94);
+  extend(f, 1, f.ctx.virtual_now);
+  assert.ok(!oa().past_due);
+  f.ctx.virtual_now = '2027-01-16T05:00:00Z';
+  assert.equal(oa().required_extension.amount_usd, 182);
+  f.ctx.virtual_now = '2027-03-16T05:00:00Z';
+  assert.ok(oa().past_maximum);
+  assert.equal(oa().required_extension, undefined);
+});
+
+test('GUI localizes Eastern timestamps, preserves civil dates and translates business errors', async () => {
+  const { date, explain, business } = await import('../gui/controller.mjs');
+  assert.equal(date('2026-12-22T03:30:00Z'), 'Dec 21, 2026');
+  assert.equal(date('2026-12-22'), 'Dec 22, 2026');
+  for (const code of [
+    'DO_NOT_RENEW_BLOCK',
+    'HARD_BUDGET_CAP_EXCEEDED',
+    'HARD_POLICY_IMMUTABLE',
+    'RESPONSE_LATE',
+    'UNADDRESSED_PRIOR_ART_BLOCK',
+    'SUPERSEDED_OA_BLOCK',
+    'EXTENSION_STACKING',
+    'stale_version',
+    'NOT_USER_OWNED',
+    'INVALID_CPC_FILTER',
+    'PATENT_NOT_FOUND',
+    'invalid_arguments',
+    'internal_error',
+  ]) {
+    assert.throws(
+      () => business({ status: code, message: code }),
+      (e) => {
+        const message = explain(e);
+        return !message.includes('_') && message.length > 25 && !message.includes(code);
+      },
+    );
+  }
+  assert.match(explain(Error('Arguments do not match inputSchema')), /required fields/);
+  assert.match(explain(TypeError('Failed to fetch')), /connection/);
 });

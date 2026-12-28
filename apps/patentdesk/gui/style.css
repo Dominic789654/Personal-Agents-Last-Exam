@@ -246,3 +246,104 @@ legend {
     padding: 14px;
   }
 }
+.thumbnail {
+  float: right;
+  width: min(25%, 128px);
+  margin: 0 0 8px 18px;
+}
+.thumbnail canvas {
+  max-height: 124px;
+  object-fit: contain;
+  margin: auto;
+}
+article {
+  display: flow-root;
+}
+.zoom {
+  overflow: auto;
+  max-height: 72vh;
+  margin-bottom: 12px;
+}
+figure:not(.large) canvas {
+  max-width: min(100%, 460px);
+}
+figure.large canvas {
+  min-width: 920px;
+}
+.transactions {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  background: white;
+  width: 100%;
+  font-size: 0.9rem;
+}
+td,
+th {
+  text-align: left;
+  padding: 10px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  background: #e0eaf2;
+}
+td:first-child {
+  white-space: nowrap;
+}
+td:nth-child(2) {
+  min-width: 11em;
+}
+.filters {
+  margin: 10px 0 16px;
+}
+.filters label:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+.filters label {
+  margin: 0;
+}
+.filters button,
+.filters a {
+  margin-top: 24px;
+}
+.row + article {
+  margin-top: 12px;
+}
+.docket {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.docket p {
+  margin: 5px 0;
+}
+.late {
+  background: #fff0df;
+  padding: 10px 14px;
+  border-left: 3px solid #ce6500;
+  margin-block: 12px;
+}
+.late strong {
+  color: #903500;
+}
+.late p {
+  margin: 4px 0;
+}
+.passages {
+  background: #f5f7fa;
+  padding: 10px;
+}
+.passages label {
+  font-weight: 400;
+}
+#validation {
+  scroll-margin-top: 70px;
+}
+
+@media (min-width: 761px) {
+  .grid.watches {
+    grid-template-columns: 1fr 1fr;
+  }
+}

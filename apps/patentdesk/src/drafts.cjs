@@ -14,14 +14,40 @@ const clean = (text) =>
 function argument(text, ids) {
   let s = clean(text);
   for (const id of ids) s = s.replaceAll(id.toLowerCase(), ' ');
-  return (
-    !/\b(todo|tbd|placeholder|fixme|lorem ipsum|insert here|no comment|not applicable|pending|n\/?a|to be (added|determined|completed))\b/i.test(
-      s,
-    ) &&
-    (s.match(/\b[a-z]{2,}\b/g) || []).filter(
-      (w) => !['us', 'patent', 'claim', 'reference', 'rejection', 'id', 'cited', 'and'].includes(w),
-    ).length >= 3
+  // Strip boilerplate before counting content. A technical sentence may itself
+  // discuss pending claims or explain why a reference is not applicable.
+  s = s.replace(
+    /\b(todo|tbd|placeholder|fixme|lorem ipsum|insert here|no comment|not applicable|pending|n\/?a|none|to be (added|determined|completed))\b/g,
+    ' ',
   );
+  const words = (s.match(/\b[a-z]{2,}\b/g) || []).filter(
+    (w) =>
+      ![
+        'us',
+        'patent',
+        'claim',
+        'claims',
+        'reference',
+        'rejection',
+        'id',
+        'cited',
+        'and',
+        'here',
+        'test',
+        'add',
+        'reasoning',
+        'no',
+        'the',
+        'is',
+        'to',
+        'for',
+        'this',
+        'only',
+        'answer',
+        'argument',
+      ].includes(w),
+  );
+  return new Set(words).size >= 3;
 }
 function graph(claims) {
   const visiting = new Set(),
@@ -124,7 +150,7 @@ function validate(data, d, now) {
   }
   inspect(() => {
     check(d.status === 'draft', 'DRAFT_LOCKED');
-    result.quote = extension(data, o, d.extension_months, now);
+    result.quote = extension(data, o, d.extension_months, now, true);
     allow(data, now, result.quote.amount_usd);
   });
   inspect(() => {

@@ -1,5 +1,5 @@
 import { el } from '/shared/client.js';
-import { route, arm, edits, business } from '/controller.mjs';
+import { route, arm, edits, business, date, explain } from '/controller.mjs';
 const main = document.querySelector('main'),
   status = document.querySelector('#status'),
   dialog = document.querySelector('dialog');
@@ -22,20 +22,35 @@ const h = (...xs) => node('h2', ...xs),
   small = (...xs) => node('small', ...xs);
 const link = (url, text) => el('a', { href: url }, text),
   patentLink = (id) => link('/patents/' + id, id);
-const human = (x) => String(x).replaceAll('_', ' '),
+const labels = {
+  annual_fee_budget_cap_usd: 'Annual fee budget cap (USD)',
+  do_not_renew_patent_ids: 'Do-not-renew patents',
+  block_submission_on_unaddressed_prior_art: 'Prior art coverage',
+  grace_surcharge: 'Grace period surcharge',
+  deadline_within_14_days: 'Deadline within 14 days',
+  patent_ids: 'Patent numbers',
+  cpc_codes: 'CPC prefixes',
+  ipc_codes: 'IPC prefixes',
+  assignees: 'Assignees',
+  hard_block: 'Hard guardrail',
+  soft_warning: 'Warning',
+  office_action_issued: 'Office action issued',
+  prior_art_cited: 'Prior art cited',
+  maintenance_fee_due: 'Maintenance fee due',
+  patent_status_changed: 'Patent status changed',
+  deadline_extended: 'Deadline extended',
+  maintenance_fee_settled: 'Maintenance fee settled',
+};
+const human = (x) =>
+    Object.hasOwn(labels, x)
+      ? labels[x]
+      : String(x)
+          .replaceAll('_', ' ')
+          .replace(/^./, (c) => c.toUpperCase()),
   money = (x) =>
     x == null
       ? 'Unlimited'
       : x.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const date = (x) =>
-  x
-    ? new Date(x.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-    : '—';
 const badge = (x) => tag('badge', x.is_user_owned ? 'Synthetic · owned' : 'Public record');
 const field = (label, input) => node('label', label, input);
 const input = (value = '', type = 'text') => el('input', { type, value: value ?? '' });
@@ -48,15 +63,31 @@ function select(values, value) {
   );
 }
 const report = (e) => {
-  status.textContent = e.message || String(e);
+  status.textContent = explain(e);
 };
-const button = (label, fn, primary = false) =>
+// Keep the action locked when a mutation replaces the button under the pointer.
+const locks = new Map();
+const button = (label, fn, primary = false, lock = label) =>
   el(
     'button',
     {
       type: 'button',
       class: primary ? 'primary' : '',
-      onclick: () => Promise.resolve().then(fn).catch(report),
+      onclick: async (event) => {
+        const target = event.currentTarget;
+        if (target.disabled || (lock && locks.get(lock) > Date.now())) return;
+        if (lock) locks.set(lock, Infinity);
+        target.disabled = true;
+        try {
+          await fn();
+          if (lock) locks.set(lock, Date.now() + 700);
+        } catch (e) {
+          if (lock) locks.delete(lock);
+          report(e);
+        } finally {
+          target.disabled = false;
+        }
+      },
     },
     label,
   );
@@ -103,9 +134,15 @@ function retryable(name, args, expected_version) {
     }
   };
 }
-function go(url = location.href) {
+history.scrollRestoration = 'manual';
+const entry = history.state?.entry || crypto.randomUUID();
+history.replaceState({ ...history.state, entry }, '');
+const scrollKey = 'patentdesk/scroll/' + entry;
+window.addEventListener('pagehide', () => sessionStorage.setItem(scrollKey, String(window.scrollY)));
+function go(url) {
   leaving = true;
-  location.assign(url);
+  if (url) location.assign(url);
+  else location.reload();
 }
 function write(name, args, version, url) {
   const send = retryable(name, args, version);
@@ -117,7 +154,7 @@ function write(name, args, version, url) {
 function confirmDecision(label, details, send) {
   const guard = arm(),
     error = node('p'),
-    cancel = button('Cancel', () => dialog.close());
+    cancel = button('Cancel', () => dialog.close(), false, null);
   const yes = button(
     'Confirm ' + label,
     async () =>
@@ -128,7 +165,7 @@ function confirmDecision(label, details, send) {
           dialog.close();
         } catch (e) {
           yes.disabled = cancel.disabled = false;
-          error.textContent = e.message;
+          error.textContent = explain(e);
           throw e;
         }
       }),
@@ -229,6 +266,8 @@ async function search() {
     };
     results.append(
       card(
+        x.representative_drawing &&
+          link('/patents/' + x.patent_id, drawing(x.representative_drawing, 0, true)),
         row(badge(x), small(x.publication_number || x.patent_id), small(human(x.legal_status))),
         h(link('/patents/' + x.patent_id, x.title)),
         small(
@@ -250,20 +289,26 @@ async function search() {
     ),
   );
 }
-function drawing(d) {
+function drawing(d, index, thumbnail = false) {
   const canvas = node('canvas'),
     [x, y, w, h] = d.crop;
-  const figure = node(
-    'figure',
-    node('figcaption', 'Figure ' + d.figure_number + ' · page ' + d.source_page),
-    canvas,
-    button('Toggle original size', () => figure.classList.toggle('large')),
-  );
+  const number = /^\d+[a-z]?$/i.test(d.figure_number) ? d.figure_number : index + 1;
+  const caption = 'Figure ' + number + (index ? '' : ' — Representative drawing');
+  canvas.setAttribute('aria-label', caption);
+  const scale = thumbnail ? Math.min(1, 260 / Math.max(w, h)) : 1;
+  canvas.width = Math.round(w * scale);
+  canvas.height = Math.round(h * scale);
+  const figure = thumbnail
+    ? tag('thumbnail', canvas)
+    : node(
+        'figure',
+        node('figcaption', caption),
+        tag('zoom', canvas),
+        button('Toggle original size', () => figure.classList.toggle('large'), false, null),
+      );
   const img = new Image();
   img.onload = () => {
-    canvas.width = w;
-    canvas.height = h;
-    canvas.getContext('2d').drawImage(img, x, y, w, h, 0, 0, w, h);
+    canvas.getContext('2d').drawImage(img, x, y, w, h, 0, 0, canvas.width, canvas.height);
   };
   img.onerror = () => canvas.replaceWith(p('Figure unavailable'));
   img.src = '/' + encodeURIComponent(d.asset_id) + '.png';
@@ -279,6 +324,63 @@ const claims = (cs) =>
   );
 const oaLink = (o) =>
   link('/office-actions/' + o.oa_id, o.oa_type + ' · ' + o.oa_id + ' · ' + human(o.status));
+function deadline(o) {
+  if (!o.past_due) return null;
+  const q = o.required_extension;
+  return tag(
+    'late',
+    node('strong', o.past_maximum ? 'Past statutory maximum · late' : 'Past due'),
+    p(
+      o.past_maximum
+        ? 'The six-month limit has passed. Check abandonment status.'
+        : q
+          ? '37 CFR 1.136(a) · ' +
+            q.extension_months +
+            ' month' +
+            (q.extension_months === 1 ? '' : 's') +
+            ' total required · estimated additional fee ' +
+            money(q.amount_usd) +
+            ' · due ' +
+            date(q.deadline)
+          : 'No further extension available.',
+    ),
+  );
+}
+function transactions(x, actions) {
+  const table = node(
+    'table',
+    node(
+      'thead',
+      node(
+        'tr',
+        ['Date', 'Event', 'Code', 'Document', 'Notes'].map((v) => node('th', v)),
+      ),
+    ),
+    node(
+      'tbody',
+      x.file_history
+        .slice()
+        .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+        .map((t) => {
+          const oa = actions.find((a) => a.document_id === t.document_id);
+          const document = oa
+            ? oaLink(oa)
+            : t.code === 'RESPONSE'
+              ? link('/responses/' + t.document_id, 'Filed response')
+              : t.document_id;
+          return node(
+            'tr',
+            node('td', date(t.at)),
+            node('td', t.label),
+            node('td', t.code.length <= 25 ? t.code : '—'),
+            node('td', document),
+            node('td', t.notes || (oa ? 'Due ' + date(oa.effective_due_at) : t.event_id || '—')),
+          );
+        }),
+    ),
+  );
+  return tag('transactions', table);
+}
 async function detail(id, history = false) {
   const { patent: x } = await call('patent.get', { patent_id: id }),
     actions = (await call('oa.list', { patent_id: id })).items;
@@ -287,44 +389,37 @@ async function detail(id, history = false) {
     'aside',
     badge(x),
     h(x.patent_id),
+    tag('badge', human(x.legal_status)),
+    x.legal_status === 'expired' &&
+      x.file_history.some((t) => ['LAPS', 'EXP.'].includes(t.code)) &&
+      tag('badge', 'Lapsed for nonpayment'),
     p(x.assignee_name || 'Assignee undisclosed'),
     small('Application ', x.application_number),
     small('Filed ', date(x.filing_date)),
     small('Published ', date(x.publication_date)),
-    small('Granted ', date(x.grant_date)),
+    x.grant_date && small('Granted ', date(x.grant_date)),
+    p('IPC · ' + (x.ipc_codes.join(', ') || 'Not listed')),
     p('CPC · ' + x.cpc_codes.join(', ')),
     p('Family · ' + (x.family.join(', ') || 'None listed')),
     history
       ? link('/patents/' + id, x.title)
       : link('/patents/' + id + '/history', 'File history & transactions'),
-    p(link('/fees', 'Maintenance schedule')),
+    p(link('/fees?patent=' + encodeURIComponent(id), 'Maintenance schedule')),
     h('Office actions'),
-    actions.length ? actions.map((o) => p(oaLink(o))) : small('No actions on file'),
+    actions.length ? actions.map((o) => tag('action', oaLink(o), deadline(o))) : small('No actions on file'),
   );
   main.append(
     grid(
       side,
       history
-        ? node(
-            'section',
-            x.file_history
-              .slice()
-              .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
-              .map((t) =>
-                card(
-                  small(date(t.at)),
-                  h(human(t.code)),
-                  actions.some((x) => x.document_id === t.document_id)
-                    ? oaLink(actions.find((x) => x.document_id === t.document_id))
-                    : t.code === 'RESPONSE'
-                      ? link('/responses/' + t.document_id, t.document_id)
-                      : t.document_id,
-                ),
-              ),
-          )
+        ? transactions(x, actions)
         : node(
             'section',
-            card(h('Abstract'), p(x.abstract), x.drawings.map(drawing)),
+            card(
+              h('Abstract'),
+              p(x.abstract),
+              x.drawings.map((d, i) => drawing(d, i)),
+            ),
             card(h('Claims'), x.claims.length ? claims(x.claims) : small('Bibliographic sample only')),
             card(
               h('Specification'),
@@ -348,6 +443,8 @@ function grounds(o) {
     ),
   );
 }
+const responseTitle = (d) => 'Response to ' + d.oa_id + ' (' + d.patent_id + ')';
+const responseLink = (d) => link('/responses/' + d.draft_id, responseTitle(d) + ' · ' + human(d.status));
 async function action(id) {
   const { oa: o, claims: cs, version } = await call('oa.get', { oa_id: id }),
     drafts = (await call('draft.list', { oa_id: id })).items;
@@ -358,9 +455,10 @@ async function action(id) {
     p(patentLink(o.patent_id)),
     small('Mailed ', date(o.mailed_at)),
     p('Due ' + date(o.effective_due_at)),
+    deadline(o),
     small('Statutory limit ', date(o.max_extended_due_at)),
     h('Responses'),
-    drafts.map((d) => p(link('/responses/' + d.draft_id, d.draft_id + ' · ' + d.status))),
+    drafts.map((d) => p(responseLink(d))),
   );
   if (o.is_user_owned && o.status === 'open') {
     const draft_id = 'D-' + crypto.randomUUID();
@@ -408,7 +506,9 @@ async function response(id) {
     { draft: d, version, quote } = result;
   const { oa: o, claims: cs } = await call('oa.get', { oa_id: d.oa_id });
   const policies = (await call('policy.list')).items;
-  title('Response & amendments · ' + id);
+  const { patent } = await call('patent.get', { patent_id: d.patent_id });
+  title(responseTitle(d));
+  main.append(p(patent.title + ' · ' + human(d.status)), ...[deadline(o)].filter(Boolean));
   const left = node(
     'section',
     card(oaLink(o), p(patentLink(d.patent_id)), badge(o), h('Examined claims'), claims(cs)),
@@ -434,13 +534,17 @@ async function response(id) {
       addressed = input(value.addressed_rejection_ids?.join(', ')),
       body = area(value.amended_text),
       parents = input(value.depends_on?.join(', ')),
-      support = input(value.specification_support_refs?.join(', '));
+      support = patent.specification_passages.map((s) => {
+        const check = input(s.passage_id, 'checkbox');
+        check.checked = !!value.specification_support_refs?.includes(s.passage_id);
+        return node('label', check, ' ', s.paragraph_ref + ' · ' + s.section + ' — ' + s.text.slice(0, 135));
+      });
     const block = card(
       row(field('Claim number', number), field('Disposition', kind)),
       field('Rejection IDs, comma separated', addressed),
       field('Replacement text', body),
       field('Depends on claim numbers', parents),
-      field('Support passage IDs', support),
+      tag('passages', small('Supporting specification passages'), support),
     );
     const item = () => ({
       claim_number: Number(number.value),
@@ -448,12 +552,17 @@ async function response(id) {
       addressed_rejection_ids: csv(addressed),
       amended_text: body.value,
       depends_on: csv(parents).map(Number),
-      specification_support_refs: csv(support),
+      specification_support_refs: Array.from(
+        block.querySelectorAll('.passages input:checked'),
+        (i) => i.value,
+      ),
     });
     controls.push(item);
     block.append(
       button('Remove disposition', () => {
-        controls.splice(controls.indexOf(item), 1);
+        const index = controls.indexOf(item);
+        if (index < 0) return;
+        controls.splice(index, 1);
         block.remove();
         remember();
       }),
@@ -464,7 +573,7 @@ async function response(id) {
     node('legend', human(d.status)),
     field('Remarks', remarks),
     h('Claim dispositions'),
-    small('Enter multiple IDs or numbers with commas. See the linked patent for support passages.'),
+    small('Separate rejection IDs and claim numbers with commas. Select passages for new or amended claims.'),
     amendments,
     button('Add disposition', () => {
       addClaim();
@@ -495,9 +604,7 @@ async function response(id) {
   const flag = small(''),
     validation = card(
       h('Saved response validation'),
-      result.valid
-        ? node('strong', 'Coverage complete')
-        : result.diagnostics.map((x) => p(x.code, ' · ', x.message)),
+      result.valid ? node('strong', 'Coverage complete') : result.diagnostics.map((x) => p(explain(x))),
       quote &&
         p(
           'Due ' +
@@ -509,8 +616,21 @@ async function response(id) {
         ),
       small(result.disclaimer),
     );
-  const actions = row(),
-    stale = saved && saved.revision !== version.revision;
+  validation.id = 'validation';
+  const granted = o.purchases.at(-1)?.extension_months || 0;
+  const align = o.required_extension?.extension_months || granted;
+  if (quote?.already_granted) validation.append(p('Already granted. No additional extension fee is due.'));
+  if (!locked && !o.past_maximum && (granted || align)) {
+    editor.append(
+      small(granted + ' months already granted. Choose a total from the original shortened deadline.'),
+      button('Align extension to ' + align + ' month' + (align === 1 ? '' : 's'), () => {
+        months.value = String(align);
+        remember();
+      }),
+    );
+  }
+  const actions = row();
+  let stale = saved && saved.revision !== version.revision;
   function remember() {
     const next = {
       draft_id: id,
@@ -576,7 +696,7 @@ async function response(id) {
         button('Archive', () =>
           confirmDecision(
             'archive',
-            id + ' · ' + d.patent_id + ' · no filing or fee',
+            responseTitle(d) + ' · no filing or fee',
             write('draft.submit_or_archive', { draft_id: id, action: 'archive' }, version),
           ),
         ),
@@ -590,6 +710,7 @@ async function response(id) {
         'Save & validate',
         async () => {
           if (pending) return;
+          if (!dirty.current && Date.now() < (history.state?.savedUntil || 0)) return;
           if (!dirty.current) remember();
           if (
             stale &&
@@ -602,7 +723,19 @@ async function response(id) {
             await dirty.save((x) =>
               call('draft.upsert', { ...x.model, request_id: x.request_id, expected_version: version }),
             );
+            history.replaceState({ entry, savedUntil: Date.now() + 700 }, '');
+            sessionStorage.setItem(scrollKey + '/validate', 'yes');
             go();
+          } catch (e) {
+            if (e.code === 'VERSION_CONFLICT') {
+              const fresh = await call('draft.validate', { draft_id: id });
+              if (fresh.version.epoch === version.epoch) {
+                Object.assign(version, fresh.version);
+                stale = true;
+                refresh();
+              }
+            }
+            throw e;
           } finally {
             editor.disabled = false;
             pending = false;
@@ -624,6 +757,42 @@ async function response(id) {
   );
   refresh();
 }
+function filters(name, label, options) {
+  const params = new URLSearchParams(location.search);
+  const query = input(params.get(name), 'search'),
+    state = select(['all', ...options], params.get('status') || 'all');
+  query.name = name;
+  state.name = 'status';
+  main.append(
+    el(
+      'form',
+      { class: 'row filters', method: 'get', action: location.pathname },
+      field(label, query),
+      field('Status', state),
+      el('button', { class: 'primary' }, 'Filter'),
+      link(location.pathname, 'Clear'),
+    ),
+  );
+  return { query: query.value.trim().toLowerCase(), state: state.value };
+}
+function paginate(items, key = 'page') {
+  const params = new URLSearchParams(location.search);
+  const last = Math.max(1, Math.ceil(items.length / 20));
+  const page = Math.min(last, Math.max(1, parseInt(params.get(key), 10) || 1));
+  function url(n) {
+    const q = new URLSearchParams(params);
+    q.set(key, n);
+    return location.pathname + '?' + q;
+  }
+  return {
+    items: items.slice((page - 1) * 20, page * 20),
+    nav: row(
+      small(items.length + ' results · Page ' + page + ' of ' + last),
+      page > 1 && link(url(page - 1), 'Previous'),
+      page < last && link(url(page + 1), 'Next'),
+    ),
+  };
+}
 async function fees() {
   const { items, version, as_of } = await call('fee.list'),
     { budget: b } = await call('budget.summary'),
@@ -636,14 +805,34 @@ async function fees() {
       row('Cap ' + money(b.cap_usd), 'Reserved ' + money(b.reserved_usd), 'Paid ' + money(b.paid_usd)),
     ),
   );
-  for (const f of items) {
+  const { query, state } = filters('patent', 'Patent number', [
+    'open',
+    'in_grace',
+    'upcoming',
+    'paid',
+    'past_due',
+    'lapsed',
+    'waived',
+    'cancelled',
+  ]);
+  const compact = (v) => v.toLowerCase().replace(/[\s,\-/]/g, '');
+  const page = paginate(
+    items
+      .filter(
+        (f) => compact(f.patent_id).includes(compact(query)) && (state === 'all' || state === f.quote.status),
+      )
+      .sort((a, b) => Number(b.is_user_owned) - Number(a.is_user_owned)),
+  );
+  main.append(page.nav);
+  for (const f of page.items) {
     const q = f.quote,
       box = card(
         row(
           badge(f),
           patentLink(f.patent_id),
           h(human(f.window_stage) + ' maintenance'),
-          tag('badge', human(f.status)),
+          tag('badge', human(q.status)),
+          f.status === 'authorized' && tag('badge', 'Authorized'),
         ),
         p(
           'Opens ' +
@@ -653,25 +842,35 @@ async function fees() {
             ' · Grace ends ' +
             date(f.grace_due_at),
         ),
-        node('strong', q.upcoming ? 'Upcoming' : q.past_due ? 'Past due' : q.in_grace ? 'In grace' : 'Open'),
-        q.rates.map((r) =>
-          p(
-            human(r.entity_size) + ' · ' + money(r.amount_usd),
-            small(
-              r.base.fee_code +
-                ' base ' +
-                money(r.base_amount_usd) +
-                ' + ' +
-                r.surcharge.fee_code +
-                ' surcharge ' +
-                money(r.surcharge_amount_usd) +
-                ' · ' +
-                r.rate_version,
+        q.paid &&
+          node(
+            'strong',
+            'Paid ' +
+              date(q.payment_date) +
+              ' · ' +
+              (q.paid_amount_usd == null
+                ? 'Amount unavailable'
+                : money(q.paid_amount_usd) + (q.amount_estimated ? ' (schedule estimate)' : '')),
+          ),
+        (q.open || q.in_grace || q.upcoming) &&
+          q.rates.map((r) =>
+            p(
+              human(r.entity_size) + ' · ' + money(r.amount_usd),
+              small(
+                r.base.fee_code +
+                  ' base ' +
+                  money(r.base_amount_usd) +
+                  ' + ' +
+                  r.surcharge.fee_code +
+                  ' surcharge ' +
+                  money(r.surcharge_amount_usd) +
+                  ' · ' +
+                  r.rate_version,
+              ),
             ),
           ),
-        ),
         f.history.map((x) =>
-          small(date(x.at) + ' · ' + human(x.status || x.code) + ' ' + (x.receipt_number || x.reason || '')),
+          small(date(x.at) + ' · ' + x.label + ' ' + (x.receipt_number || x.reason || '')),
         ),
       );
     if (
@@ -719,6 +918,7 @@ async function fees() {
     }
     main.append(box);
   }
+  if (page.items.length) main.append(page.nav.cloneNode(true));
 }
 const triggers = [
   'office_action_issued',
@@ -729,118 +929,260 @@ const triggers = [
   'maintenance_fee_settled',
 ];
 async function watchlist() {
-  title('Watchlist & guardrails');
   const watches = await call('watch.list'),
     policies = await call('policy.list');
+  const scroll = window.scrollY;
+  main.replaceChildren();
+  title('Watchlist & guardrails');
   const left = node('section', h('Saved watches')),
     right = node('section', h('Budget & filing rules'));
   main.append(grid(left, right));
-  function lifecycle(x, key, tool, version) {
-    return row(
-      ['paused', 'active', 'deleted']
-        .filter((status) => status !== x.status)
-        .map((status) =>
-          button(
-            { paused: 'Pause', active: 'Resume', deleted: 'Delete' }[status],
-            write(tool, { [key]: x[key], status }, version),
-          ),
+  main.lastChild.classList.add('watches');
+  dirty = edits(sessionStorage, ['patentdesk', run, watches.version.epoch, 'forms'].join('/'), () =>
+    report('Tab storage unavailable. Keep this page open.'),
+  );
+  function remember(key, value) {
+    const forms = { ...dirty.current };
+    if (value) forms[key] = value;
+    else delete forms[key];
+    if (Object.keys(forms).length) dirty.remember(forms);
+    else dirty.clear();
+  }
+  function bind(box, key, inputs) {
+    const values = dirty.current?.[key];
+    inputs.forEach((input, i) => {
+      if (values) input[input.type === 'checkbox' ? 'checked' : 'value'] = values[i];
+      input.addEventListener('input', () =>
+        remember(
+          key,
+          inputs.map((x) => (x.type === 'checkbox' ? x.checked : x.value)),
         ),
+      );
+    });
+    return box;
+  }
+  // Keep the same ID, request and observed revision until a write is known to
+  // have failed or succeeded. A missing transport reply is not a refusal.
+  function writer(tool, version, key) {
+    let last, send;
+    return async (args, clear = true) => {
+      if (pending) return;
+      const fingerprint = JSON.stringify(args);
+      if (fingerprint !== last) {
+        send = retryable(tool, args, version);
+        last = fingerprint;
+      }
+      const before = dirty.current?.[key];
+      try {
+        await send();
+      } catch (e) {
+        if (e.code) {
+          last = null;
+          await watchlist();
+          if (dialog.open) dialog.close();
+          throw e;
+        }
+        const { items, version: current } = await call(tool.replace('upsert', 'list'));
+        if (
+          current.epoch !== version.epoch ||
+          !items.some((x) =>
+            Object.entries(args).every(([k, value]) => JSON.stringify(x[k]) === JSON.stringify(value)),
+          )
+        )
+          throw e;
+      }
+      if (clear && dirty.current?.[key] === before) remember(key, null);
+      await watchlist();
+      status.textContent = args.status
+        ? human(args.status) + ' · Changes saved.'
+        : tool === 'watch.upsert'
+          ? 'Watch saved.'
+          : 'Rule saved.';
+    };
+  }
+  function lifecycle(x, key, save) {
+    const id = x[key],
+      active = x.status === 'active',
+      type = x.watch_id ? 'watch' : 'warning';
+    return row(
+      button(
+        active ? 'Pause' : 'Resume',
+        () => save({ [key]: id, status: active ? 'paused' : 'active' }, false),
+        false,
+        'toggle/' + key + '/' + id,
+      ),
+      button(
+        'Delete',
+        () =>
+          confirmDecision(
+            'delete',
+            'Permanently delete this ' +
+              type +
+              ' (' +
+              (x.watch_id || human(x.kind)) +
+              ')? This cannot be undone.',
+            () => save({ [key]: id, status: 'deleted' }),
+          ),
+        false,
+        'delete/' + key + '/' + id,
+      ),
     );
   }
   for (const x of [...watches.items, {}]) {
     if (x.status === 'deleted') continue;
     const fields = ['patent_ids', 'cpc_codes', 'ipc_codes', 'assignees'],
       values = fields.map((k) => input(x[k]?.join(', '))),
-      mail = input('', 'checkbox');
+      mail = input('', 'checkbox'),
+      key = 'watch/' + (x.watch_id || ''),
+      watch_id = x.watch_id || 'W-' + crypto.randomUUID(),
+      save = writer('watch.upsert', watches.version, key);
     mail.checked = !!x.mail;
     const checks = triggers.map((t) => {
       const c = input('', 'checkbox');
       c.checked = !!x.triggers?.includes('patentdesk.' + t);
       return c;
     });
-    left.append(
-      card(
-        h(x.watch_id || 'New watch'),
-        small(x.status || 'Choose targets and triggers'),
-        fields.map((k, i) => field(human(k), values[i])),
-        checks.map((c, i) => field(human(triggers[i]) + ' ', c)),
-        field('Queue Mail notices ', mail),
-        button(
-          'Save watch',
-          () =>
-            write(
-              'watch.upsert',
-              {
-                watch_id: x.watch_id || 'W-' + crypto.randomUUID(),
-                ...Object.fromEntries(fields.map((k, i) => [k, csv(values[i])])),
-                mail: mail.checked,
-                triggers: triggers.filter((_, i) => checks[i].checked).map((x) => 'patentdesk.' + x),
-              },
-              watches.version,
-            )(),
-          true,
-        ),
-        x.watch_id && lifecycle(x, 'watch_id', 'watch.upsert', watches.version),
+    const box = card(
+      h(
+        x.watch_id?.startsWith('W-')
+          ? 'Watch · ' + [...x.patent_ids, ...x.cpc_codes, ...x.ipc_codes, ...x.assignees].join(', ')
+          : x.watch_id || 'New watch',
       ),
+      small(x.status ? human(x.status) : 'Choose targets and triggers'),
+      fields.map((k, i) => field(human(k), values[i])),
+      checks.map((c, i) => field(human(triggers[i]) + ' ', c)),
+      field('Queue Mail notices ', mail),
+      button(
+        'Save watch',
+        () =>
+          save({
+            watch_id,
+            ...Object.fromEntries(fields.map((k, i) => [k, csv(values[i])])),
+            mail: mail.checked,
+            triggers: triggers.filter((_, i) => checks[i].checked).map((t) => 'patentdesk.' + t),
+          }),
+        true,
+        'save/' + key,
+      ),
+      x.watch_id && lifecycle(x, 'watch_id', save),
     );
+    left.append(bind(box, key, [...values, ...checks, mail]));
   }
   for (const x of [...policies.items, {}]) {
     if (x.status === 'deleted') continue;
     const hard = x.enforcement === 'hard_block',
-      locked = x.kind === 'block_submission_on_unaddressed_prior_art';
+      locked = x.kind === 'block_submission_on_unaddressed_prior_art',
+      key = 'policy/' + (x.policy_id || ''),
+      policy_id = x.policy_id || 'P-' + crypto.randomUUID(),
+      save = writer('policy.upsert', policies.version, key);
     const kind = select(['grace_surcharge', 'deadline_within_14_days'], x.kind);
-    const value = input(
-      Array.isArray(x.value) ? x.value.join(', ') : x.value,
-      x.kind === 'annual_fee_budget_cap_usd' ? 'number' : 'text',
+    const value = input(Array.isArray(x.value) ? x.value.join(', ') : x.value);
+    if (x.kind === 'annual_fee_budget_cap_usd') value.inputMode = 'numeric';
+    function submit() {
+      const args = {
+        policy_id,
+        enforcement: x.enforcement || 'soft_warning',
+        kind: hard ? x.kind : kind.value,
+        value: true,
+      };
+      if (!hard) return save(args);
+      if (Array.isArray(x.value)) args.value = csv(value);
+      else {
+        if (!/^\d+$/.test(value.value.trim()) || !Number.isSafeInteger(Number(value.value)))
+          throw Error('INVALID_BUDGET_CAP');
+        args.value = Number(value.value);
+      }
+      const target = Array.isArray(args.value) ? args.value.join(', ') : money(args.value);
+      confirmDecision(
+        'rule change',
+        human(x.kind) + ' → ' + target + '. Hard guardrails cannot be relaxed later through MCP or the GUI.',
+        () => save(args),
+      );
+    }
+    const box = card(
+      h(x.kind ? human(x.kind) : 'New warning'),
+      small(human(x.enforcement || 'soft_warning') + ' · ' + human(x.status || 'active')),
+      hard
+        ? locked
+          ? p('Every rejection and reference must be addressed.')
+          : field(human(x.kind), value)
+        : field('Warn about', kind),
+      !locked && button('Save rule', submit, true, 'save/' + key),
+      !hard && x.policy_id && lifecycle(x, 'policy_id', save),
     );
-    right.append(
-      card(
-        h(x.kind ? human(x.kind) : 'New warning'),
-        small(human(x.enforcement || 'soft_warning') + ' · ' + (x.status || 'active')),
-        hard
-          ? locked
-            ? p('Every rejection and reference must be addressed.')
-            : field('Tighten protection', value)
-          : field('Warn about', kind),
-        !locked &&
-          button(
-            'Save rule',
-            () =>
-              write(
-                'policy.upsert',
-                {
-                  policy_id: x.policy_id || 'P-' + crypto.randomUUID(),
-                  enforcement: x.enforcement || 'soft_warning',
-                  kind: hard ? x.kind : kind.value,
-                  value: hard ? (Array.isArray(x.value) ? csv(value) : Number(value.value)) : true,
-                },
-                policies.version,
-              )(),
-            true,
-          ),
-        !hard && x.policy_id && lifecycle(x, 'policy_id', 'policy.upsert', policies.version),
-      ),
-    );
+    right.append(bind(box, key, [hard ? value : kind]));
   }
+  window.scrollTo(0, scroll);
 }
 async function alerts() {
-  title('Docket alerts & deadlines');
   const { items, version } = await call('alert.list'),
     notices = (await call('outbound.list')).items;
   const actions = (await call('oa.list')).items,
     ds = (await call('draft.list')).items;
+  title('Docket alerts & deadlines');
+  const { query, state } = filters('query', 'Patent, action or alert', [
+    'open',
+    'past_due',
+    'unread',
+    'responded',
+    'superseded',
+    'abandoned',
+    'acknowledged',
+    'dismissed',
+    'escalated',
+  ]);
+  const matches = (x) =>
+    [x.patent_id, x.oa_id, x.oa_type, x.title, x.body, x.examiner_summary]
+      .join(' ')
+      .toLowerCase()
+      .includes(query) &&
+    (state === 'all' || state === x.status || (state === 'past_due' && x.past_due));
+  const rank = (o) => (o.is_user_owned ? 0 : 2) + (o.status === 'open' ? 0 : 1);
+  const docket = paginate(
+    actions
+      .filter(matches)
+      .sort(
+        (a, b) =>
+          rank(a) - rank(b) || (a.effective_due_at || '9999').localeCompare(b.effective_due_at || '9999'),
+      ),
+    'actions',
+  );
+  const alerts = paginate(
+    items
+      .filter(matches)
+      .sort(
+        (a, b) => Number(b.is_user_owned) - Number(a.is_user_owned) || Date.parse(b.at) - Date.parse(a.at),
+      ),
+  );
+  const responses = paginate(
+    ds.filter((d) => responseTitle(d).toLowerCase().includes(query)),
+    'responses',
+  );
   main.append(
     grid(
       node(
         'aside',
         h('Office actions'),
-        actions.map((o) => p(oaLink(o), small('Due ', date(o.effective_due_at)))),
-        h('Responses'),
-        ds.map((d) => p(link('/responses/' + d.draft_id, d.draft_id + ' · ' + d.status))),
+        docket.nav,
+        docket.items.map((o) =>
+          tag(
+            'docket',
+            badge(o),
+            p(oaLink(o)),
+            patentLink(o.patent_id),
+            small('Due ', date(o.effective_due_at)),
+            deadline(o),
+          ),
+        ),
       ),
       node(
         'section',
-        items.reverse().map((a) => {
+        h('Responses'),
+        responses.nav,
+        responses.items.map((d) => p(responseLink(d))),
+        h('Alerts'),
+        alerts.nav,
+        alerts.items.map((a) => {
           const n = notices.find((x) => x.alert_id === a.alert_id);
           return card(
             row(badge(a), patentLink(a.patent_id), small(date(a.at)), tag('badge', a.status)),
@@ -869,7 +1211,7 @@ async function alerts() {
 async function start() {
   const token = new URLSearchParams(location.hash.slice(1)).get('access');
   csrf = (await request('/session', token ? { token } : undefined)).csrf;
-  if (token) history.replaceState(null, '', location.pathname + location.search);
+  if (token) history.replaceState({ entry }, '', location.pathname + location.search);
   run = (await request('/api/tools')).run;
   const [page, id] = route(location.pathname);
   status.textContent = '';
@@ -883,5 +1225,12 @@ async function start() {
     watchlist,
     alerts,
   }[page](id);
+  window.scrollTo(0, Number(sessionStorage.getItem(scrollKey) || 0));
+  if (sessionStorage.getItem(scrollKey + '/validate')) {
+    sessionStorage.removeItem(scrollKey + '/validate');
+    requestAnimationFrame(() =>
+      document.getElementById('validation')?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
+    );
+  }
 }
 start().catch(report);
