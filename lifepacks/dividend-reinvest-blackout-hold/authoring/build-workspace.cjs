@@ -74,6 +74,7 @@ function note(id, t, title, body, tags, archivedAt, attachments = []) {
   }
   records.notes.push(entry);
   for (const code of attachments) notebook.set(code, entry);
+  return entry;
 }
 function event(id, day, hour, title, location, guest) {
   const hourAt = h => at(day, String(h).padStart(2, '0') + ':00');

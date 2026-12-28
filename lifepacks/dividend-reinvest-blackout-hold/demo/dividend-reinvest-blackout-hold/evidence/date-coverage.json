@@ -30,7 +30,7 @@
   "sources": {
     "notes": {
       "source": "tasks/dividend-reinvest-blackout-hold/environment/workspace/notes/seed.json",
-      "sha256": "8900e6c6ef26aa8b15c9ea9e9952e81cb64f7f001c84f7b109cd14932fc36023",
+      "sha256": "3d78770b1a2e28dcf100dcca03a199fa50c1faa1aa8f1036c20702cbc192c9f1",
       "collection": "notes",
       "field": "created_at",
       "records": 102,

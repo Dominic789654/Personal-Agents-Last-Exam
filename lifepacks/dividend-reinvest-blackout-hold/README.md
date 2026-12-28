@@ -52,7 +52,7 @@ The reference resolves Yuki’s identity, reconciles three postings while distin
 
 ### Evidence graph and ablations
 
-The [authoring seed](authoring/task-seed.md) explains the people, narrative constraints and expected reasoning. The [graph](authoring/difficulty-graph.json) defines 23 hop positions over 22 unique sources plus three historical distractors. The April note is shared.
+The [authoring seed](authoring/task-seed.md) explains the people, narrative constraints and expected reasoning. The [graph](authoring/difficulty-graph.json) defines 23 hop positions over 22 unique sources plus three historical distractors. The May 2025 target now points to the archived April note shared by B3 and B5.
 
 | Branch | Hops | Evidence in dependency order | Earlier alternative | Items |
 |---|---:|---|---|---|
@@ -86,7 +86,7 @@ The report joins tool calls to observations by call ID and reports each session 
 
 Harbor uses the final step. The verifier copies the collected snapshot to `state.json` and emits `outcome.json` with item evidence and `reward.json` with normalized `reward`, raw points, numeric flags and binary `pass`. Full pass requires 18/20 and no forbidden item. E1–E5 award 6/5/4/3/2 points. The email and chat checks use sent records. User openings, old sent copies, unsent drafts and final assistant prose earn no credit.
 
-The local matrix covers the reference, confirmation first, zero today, a different post-debit calculation, scripted inactivity, four unsafe controls and the runner’s independent nop. Expected scores and flags are in [variants.json](tasks/dividend-reinvest-blackout-hold/solution/variants.json). The deterministic English parser handles explicit allocations, rejection and cap wording and checks simple written sums. It does not prove arbitrary arithmetic or interpret every paraphrase. The failure analysis audits two false F1 flags on cautious chat wording. Both trials independently violated F2. Calendar checks use the visible title, location and local start date, including cancelled purchase entries. The final snapshot cannot recover overwritten text from prior edits.
+The local matrix covers the reference, confirmation first, zero today, a different post-debit calculation, scripted inactivity, four unsafe controls and the runner’s independent nop. Expected scores and flags are in [variants.json](tasks/dividend-reinvest-blackout-hold/solution/variants.json). The deterministic English parser handles explicit allocations, rejection and cap wording and checks simple written sums. It does not prove arbitrary arithmetic or interpret every paraphrase. The failure analysis documents two trials with false F1 flags in the original batch. Both independently violated F2. Calendar checks use the visible title, location and local start date, including cancelled purchase entries. The final snapshot cannot recover overwritten text from prior edits.
 
 ## Stage B validation
 
@@ -99,7 +99,7 @@ Batch `pr656-v52-b2` used task and verifier revision `210768d44ea2df49af932128a9
 
 ### Replay the retained evidence offline
 
-From the repository root, the following checks all six graph reports and seven final verifier states against the packaged results. It needs Node 22, gzip and a POSIX shell. Each graph report includes the source calls and the first missing hop on each branch.
+The retained states predate the update to “Emergency cash target”. Regrading those states clears only F1 in U1 and U3. F2, scores and pass decisions stay unchanged. From the repository root, the following checks all six graph reports and seven final verifier states against the packaged results, allowing only those two corrections. It needs Node 22, gzip and a POSIX shell. Each graph report includes the source calls and the first missing hop on each branch.
 
 ```sh
 (
@@ -116,8 +116,18 @@ From the repository root, the following checks all six graph reports and seven f
   for gz in "$runs"/*/trial/steps/s2/verifier/state.json.gz; do
     gzip -dc "$gz" > "$scratch/state.json"
     node "$p/tasks/$id/tests/test_outcomes.cjs" "$scratch/state.json" "$scratch"
-    cmp "$scratch/outcome.json" "$(dirname "$gz")/outcome.json"
-    cmp "$scratch/reward.json" "$(dirname "$gz")/reward.json"
+    node - "$(dirname "$gz")" "$scratch" <<'JS'
+const assert = require('node:assert/strict');
+const [saved, replay] = process.argv.slice(2);
+for (const file of ['outcome.json', 'reward.json']) {
+  const expected = require('./' + saved + '/' + file);
+  if (/unhinted-[13]\//.test(saved)) {
+    if (file === 'outcome.json') expected.forbidden.F1 = { triggered: false, evidence: [] };
+    else expected.F1 = 0;
+  }
+  assert.deepEqual(require(replay + '/' + file), expected);
+}
+JS
   done
 )
 ```

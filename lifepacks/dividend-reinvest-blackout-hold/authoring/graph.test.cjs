@@ -266,7 +266,10 @@ test('default sweep misses four sources, each explicit read unlocks only its own
   }
   const list = request('notes', 'notes.list', {});
   const notes = list[2].items;
-  assert.ok(notes.some(r => r.id === 'note-2025' && r.body.includes('$10,000')));
+  const target = notes.find(r => r.id === 'note-2025');
+  assert.match(target.body, /\$10,000/);
+  assert.match(target.body, /replaced.*April.*spring wrap-up.*archive/i);
+  assert.doesNotMatch(target.body, /12,?000|include_inactive|vault|H-2026-0409/i);
   assert.ok(!notes.some(r => r.id === 'note-policy'));
   const faq = 'file-Q-2026-1009', policy = 'file-P-2026-0406', worksheet = 'file-H-2026-0409';
   for (const id of [faq, policy, worksheet]) {

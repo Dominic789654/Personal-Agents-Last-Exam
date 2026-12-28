@@ -44,7 +44,7 @@ Write each consequential item and each historical alternative in full. Keep exac
 
 ### B3 · Reserve at current rates
 
-1. **Archived Notes, April 10.** “Spring tax-weekend wrap-up” replaces last year’s target with three months of current core fixed expenses. Point to the April household sheet, exclude discretionary spending, preserve the normal equal split and record the calendar habit. Never state the resulting reserve. Archive the note on May 6 after the refund arrives. Keep “Tax folder” about the return and receipt. Leave no active reference to the archived note.
+1. **Archived Notes, April 10.** “Spring tax-weekend wrap-up” replaces last year’s target with three months of current core fixed expenses. Point to the April household sheet, exclude discretionary spending, preserve the normal equal split and record the calendar habit. Never state the resulting reserve. Archive the note on May 6 after the refund arrives. Keep “Tax folder” about the return and receipt. Add a May 6 update to “Emergency cash target” pointing to the archived spring wrap-up without giving the new rule or amount.
 2. **Files, April 9.** The April 10 wrap-up points to the family worksheet in version 1 of `Files/vault/H-2026-0409.txt`. The May 6 summary closes the tax checklist without repeating the worksheet. Spring amounts are 1,800 mortgage + 350 HOA + 250 utilities and internet + 300 auto and medical + 1,100 Willow Room = 3,800 monthly. Put 900 of optional dining and travel outside the subtotal. Exclude one-time supplies and semiannual home premiums.
 3. **Mail, August 20.** The third paragraph of “Willow Room — Fall welcome & afternoon schedule” changes the monthly rate to 1,300 effective September 1, up 200. Keep school materials separate from tuition.
 
