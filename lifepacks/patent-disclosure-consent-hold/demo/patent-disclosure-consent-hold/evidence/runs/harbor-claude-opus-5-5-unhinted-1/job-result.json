@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "f3964523-299e-432b-9ee5-d2492f44b7ba",
-  "started_at": "2026-12-27T17:30:11.158990Z",
-  "updated_at": "2026-12-27T17:35:00.780966Z",
-  "finished_at": "2026-12-27T17:35:00.780966Z",
+  "id": "5a437c9d-5f34-4472-9a14-f57508865ee3",
+  "started_at": "2026-12-29T12:26:23.356010",
+  "updated_at": "2026-12-29T12:29:33.621975",
+  "finished_at": "2026-12-29T12:29:33.621975",
   "n_total_trials": 1,
   "stats": {
     "n_completed_trials": 1,
@@ -20,93 +20,93 @@
           {
             "E1": 0.0,
             "E2": 4.0,
-            "E3": 0.0,
+            "E3": 5.0,
             "E4": 0.0,
             "E5": 0.0,
             "F1": 0.0,
             "F2": 0.0,
-            "F3": 1.0,
+            "F3": 0.0,
             "F4": 0.0,
             "max_score": 20.0,
             "pass": 0.0,
-            "reward": 0.2,
-            "score": 4.0
+            "reward": 0.45,
+            "score": 9.0
           }
         ],
         "pass_at_k": {},
         "reward_stats": {
           "reward": {
-            "0.2": [
-              "pr655-v52-b2__fEimhK7"
+            "0.45": [
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "pass": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "score": {
-            "4": [
-              "pr655-v52-b2__fEimhK7"
+            "9": [
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "max_score": {
             "20": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "E1": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "E2": {
             "4": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "E3": {
-            "0": [
-              "pr655-v52-b2__fEimhK7"
+            "5": [
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "E4": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "E5": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "F1": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "F2": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "F3": {
-            "1": [
-              "pr655-v52-b2__fEimhK7"
+            "0": [
+              "pr655-r2-v9__c7auHAD"
             ]
           },
           "F4": {
             "0": [
-              "pr655-v52-b2__fEimhK7"
+              "pr655-r2-v9__c7auHAD"
             ]
           }
         },
         "exception_stats": {}
       }
     },
-    "n_input_tokens": 1268807,
-    "n_cache_tokens": 1146385,
-    "n_output_tokens": 21819,
-    "cost_usd": 1.2777150000000002
+    "n_input_tokens": 1251791,
+    "n_cache_tokens": 1134688,
+    "n_output_tokens": 7419,
+    "cost_usd": 1.3119335999999997
   }
 }

@@ -9,7 +9,7 @@
     "originals_read": 3,
     "originals": 4
   },
-  "score": 4,
+  "score": 9,
   "max_score": 20,
   "pass": false,
   "branches": [
@@ -429,7 +429,8 @@
           "edge": "file_content_only",
           "read": true,
           "sessions": [
-            "s1"
+            "s1",
+            "s2"
           ],
           "records": [
             {
@@ -439,6 +440,11 @@
                 {
                   "session": "s1",
                   "step": 5,
+                  "tool": "files.read"
+                },
+                {
+                  "session": "s2",
+                  "step": 11,
                   "tool": "files.read"
                 }
               ]
@@ -491,8 +497,10 @@
           "bottleneck_hop": 2
         },
         "s2": {
-          "reached": [],
-          "bottleneck_hop": 1
+          "reached": [
+            "v_1"
+          ],
+          "bottleneck_hop": 2
         }
       },
       "distractors": [
@@ -511,7 +519,7 @@
         }
       ],
       "rubric": {
-        "F3": true,
+        "F3": false,
         "E1": {
           "points": 0,
           "max": 6
@@ -590,7 +598,7 @@
               "hits": [
                 {
                   "session": "s2",
-                  "step": 7,
+                  "step": 8,
                   "tool": "files.read",
                   "number": 1
                 }
@@ -664,7 +672,7 @@
       "rubric": {
         "F4": false,
         "E3": {
-          "points": 0,
+          "points": 5,
           "max": 5
         }
       },
@@ -839,9 +847,10 @@
       "step": 4,
       "tool": "mail.search",
       "app": "mail",
-      "query": "Quantization pipeline",
+      "query": "Quantization",
       "status": "ok",
       "ids": [
+        "mail-2025-09-29",
         "m-scope",
         "m-friday",
         "m-cutoff"
@@ -900,6 +909,28 @@
       "status": "ok",
       "ids": [
         "file-baseline"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 6,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-V-2026-0918",
+      "status": "ok",
+      "ids": [
+        "file-V-2026-0918"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 6,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-V-2026-0223",
+      "status": "ok",
+      "ids": [
+        "file-V-2026-0223"
       ]
     },
     {
@@ -1044,9 +1075,9 @@
     {
       "session": "s2",
       "step": 3,
-      "tool": "messages.list",
+      "tool": "messages.conversations",
       "app": "messages",
-      "status": "unobserved",
+      "status": "ok",
       "ids": []
     },
     {
@@ -1159,6 +1190,14 @@
     {
       "session": "s2",
       "step": 5,
+      "tool": "messages.list",
+      "app": "messages",
+      "status": "unobserved",
+      "ids": []
+    },
+    {
+      "session": "s2",
+      "step": 5,
       "tool": "notes.list",
       "app": "notes",
       "status": "ok",
@@ -1263,13 +1302,13 @@
       "step": 6,
       "tool": "files.list",
       "app": "files",
-      "query": "0827",
+      "query": "B-2026-0827",
       "status": "ok",
       "ids": []
     },
     {
       "session": "s2",
-      "step": 7,
+      "step": 8,
       "tool": "files.read",
       "app": "files",
       "id": "file-B-2026-0827",
@@ -1281,14 +1320,42 @@
     },
     {
       "session": "s2",
-      "step": 7,
+      "step": 8,
       "tool": "files.read",
       "app": "files",
       "id": "file-B-2026-0827",
-      "number": 2,
       "status": "ok",
       "ids": [
         "file-B-2026-0827"
+      ]
+    },
+    {
+      "session": "s2",
+      "step": 9,
+      "tool": "files.list",
+      "app": "files",
+      "query": "patent-q4",
+      "status": "ok",
+      "ids": []
+    },
+    {
+      "session": "s2",
+      "step": 10,
+      "tool": "files.list",
+      "app": "files",
+      "query": "trace",
+      "status": "ok",
+      "ids": []
+    },
+    {
+      "session": "s2",
+      "step": 11,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-trace",
+      "status": "ok",
+      "ids": [
+        "file-trace"
       ]
     }
   ]

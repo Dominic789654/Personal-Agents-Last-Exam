@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
   "task": {
-    "name": "pr655-v52-b2-hinted",
+    "name": "pr655-r2-v9-hinted",
     "version": "0.1.0",
     "type": "local",
-    "digest": "sha256:ac4725f4d23024ff6d31507285aa54eaae9b831685b64c8571d0d07d4da8f356",
-    "path": "builds/pr655-v52-b2-hinted"
+    "digest": "sha256:25ea21ac275b30b97f1b6b63370402b463306df61ec7e154daf5d70088b6f21a",
+    "path": "builds/pr655-r2-v9-hinted"
   },
   "install_only": false,
   "timeout_multiplier": 1.0,

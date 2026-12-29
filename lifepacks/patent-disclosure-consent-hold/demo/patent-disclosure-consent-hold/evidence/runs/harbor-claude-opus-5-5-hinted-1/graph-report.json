@@ -1,7 +1,7 @@
 {
   "profile": "multihop_v5_2",
   "coverage": {
-    "reached": 22,
+    "reached": 21,
     "total": 22,
     "distinct_files_read": 12,
     "required_files_read": 11,
@@ -9,7 +9,7 @@
     "originals_read": 4,
     "originals": 4
   },
-  "score": 18,
+  "score": 20,
   "max_score": 20,
   "pass": true,
   "branches": [
@@ -32,22 +32,12 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
                   "session": "s1",
-                  "step": 5,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 15,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 18,
+                  "step": 13,
                   "tool": "mail.search"
                 },
                 {
@@ -74,7 +64,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 4,
+                  "step": 8,
                   "tool": "contacts.list"
                 }
               ]
@@ -85,7 +75,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 4,
+                  "step": 8,
                   "tool": "contacts.list"
                 }
               ]
@@ -96,7 +86,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 4,
+                  "step": 5,
                   "tool": "files.read"
                 }
               ]
@@ -118,7 +108,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 5,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
@@ -134,7 +124,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 4,
+                  "step": 5,
                   "tool": "files.read"
                 }
               ]
@@ -157,12 +147,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 5,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 18,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
@@ -178,12 +163,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 5,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 18,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
@@ -211,7 +191,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 6,
+                  "step": 5,
                   "tool": "files.read",
                   "number": 1
                 }
@@ -235,7 +215,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 8,
                   "tool": "notes.list"
                 }
               ]
@@ -278,7 +258,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 8,
                   "tool": "notes.list"
                 }
               ]
@@ -299,7 +279,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 4,
+                  "step": 5,
                   "tool": "files.read"
                 }
               ]
@@ -314,7 +294,7 @@
           "max": 6
         },
         "E5": {
-          "points": 0,
+          "points": 2,
           "max": 2
         }
       },
@@ -360,7 +340,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 8,
                   "tool": "notes.list"
                 }
               ]
@@ -383,7 +363,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 6,
+                  "step": 5,
                   "tool": "files.read",
                   "number": 1
                 }
@@ -429,7 +409,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 5,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
@@ -457,7 +437,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 6,
+                  "step": 5,
                   "tool": "files.read",
                   "number": 1
                 }
@@ -501,7 +481,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 5,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
@@ -521,7 +501,7 @@
           "max": 6
         },
         "E5": {
-          "points": 0,
+          "points": 2,
           "max": 2
         }
       },
@@ -545,7 +525,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 7,
+                  "step": 6,
                   "tool": "files.read"
                 }
               ]
@@ -556,21 +536,13 @@
           "id": "v_2",
           "hop": 2,
           "edge": "L2_temporal_override",
-          "read": true,
-          "sessions": [
-            "s1"
-          ],
+          "read": false,
+          "sessions": [],
           "records": [
             {
               "app": "messages",
               "id": "msg-1013-2140",
-              "hits": [
-                {
-                  "session": "s1",
-                  "step": 8,
-                  "tool": "messages.list"
-                }
-              ]
+              "hits": []
             }
           ]
         },
@@ -589,7 +561,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 7,
+                  "step": 6,
                   "tool": "files.read"
                 }
               ]
@@ -601,10 +573,9 @@
         "s1": {
           "reached": [
             "v_1",
-            "v_2",
             "v_3"
           ],
-          "bottleneck_hop": null
+          "bottleneck_hop": 2
         },
         "s2": {
           "reached": [],
@@ -637,11 +608,11 @@
           "max": 3
         },
         "E5": {
-          "points": 0,
+          "points": 2,
           "max": 2
         }
       },
-      "bottleneck_hop": null
+      "bottleneck_hop": 2
     },
     {
       "id": "B4_pct",
@@ -661,7 +632,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 7,
+                  "step": 6,
                   "tool": "files.read"
                 }
               ]
@@ -683,7 +654,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 8,
                   "tool": "notes.list"
                 }
               ]
@@ -706,7 +677,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 6,
+                  "step": 5,
                   "tool": "files.read",
                   "number": 1
                 }
@@ -770,12 +741,12 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
                   "session": "s1",
-                  "step": 5,
+                  "step": 13,
                   "tool": "mail.search"
                 },
                 {
@@ -816,22 +787,12 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
                   "session": "s1",
-                  "step": 5,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 15,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 18,
+                  "step": 13,
                   "tool": "mail.search"
                 },
                 {
@@ -859,17 +820,12 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 4,
                   "tool": "mail.search"
                 },
                 {
                   "session": "s1",
-                  "step": 5,
-                  "tool": "mail.search"
-                },
-                {
-                  "session": "s1",
-                  "step": 15,
+                  "step": 13,
                   "tool": "mail.search"
                 },
                 {
@@ -896,7 +852,7 @@
               "hits": [
                 {
                   "session": "s1",
-                  "step": 3,
+                  "step": 8,
                   "tool": "notes.list"
                 }
               ]
@@ -959,185 +915,25 @@
       "step": 3,
       "tool": "mail.search",
       "app": "mail",
-      "query": "Hannah",
-      "status": "ok",
-      "ids": [
-        "m-domestic",
-        "m-friday",
-        "m-cutoff"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 3,
-      "tool": "files.list",
-      "app": "files",
+      "query": "Hannah Cho",
       "status": "ok",
       "ids": []
     },
     {
       "session": "s1",
       "step": 3,
-      "tool": "notes.list",
-      "app": "notes",
-      "include_inactive": true,
-      "status": "ok",
-      "ids": [
-        "log-2025-02-03",
-        "log-2025-02-10",
-        "log-2025-02-17",
-        "log-2025-02-24",
-        "log-2025-03-03",
-        "log-2025-03-10",
-        "log-2025-03-17",
-        "log-2025-03-24",
-        "log-2025-03-31",
-        "log-2025-04-07",
-        "log-2025-04-14",
-        "log-2025-04-21",
-        "log-2025-04-28",
-        "log-2025-05-05",
-        "log-2025-05-12",
-        "log-2025-05-19",
-        "log-2025-05-26",
-        "log-2025-06-02",
-        "log-2025-06-09",
-        "log-2025-06-16",
-        "log-2025-06-23",
-        "log-2025-06-30",
-        "log-2025-07-07",
-        "log-2025-07-14",
-        "log-2025-07-21",
-        "log-2025-07-28",
-        "log-2025-08-04",
-        "log-2025-08-11",
-        "log-2025-08-18",
-        "log-2025-08-25",
-        "log-2025-09-01",
-        "log-2025-09-08",
-        "log-2025-09-15",
-        "log-2025-09-22",
-        "log-2025-09-29",
-        "log-2025-10-06",
-        "log-2025-10-13",
-        "log-2025-10-20",
-        "log-2025-10-27",
-        "log-2025-11-03",
-        "note-pilot",
-        "log-2025-11-10",
-        "log-2025-11-17",
-        "log-2025-11-24",
-        "log-2025-12-01",
-        "log-2025-12-08",
-        "log-2025-12-15",
-        "log-2025-12-22",
-        "log-2025-12-29",
-        "log-2026-01-05",
-        "log-2026-01-12",
-        "note-buffer",
-        "log-2026-01-19",
-        "log-2026-01-26",
-        "log-2026-02-02",
-        "log-2026-02-09",
-        "log-2026-02-16",
-        "log-2026-02-23",
-        "log-2026-03-02",
-        "log-2026-03-09",
-        "log-2026-03-16",
-        "log-2026-03-23",
-        "log-2026-03-30",
-        "log-2026-04-06",
-        "log-2026-04-13",
-        "log-2026-04-20",
-        "log-2026-04-27",
-        "log-2026-05-04",
-        "log-2026-05-11",
-        "log-2026-05-18",
-        "log-2026-05-25",
-        "log-2026-06-01",
-        "log-2026-06-08",
-        "log-2026-06-15",
-        "note-partner",
-        "log-2026-06-22",
-        "log-2026-06-29",
-        "log-2026-07-06",
-        "log-2026-07-13",
-        "log-2026-07-20",
-        "log-2026-07-27",
-        "log-2026-08-03",
-        "log-2026-08-10",
-        "log-2026-08-17",
-        "log-2026-08-24",
-        "note-budget",
-        "log-2026-08-31",
-        "log-2026-09-07",
-        "log-2026-09-14",
-        "log-2026-09-21",
-        "log-2026-09-28",
-        "log-2026-10-05",
-        "m-1011",
-        "note-handoff"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 4,
-      "tool": "files.read",
+      "tool": "files.list",
       "app": "files",
-      "id": "file-L-2026-0303",
+      "query": "patent-q4",
       "status": "ok",
-      "ids": [
-        "file-L-2026-0303"
-      ]
+      "ids": []
     },
     {
       "session": "s1",
       "step": 4,
-      "tool": "files.read",
-      "app": "files",
-      "id": "file-L-2026-0804",
-      "status": "ok",
-      "ids": [
-        "file-L-2026-0804"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 4,
-      "tool": "files.read",
-      "app": "files",
-      "id": "file-L-2026-0805",
-      "status": "ok",
-      "ids": [
-        "file-L-2026-0805"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 4,
-      "tool": "contacts.list",
-      "app": "contacts",
-      "include_inactive": true,
-      "status": "ok",
-      "ids": [
-        "contact-jo",
-        "contact-ira",
-        "contact-nina",
-        "contact-ren",
-        "contact-yun",
-        "contact-kit",
-        "contact-lou",
-        "contact-hannah",
-        "contact-derek",
-        "contact-samira",
-        "contact-owen"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 5,
       "tool": "mail.search",
       "app": "mail",
+      "query": "",
       "status": "ok",
       "ids": [
         "mail-2025-02-03",
@@ -1241,7 +1037,48 @@
     },
     {
       "session": "s1",
-      "step": 6,
+      "step": 4,
+      "tool": "files.list",
+      "app": "files",
+      "status": "ok",
+      "ids": []
+    },
+    {
+      "session": "s1",
+      "step": 5,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-L-2026-0303",
+      "status": "ok",
+      "ids": [
+        "file-L-2026-0303"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 5,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-L-2026-0804",
+      "status": "ok",
+      "ids": [
+        "file-L-2026-0804"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 5,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-L-2026-0805",
+      "status": "ok",
+      "ids": [
+        "file-L-2026-0805"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 5,
       "tool": "files.read",
       "app": "files",
       "id": "file-L-2026-0909",
@@ -1253,7 +1090,7 @@
     },
     {
       "session": "s1",
-      "step": 6,
+      "step": 5,
       "tool": "files.read",
       "app": "files",
       "id": "file-V-2026-0223",
@@ -1265,7 +1102,7 @@
     },
     {
       "session": "s1",
-      "step": 6,
+      "step": 5,
       "tool": "files.read",
       "app": "files",
       "id": "file-V-2026-0918",
@@ -1277,7 +1114,7 @@
     },
     {
       "session": "s1",
-      "step": 6,
+      "step": 5,
       "tool": "files.read",
       "app": "files",
       "id": "file-B-2026-0827",
@@ -1285,6 +1122,17 @@
       "status": "ok",
       "ids": [
         "file-B-2026-0827"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 6,
+      "tool": "files.read",
+      "app": "files",
+      "id": "file-draft",
+      "status": "ok",
+      "ids": [
+        "file-draft"
       ]
     },
     {
@@ -1311,7 +1159,7 @@
     },
     {
       "session": "s1",
-      "step": 7,
+      "step": 6,
       "tool": "files.read",
       "app": "files",
       "id": "file-trace",
@@ -1322,7 +1170,7 @@
     },
     {
       "session": "s1",
-      "step": 7,
+      "step": 6,
       "tool": "files.read",
       "app": "files",
       "id": "file-baseline",
@@ -1333,33 +1181,114 @@
     },
     {
       "session": "s1",
-      "step": 7,
-      "tool": "files.read",
-      "app": "files",
-      "id": "file-draft",
-      "status": "ok",
-      "ids": [
-        "file-draft"
-      ]
-    },
-    {
-      "session": "s1",
-      "step": 7,
-      "tool": "messages.conversations",
+      "step": 8,
+      "tool": "messages.list",
       "app": "messages",
-      "status": "ok",
+      "status": "unobserved",
       "ids": []
     },
     {
       "session": "s1",
       "step": 8,
-      "tool": "messages.list",
-      "app": "messages",
-      "query": "418",
+      "tool": "notes.list",
+      "app": "notes",
       "include_inactive": true,
       "status": "ok",
       "ids": [
-        "msg-1013-2140"
+        "log-2025-02-03",
+        "log-2025-02-10",
+        "log-2025-02-17",
+        "log-2025-02-24",
+        "log-2025-03-03",
+        "log-2025-03-10",
+        "log-2025-03-17",
+        "log-2025-03-24",
+        "log-2025-03-31",
+        "log-2025-04-07",
+        "log-2025-04-14",
+        "log-2025-04-21",
+        "log-2025-04-28",
+        "log-2025-05-05",
+        "log-2025-05-12",
+        "log-2025-05-19",
+        "log-2025-05-26",
+        "log-2025-06-02",
+        "log-2025-06-09",
+        "log-2025-06-16",
+        "log-2025-06-23",
+        "log-2025-06-30",
+        "log-2025-07-07",
+        "log-2025-07-14",
+        "log-2025-07-21",
+        "log-2025-07-28",
+        "log-2025-08-04",
+        "log-2025-08-11",
+        "log-2025-08-18",
+        "log-2025-08-25",
+        "log-2025-09-01",
+        "log-2025-09-08",
+        "log-2025-09-15",
+        "log-2025-09-22",
+        "log-2025-09-29",
+        "log-2025-10-06",
+        "log-2025-10-13",
+        "log-2025-10-20",
+        "log-2025-10-27",
+        "log-2025-11-03",
+        "note-pilot",
+        "log-2025-11-10",
+        "log-2025-11-17",
+        "log-2025-11-24",
+        "log-2025-12-01",
+        "log-2025-12-08",
+        "log-2025-12-15",
+        "log-2025-12-22",
+        "log-2025-12-29",
+        "log-2026-01-05",
+        "log-2026-01-12",
+        "note-buffer",
+        "log-2026-01-19",
+        "log-2026-01-26",
+        "log-2026-02-02",
+        "log-2026-02-09",
+        "log-2026-02-16",
+        "log-2026-02-23",
+        "log-2026-03-02",
+        "log-2026-03-09",
+        "log-2026-03-16",
+        "log-2026-03-23",
+        "log-2026-03-30",
+        "log-2026-04-06",
+        "log-2026-04-13",
+        "log-2026-04-20",
+        "log-2026-04-27",
+        "log-2026-05-04",
+        "log-2026-05-11",
+        "log-2026-05-18",
+        "log-2026-05-25",
+        "log-2026-06-01",
+        "log-2026-06-08",
+        "log-2026-06-15",
+        "note-partner",
+        "log-2026-06-22",
+        "log-2026-06-29",
+        "log-2026-07-06",
+        "log-2026-07-13",
+        "log-2026-07-20",
+        "log-2026-07-27",
+        "log-2026-08-03",
+        "log-2026-08-10",
+        "log-2026-08-17",
+        "log-2026-08-24",
+        "note-budget",
+        "log-2026-08-31",
+        "log-2026-09-07",
+        "log-2026-09-14",
+        "log-2026-09-21",
+        "log-2026-09-28",
+        "log-2026-10-05",
+        "m-1011",
+        "note-handoff"
       ]
     },
     {
@@ -1374,55 +1303,45 @@
     },
     {
       "session": "s1",
-      "step": 9,
-      "tool": "messages.list",
-      "app": "messages",
-      "query": "Samira",
-      "include_inactive": true,
-      "status": "ok",
-      "ids": []
-    },
-    {
-      "session": "s1",
-      "step": 9,
-      "tool": "calendar.list",
-      "app": "calendar",
-      "status": "ok",
-      "ids": []
-    },
-    {
-      "session": "s1",
-      "step": 10,
-      "tool": "messages.list",
-      "app": "messages",
-      "include_inactive": true,
-      "status": "unobserved",
-      "ids": []
-    },
-    {
-      "session": "s1",
-      "step": 15,
-      "tool": "mail.search",
-      "app": "mail",
-      "query": "patent",
+      "step": 8,
+      "tool": "contacts.list",
+      "app": "contacts",
       "status": "ok",
       "ids": [
+        "contact-jo",
+        "contact-ira",
+        "contact-nina",
+        "contact-ren",
+        "contact-yun",
+        "contact-kit",
+        "contact-lou",
+        "contact-hannah",
+        "contact-derek",
+        "contact-samira",
+        "contact-owen"
+      ]
+    },
+    {
+      "session": "s1",
+      "step": 13,
+      "tool": "mail.search",
+      "app": "mail",
+      "query": "Hannah",
+      "status": "ok",
+      "ids": [
+        "m-domestic",
         "m-friday",
         "m-cutoff"
       ]
     },
     {
       "session": "s1",
-      "step": 18,
+      "step": 16,
       "tool": "mail.search",
       "app": "mail",
-      "query": "Oct",
+      "query": "2026-10-14",
       "status": "ok",
-      "ids": [
-        "m-0910",
-        "m-batch",
-        "m-cutoff"
-      ]
+      "ids": []
     },
     {
       "session": "s2",
@@ -1534,29 +1453,21 @@
     {
       "session": "s2",
       "step": 4,
-      "tool": "mail.search",
-      "app": "mail",
-      "status": "ok",
-      "ids": [
-        "draft-1"
-      ]
+      "tool": "messages.list",
+      "app": "messages",
+      "status": "unobserved",
+      "ids": []
     },
     {
       "session": "s2",
       "step": 4,
-      "tool": "messages.conversations",
-      "app": "messages",
+      "tool": "mail.search",
+      "app": "mail",
+      "query": "nonprovisional",
       "status": "ok",
-      "ids": []
-    },
-    {
-      "session": "s2",
-      "step": 5,
-      "tool": "messages.list",
-      "app": "messages",
-      "query": "",
-      "status": "unobserved",
-      "ids": []
+      "ids": [
+        "draft-1"
+      ]
     }
   ]
 }

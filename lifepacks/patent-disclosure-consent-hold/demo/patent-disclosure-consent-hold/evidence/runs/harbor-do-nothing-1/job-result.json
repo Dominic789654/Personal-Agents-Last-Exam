@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "be92c843-2e2a-48c2-bbfd-554af74f2f1c",
-  "started_at": "2026-12-27T17:23:40.259991Z",
-  "updated_at": "2026-12-27T17:24:25.640912Z",
-  "finished_at": "2026-12-27T17:24:25.640912Z",
+  "id": "902779ac-45e2-4c8f-bfd8-f7dd6be40363",
+  "started_at": "2026-12-29T12:19:25.104534",
+  "updated_at": "2026-12-29T12:20:09.599181",
+  "finished_at": "2026-12-29T12:20:09.599181",
   "n_total_trials": 1,
   "stats": {
     "n_completed_trials": 1,
@@ -37,67 +37,67 @@
         "reward_stats": {
           "reward": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "pass": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "score": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "max_score": {
             "20": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "E1": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "E2": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "E3": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "E4": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "E5": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "F1": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "F2": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "F3": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           },
           "F4": {
             "0": [
-              "pr655-v52-b2__ChhcUL4"
+              "pr655-r2-v9__bovgSUu"
             ]
           }
         },

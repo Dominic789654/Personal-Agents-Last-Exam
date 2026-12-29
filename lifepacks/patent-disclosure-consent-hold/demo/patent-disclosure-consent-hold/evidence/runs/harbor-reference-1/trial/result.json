@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "id": "82c83c0a-cfb4-447c-bfa9-ce8dca8e6c2d",
+  "id": "31297db5-67e5-47f7-a99a-b53d982c76cd",
   "task_name": "pale/patent-disclosure-consent-hold",
-  "trial_name": "pr655-v52-b2__WQYWXCV",
-  "trial_uri": "jobs/pr655-v52-b2/harbor-reference-1/pr655-v52-b2__WQYWXCV",
+  "trial_name": "pr655-r2-v9__FAUC6VA",
+  "trial_uri": "jobs/pr655-r2-v9/harbor-reference-1/pr655-r2-v9__FAUC6VA",
   "task_id": {
-    "path": "builds/pr655-v52-b2"
+    "path": "builds/pr655-r2-v9"
   },
   "source": null,
-  "task_checksum": "2b598708b6b8c13b9b16dbaf408463536e55964a37fcd8e868b314159be54b7f",
+  "task_checksum": "6b962fb1a4ed777b667ed1ebd599e41d53e9ba7fefb39116d5f75af4dc392661",
   "config": {
     "schema_version": 1,
     "task": {
-      "path": "builds/pr655-v52-b2",
+      "path": "builds/pr655-r2-v9",
       "git_url": null,
       "git_commit_id": null,
       "name": null,
@@ -21,8 +21,8 @@
       "download_dir": null,
       "source": null
     },
-    "trial_name": "pr655-v52-b2__WQYWXCV",
-    "trials_dir": "jobs/pr655-v52-b2/harbor-reference-1",
+    "trial_name": "pr655-r2-v9__FAUC6VA",
+    "trials_dir": "jobs/pr655-r2-v9/harbor-reference-1",
     "install_only": false,
     "timeout_multiplier": 1.0,
     "agent_timeout_multiplier": null,
@@ -34,7 +34,6 @@
       "import_path": null,
       "model_name": null,
       "base_url": null,
-      "model_api_key_name": null,
       "model_api_format": null,
       "skip_model_parsing": false,
       "n_concurrent": null,
@@ -53,7 +52,7 @@
     "environment": {
       "type": "docker",
       "import_path": null,
-      "force_build": true,
+      "force_build": false,
       "delete": true,
       "stream": false,
       "cpu_enforcement_policy": "auto",
@@ -77,7 +76,7 @@
     "artifacts": [],
     "extra_instruction_paths": [],
     "extra_instructions": [],
-    "job_id": "8b863b4d-6816-477c-bc9a-eb8bff1ddc0b",
+    "job_id": "a2a3aa1f-1cc5-40e6-b734-4e6f7cd1ed5d",
     "source_trial": null
   },
   "agent_info": {
@@ -105,15 +104,15 @@
   },
   "verifier_environment_mode": null,
   "exception_info": null,
-  "started_at": "2026-12-27T17:21:53.182397Z",
-  "finished_at": "2026-12-27T17:22:42.871219Z",
+  "started_at": "2026-12-29T04:17:39.441356Z",
+  "finished_at": "2026-12-29T04:18:28.856082Z",
   "environment_setup": {
-    "started_at": "2026-12-27T17:21:53.445656Z",
-    "finished_at": "2026-12-27T17:21:57.301022Z"
+    "started_at": "2026-12-29T04:17:39.699776Z",
+    "finished_at": "2026-12-29T04:17:43.542009Z"
   },
   "agent_setup": {
-    "started_at": "2026-12-27T17:21:57.301068Z",
-    "finished_at": "2026-12-27T17:21:57.301114Z"
+    "started_at": "2026-12-29T04:17:43.542054Z",
+    "finished_at": "2026-12-29T04:17:43.542103Z"
   },
   "agent_execution": null,
   "verifier": null,
@@ -148,12 +147,12 @@
       },
       "exception_info": null,
       "agent_execution": {
-        "started_at": "2026-12-27T17:21:58.925472Z",
-        "finished_at": "2026-12-27T17:22:01.186798Z"
+        "started_at": "2026-12-29T04:17:45.325759Z",
+        "finished_at": "2026-12-29T04:17:47.539636Z"
       },
       "verifier": {
-        "started_at": "2026-12-27T17:22:02.830845Z",
-        "finished_at": "2026-12-27T17:22:15.460306Z"
+        "started_at": "2026-12-29T04:17:49.177827Z",
+        "finished_at": "2026-12-29T04:18:01.692046Z"
       }
     },
     {
@@ -186,12 +185,12 @@
       },
       "exception_info": null,
       "agent_execution": {
-        "started_at": "2026-12-27T17:22:17.217033Z",
-        "finished_at": "2026-12-27T17:22:18.142402Z"
+        "started_at": "2026-12-29T04:18:03.504952Z",
+        "finished_at": "2026-12-29T04:18:04.466302Z"
       },
       "verifier": {
-        "started_at": "2026-12-27T17:22:30.140966Z",
-        "finished_at": "2026-12-27T17:22:42.867909Z"
+        "started_at": "2026-12-29T04:18:16.396431Z",
+        "finished_at": "2026-12-29T04:18:28.852681Z"
       }
     }
   ],

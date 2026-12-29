@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "id": "af9c6458-a7be-41c5-aa41-31ef67be6885",
-  "started_at": "2026-12-27T17:22:46.681298Z",
-  "updated_at": "2026-12-27T17:23:37.246416Z",
-  "finished_at": "2026-12-27T17:23:37.246416Z",
+  "id": "cca5a278-99bd-41f6-bdfd-26d3c5f5c41f",
+  "started_at": "2026-12-29T12:18:31.991427",
+  "updated_at": "2026-12-29T12:19:22.014405",
+  "finished_at": "2026-12-29T12:19:22.014405",
   "n_total_trials": 1,
   "stats": {
     "n_completed_trials": 1,
@@ -37,67 +37,67 @@
         "reward_stats": {
           "reward": {
             "1": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "pass": {
             "1": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "score": {
             "20": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "max_score": {
             "20": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "E1": {
             "6": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "E2": {
             "4": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "E3": {
             "5": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "E4": {
             "3": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "E5": {
             "2": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "F1": {
             "0": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "F2": {
             "0": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "F3": {
             "0": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           },
           "F4": {
             "0": [
-              "pr655-v52-b2-hinted__h2hFHJ5"
+              "pr655-r2-v9-hinted__ywFgQDa"
             ]
           }
         },
