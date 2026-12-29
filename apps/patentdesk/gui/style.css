@@ -69,7 +69,9 @@ a:hover {
   z-index: 1;
 }
 body:has(.watches) #status {
-  height: 48px;
+  min-height: 48px;
+  height: auto;
+  overflow-wrap: anywhere;
 }
 main {
   padding-bottom: 60px;

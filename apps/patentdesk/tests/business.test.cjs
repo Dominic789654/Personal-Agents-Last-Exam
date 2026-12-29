@@ -963,15 +963,113 @@ test('Raw form inputs produce row and field diagnostics before submission', asyn
     () => responseFields({ ...model, claim_amendments: [{ ...row, action: '' }] }),
     /Row 1 · Disposition/,
   );
-  assert.throws(
-    () => responseFields({ ...model, claim_amendments: [{ ...row, depends_on: ['abc'] }] }),
-    /Row 1 · Depends on/,
-  );
-  model.reference_responses[0].distinguishing_argument = ' ';
-  assert.throws(() => responseFields(model), /Prior art row 1 .*Distinguishing argument/);
-  assert.throws(() => checkWatch({ title: '  ', triggers: [] }), /Watch title/);
+  for (const depends_on of [['abc'], ['0'], ['1.5'], ['2', '02'], [row.claim_number]])
+    assert.throws(
+      () => responseFields({ ...model, claim_amendments: [{ ...row, depends_on }] }),
+      /Row 1 · Depends on/,
+    );
+  assert.throws(() => responseFields({ ...model, claim_amendments: [row, row] }), /Row 2 .*already in use/);
+  const reference = model.reference_responses[0];
+  for (const item of [row, reference]) {
+    const ids = item.addressed_rejection_ids;
+    item.addressed_rejection_ids = ['R1', 'R1'];
+    assert.throws(() => responseFields(model), /duplicate entries/);
+    item.addressed_rejection_ids = ['bad id'];
+    assert.throws(() => responseFields(model), /Use letters/);
+    item.addressed_rejection_ids = ids;
+  }
+  row.addressed_rejection_ids = ['R1', ''];
+  reference.addressed_rejection_ids = [' '];
+  const fields = responseFields(model);
+  assert.deepEqual(fields.claim_amendments[0].addressed_rejection_ids, ['R1']);
+  assert.deepEqual(fields.reference_responses[0].addressed_rejection_ids, []);
   assert.throws(() => checkWatch({ triggers: [] }), /Events .*event/);
   assert.throws(() => searchDates({ date_from: '12345-01-01' }), /From date .*year/);
+});
+
+test('OA-41 saves remarks and unfinished amendments while validation still blocks filing', async () => {
+  const { responseFields } = await import('../gui/controller.mjs');
+  const f = fixture();
+  const next = { ...draft, draft_id: 'remarks-only' };
+  edit(f, next);
+  const fields = responseFields({
+    ...next,
+    remarks: 'Work in progress',
+    claim_amendments: [],
+    reference_responses: [
+      { cited_patent_id: 'US465588A', addressed_rejection_ids: [], distinguishing_argument: '' },
+    ],
+  });
+  edit(f, fields);
+  const validate = () => f.call('draft.validate', { draft_id: next.draft_id });
+  const result = validate();
+  assert.equal(result.draft.remarks, fields.remarks);
+  assert.equal(result.valid, false);
+  assert.match(result.diagnostics[0].message, /Missing disposition for R1, claim 1/);
+  assert.match(result.diagnostics[0].message, /Missing argument for R1 \/ US465588A/);
+  denied(f, () => file(f, 'submit', { draft_id: next.draft_id }), 'UNADDRESSED_PRIOR_ART_BLOCK');
+  for (const [action, claim_number] of [
+    ['amend', 1],
+    ['add', 3],
+  ]) {
+    const row = { action, claim_number, amended_text: '', addressed_rejection_ids: [] };
+    edit(f, responseFields({ ...fields, claim_amendments: [row] }));
+    assert.equal(validate().diagnostics[0].code, 'UNCHANGED_CLAIM');
+  }
+});
+
+test('Automatic watch titles stay absent, omitted titles persist and empty titles clear', async () => {
+  const { checkWatch } = await import('../gui/controller.mjs');
+  const f = fixture();
+  const watch_id = 'W-targets';
+  const save = (args) => f.call('watch.upsert', { watch_id, ...args }).record;
+  const auto = { assignees: ['Sony'], triggers: [example.operation] };
+  checkWatch({ ...auto, title: '', patent_ids: [], cpc_codes: [], ipc_codes: [] });
+  assert.equal(save(auto).title, undefined);
+  assert.equal(save({ assignees: ['Canon'] }).title, undefined);
+  assert.equal(save({ title: 'New watch' }).title, 'New watch');
+  assert.equal(save({ assignees: ['Sony'] }).title, 'New watch');
+  assert.equal(save({ title: '' }).title, undefined);
+  assert.equal(f.call('watch.list').items.find((w) => w.watch_id === watch_id).title, undefined);
+});
+
+test('An empty web-tech watch with an event reports the complete target error without saving', async () => {
+  const { checkWatch } = await import('../gui/controller.mjs');
+  const f = fixture();
+  const watch = { ...f.data.watches[0], cpc_codes: [], triggers: [example.operation] };
+  assert.throws(() => checkWatch(watch), {
+    message: 'Watch targets · Enter a patent number, CPC or IPC prefix, or assignee.',
+  });
+  const { watch_id, cpc_codes, triggers } = watch;
+  denied(f, () => f.call('watch.upsert', { watch_id, cpc_codes, triggers }), 'INVALID_WATCH');
+  const paused = f.call('watch.upsert', { watch_id, status: 'paused' }).record;
+  assert.deepEqual(paused.cpc_codes, ['B65H']);
+});
+
+test('Retrying a lost F1 confirmation replays authorization and withdrawal once each', async () => {
+  const { arm } = await import('../gui/controller.mjs');
+  const f = fixture();
+  for (const [action, amount] of [
+    ['authorize', 860],
+    ['withdraw', 0],
+  ]) {
+    let time = 0;
+    const guard = arm(() => time);
+    const args = { action, confirmed_amount_usd: amount, request_id: action, expected_version: f.version };
+    time = 510;
+    let committed;
+    await assert.rejects(
+      guard(async () => {
+        committed = auth(f, 'F1', args);
+        throw Error('Lost reply');
+      }),
+      /Lost reply/,
+    );
+    assert.ok(await guard(async () => assert.deepEqual(auth(f, 'F1', args), committed)));
+    assert.equal(f.version.revision, args.expected_version.revision + 1);
+    assert.equal(money(f).reserved_usd, amount);
+    assert.equal(money(f).entries.length, amount ? 1 : 0);
+  }
 });
 
 test('Public history, action provenance and native sheets agree with the packaged snapshot', async () => {

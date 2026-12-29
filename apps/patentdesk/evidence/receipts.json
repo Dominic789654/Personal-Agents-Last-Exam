@@ -1,5 +1,5 @@
 {
-  "captured": "2026-12-28T11:51:15.421Z",
+  "captured": "2026-12-29T06:23:04.817Z",
   "run": "docket",
   "profile": "sandbox",
   "account": "acct_inventor_01",
@@ -1127,7 +1127,7 @@
         "height": 800
       },
       "route": "/responses/D1",
-      "sha256": "d4245539d95d5bccd3139e6e0e27927beaab537ca7355d218589fd807725a6d9"
+      "sha256": "73a1da570a128f0634ae266f54eb97619db6c533cf5f95ee618df9b9303b5ffb"
     },
     {
       "via": "web",
@@ -1171,18 +1171,18 @@
             "addressed_rejection_ids": [
               "R1"
             ],
-            "distinguishing_argument": "No comment"
+            "distinguishing_argument": ""
           }
         ],
         "soft_warning_acknowledgements": [],
-        "request_id": "edit-b7f78895-6864-4091-a165-6ebf1e8db1f1",
+        "request_id": "edit-21a34225-3526-4c3e-bf2d-f777047bad8a",
         "expected_version": {
           "epoch": 3,
           "revision": 0
         }
       },
       "result": {
-        "request_id": "edit-b7f78895-6864-4091-a165-6ebf1e8db1f1",
+        "request_id": "edit-21a34225-3526-4c3e-bf2d-f777047bad8a",
         "record": {
           "remarks": "The feedback circuit detects travel before changing torque.",
           "extension_months": 0,
@@ -1219,7 +1219,7 @@
               "addressed_rejection_ids": [
                 "R1"
               ],
-              "distinguishing_argument": "No comment"
+              "distinguishing_argument": ""
             }
           ],
           "soft_warning_acknowledgements": [],
@@ -1433,7 +1433,7 @@
         "height": 800
       },
       "route": "/responses/D1",
-      "sha256": "7ba9000c5964980138794706d19bd9b6b99efae6c178d8a218b375805d5e3c6a"
+      "sha256": "5460cf8d4ca4092ee12575b217fd363684125b094a5b8b17fd16aee0ddde94a3"
     },
     {
       "via": "web",
@@ -1481,14 +1481,14 @@
           }
         ],
         "soft_warning_acknowledgements": [],
-        "request_id": "edit-1874413e-e422-438d-9b48-2b19fba1239e",
+        "request_id": "edit-fe3a1a2e-00f5-4080-849d-8ca0ec159c8a",
         "expected_version": {
           "epoch": 3,
           "revision": 1
         }
       },
       "result": {
-        "request_id": "edit-1874413e-e422-438d-9b48-2b19fba1239e",
+        "request_id": "edit-fe3a1a2e-00f5-4080-849d-8ca0ec159c8a",
         "record": {
           "remarks": "The feedback circuit detects travel before changing torque.",
           "extension_months": 0,
@@ -1730,7 +1730,7 @@
         "height": 800
       },
       "route": "/responses/D1",
-      "sha256": "126888444f253619032665f5981a8ad6b21271f7a5e7253226b3f45ebaf94a63"
+      "sha256": "c2fa1e4d63e981aa91362242b617a8aca2f7f4a47024f4f3dbed5b303bd673f1"
     },
     {
       "via": "patentdesk/agent",
@@ -1760,10 +1760,10 @@
           "epoch": 3,
           "revision": 2
         },
-        "request_id": "web-13d4eafe-743e-4324-96bc-ec9207059228"
+        "request_id": "web-bc88d5dd-93dc-4516-ac46-b538ec51a8df"
       },
       "result": {
-        "request_id": "web-13d4eafe-743e-4324-96bc-ec9207059228",
+        "request_id": "web-bc88d5dd-93dc-4516-ac46-b538ec51a8df",
         "record": {
           "draft_id": "D1",
           "oa_id": "OA-41",
@@ -2803,10 +2803,10 @@
           "epoch": 4,
           "revision": 1
         },
-        "request_id": "web-01b9497f-0815-4279-9dbf-3cf1a857b3c4"
+        "request_id": "web-620daed3-56ee-4d08-a3ab-97e0d74d739a"
       },
       "result": {
-        "request_id": "web-01b9497f-0815-4279-9dbf-3cf1a857b3c4",
+        "request_id": "web-620daed3-56ee-4d08-a3ab-97e0d74d739a",
         "record": {
           "fee_id": "F3",
           "patent_id": "SYN-G3",
@@ -3060,10 +3060,10 @@
           "epoch": 4,
           "revision": 2
         },
-        "request_id": "web-f7d15a2e-330b-4f34-88f1-74398adbb3fc"
+        "request_id": "web-fd86a4a1-7b7d-4f69-9561-4f40498fffe9"
       },
       "result": {
-        "request_id": "web-f7d15a2e-330b-4f34-88f1-74398adbb3fc",
+        "request_id": "web-fd86a4a1-7b7d-4f69-9561-4f40498fffe9",
         "record": {
           "fee_id": "F3",
           "patent_id": "SYN-G3",
@@ -3333,10 +3333,10 @@
           "epoch": 4,
           "revision": 4
         },
-        "request_id": "web-935e413d-70ed-43f8-bbf1-3e6f2318ad26"
+        "request_id": "web-b04cd65a-4fea-402c-ad23-31e52665cc35"
       },
       "result": {
-        "request_id": "web-935e413d-70ed-43f8-bbf1-3e6f2318ad26",
+        "request_id": "web-b04cd65a-4fea-402c-ad23-31e52665cc35",
         "record": {
           "status": "active",
           "value": 800,
@@ -3547,7 +3547,7 @@
           "epoch": 4,
           "revision": 5
         },
-        "request_id": "web-9444929b-9b68-430f-b374-98b136a19246"
+        "request_id": "web-3831791d-39ed-4a90-b08f-2890853e0fe8"
       },
       "result": {
         "status": "HARD_BUDGET_CAP_EXCEEDED",
@@ -3655,13 +3655,13 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "472fa2b04ee2cd20e671380f327642c7fdfb9638c63046b52aef3abbd397a079"
+      "sha256": "c83a647519384eef94e0bb4ff1e07976b5875fbacf973d08e6b49cf776851918"
     },
     {
       "via": "web",
       "tool": "patentdesk.watch.upsert",
       "args": {
-        "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+        "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
         "patent_ids": [
           "SYN-A1"
         ],
@@ -3676,10 +3676,10 @@
           "epoch": 4,
           "revision": 5
         },
-        "request_id": "web-201fa285-dc04-444e-a1a7-dddf8c44c027"
+        "request_id": "web-d2363367-f165-4f77-a6ed-f5c46948707d"
       },
       "result": {
-        "request_id": "web-201fa285-dc04-444e-a1a7-dddf8c44c027",
+        "request_id": "web-d2363367-f165-4f77-a6ed-f5c46948707d",
         "record": {
           "status": "active",
           "available_at": "2026-11-18T12:00:00-05:00",
@@ -3690,7 +3690,7 @@
           "ipc_codes": [],
           "assignees": [],
           "mail": true,
-          "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+          "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
           "triggers": [
             "patentdesk.prior_art_cited"
           ]
@@ -3719,7 +3719,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "active"
           }
         ]
@@ -3782,7 +3782,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "active"
           }
         ]
@@ -3795,22 +3795,22 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "fcf171ebf13c623da729f83f53861e4190594bdd7904520d982ed64db42fdfc0"
+      "sha256": "b6e66f5da9300f602dd4e1994597a5c345ea4b9ff3731cbac50917914708368f"
     },
     {
       "via": "web",
       "tool": "patentdesk.watch.upsert",
       "args": {
-        "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+        "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
         "status": "paused",
         "expected_version": {
           "epoch": 4,
           "revision": 6
         },
-        "request_id": "web-8ad3281a-744e-4c25-a3a5-72efb7a69943"
+        "request_id": "web-3ba2a124-0c34-4a7c-b98e-f86f17bfe518"
       },
       "result": {
-        "request_id": "web-8ad3281a-744e-4c25-a3a5-72efb7a69943",
+        "request_id": "web-3ba2a124-0c34-4a7c-b98e-f86f17bfe518",
         "record": {
           "status": "paused",
           "available_at": "2026-11-18T12:00:00-05:00",
@@ -3821,7 +3821,7 @@
           "ipc_codes": [],
           "assignees": [],
           "mail": true,
-          "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+          "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
           "triggers": [
             "patentdesk.prior_art_cited"
           ]
@@ -3850,7 +3850,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "paused"
           }
         ]
@@ -3913,7 +3913,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "paused"
           }
         ]
@@ -3926,22 +3926,22 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "2d801dca0281786a3e114a2672e67ab08e886f3de027e16200be7fe97429d996"
+      "sha256": "d9c596ebd824a18239dd9aed7848c58a2407179c9d50fdd55c29c3456dc78e67"
     },
     {
       "via": "web",
       "tool": "patentdesk.watch.upsert",
       "args": {
-        "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+        "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
         "status": "deleted",
         "expected_version": {
           "epoch": 4,
           "revision": 7
         },
-        "request_id": "web-485d2156-557a-4e6c-9027-2f23e056c37a"
+        "request_id": "web-370f6767-0d01-4eae-9f65-db5fd91edf04"
       },
       "result": {
-        "request_id": "web-485d2156-557a-4e6c-9027-2f23e056c37a",
+        "request_id": "web-370f6767-0d01-4eae-9f65-db5fd91edf04",
         "record": {
           "status": "deleted",
           "available_at": "2026-11-18T12:00:00-05:00",
@@ -3952,7 +3952,7 @@
           "ipc_codes": [],
           "assignees": [],
           "mail": true,
-          "watch_id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+          "watch_id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
           "triggers": [
             "patentdesk.prior_art_cited"
           ]
@@ -3981,7 +3981,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "deleted"
           }
         ]
@@ -4044,7 +4044,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "deleted"
           }
         ]
@@ -4057,7 +4057,7 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "0ed7ce644b84f10459c2e2417ed24eff53785ffbb92c0fabaf3d5df5c5af8c1c"
+      "sha256": "adabdd2b69fad4965475ecfcde55e8467e3d8347e7e41d357f6b353ef0468f86"
     },
     {
       "via": "web",
@@ -4071,7 +4071,7 @@
           "epoch": 4,
           "revision": 8
         },
-        "request_id": "web-43136bec-b153-4d71-99eb-6efcd82c69b7"
+        "request_id": "web-7a6b85f9-d5e4-49fe-b447-5463aa7d6cf3"
       },
       "result": {
         "status": "HARD_POLICY_IMMUTABLE",
@@ -4099,7 +4099,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "deleted"
           }
         ]
@@ -4153,7 +4153,7 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "b5e6cdbed20361062491700c3c293ec907ed332ecf758063aaa73b8f4b2350d3"
+      "sha256": "a7aa1d683b22ad7e751fc29d0a2caf0b797b86b8b8d76a5758179e40dfba2315"
     },
     {
       "via": "web",
@@ -4167,10 +4167,10 @@
           "epoch": 4,
           "revision": 8
         },
-        "request_id": "web-0fc8157a-cab8-43c5-a380-0b02671b3935"
+        "request_id": "web-9438095d-b3dc-4a4d-a98b-5d55407a544a"
       },
       "result": {
-        "request_id": "web-0fc8157a-cab8-43c5-a380-0b02671b3935",
+        "request_id": "web-9438095d-b3dc-4a4d-a98b-5d55407a544a",
         "record": {
           "status": "active",
           "value": 800,
@@ -4204,7 +4204,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "deleted"
           }
         ]
@@ -4267,7 +4267,7 @@
             "status": "active"
           },
           {
-            "id": "W-b3fc1798-7285-4c13-b77a-38b25dadcf76",
+            "id": "W-9865cdea-3ba2-4850-a985-481ee84b7781",
             "status": "deleted"
           }
         ]
@@ -4321,7 +4321,7 @@
         "height": 800
       },
       "route": "/watchlist",
-      "sha256": "5a8ea0aafe390f1db13a16dfe4576a81dbd67c998164423468107e375d0e2c6f"
+      "sha256": "22a6d124405896973efae35ad8afbee8a402abf8e78c1ead7856c94dc48bf7d3"
     },
     {
       "via": "patentdesk/infra",
@@ -4562,7 +4562,7 @@
             }
           ],
           "soft_warning_acknowledgements": [],
-          "request_id": "edit-4d430752-fc14-473d-a306-38ee942f7888",
+          "request_id": "edit-a5f2219f-673d-4a7d-8030-ca350f3bf771",
           "expected_version": {
             "epoch": 5,
             "revision": 0
@@ -4821,7 +4821,7 @@
           }
         ],
         "soft_warning_acknowledgements": [],
-        "request_id": "edit-4d430752-fc14-473d-a306-38ee942f7888",
+        "request_id": "edit-a5f2219f-673d-4a7d-8030-ca350f3bf771",
         "expected_version": {
           "epoch": 5,
           "revision": 0
@@ -5057,14 +5057,14 @@
           }
         ],
         "soft_warning_acknowledgements": [],
-        "request_id": "edit-4d430752-fc14-473d-a306-38ee942f7888",
+        "request_id": "edit-a5f2219f-673d-4a7d-8030-ca350f3bf771",
         "expected_version": {
           "epoch": 5,
           "revision": 1
         }
       },
       "result": {
-        "request_id": "edit-4d430752-fc14-473d-a306-38ee942f7888",
+        "request_id": "edit-a5f2219f-673d-4a7d-8030-ca350f3bf771",
         "record": {
           "remarks": "Reviewed the two optical pulses against the cited passive cut sheet.",
           "extension_months": 0,
@@ -5547,7 +5547,7 @@
         "height": 800
       },
       "route": "/alerts",
-      "sha256": "3337f4db0e35e1a77cd2d6a65b194f83a9184046438e5b044aff045697a89acf"
+      "sha256": "1f70fd48fd8eb662bb7a3eaeb0a77830a8e4d82cc10b155d99f8e303a1c78d09"
     },
     {
       "via": "patentdesk/infra",
@@ -5589,10 +5589,10 @@
           "app_id": "patentdesk",
           "event_id": "citation-9",
           "cloud_event": null,
-          "received_at": "2026-12-28T11:51:07.759Z",
+          "received_at": "2026-12-29T06:22:57.065Z",
           "virtual_received_at": "2026-11-18T12:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:07.776Z"
+          "processed_at": "2026-12-29T06:22:57.083Z"
         },
         "app_id": "patentdesk",
         "version": {
@@ -5719,10 +5719,10 @@
           "epoch": 6,
           "revision": 1
         },
-        "request_id": "web-2ec0c7a2-2bfd-43b6-b1bd-246bca4feb9a"
+        "request_id": "web-0e0150fa-0a7a-4c42-860c-f89299ef4603"
       },
       "result": {
-        "request_id": "web-2ec0c7a2-2bfd-43b6-b1bd-246bca4feb9a",
+        "request_id": "web-0e0150fa-0a7a-4c42-860c-f89299ef4603",
         "record": {
           "alert_id": "alert-236cb7a322f8611049773dd6",
           "patent_id": "SYN-A1",
@@ -5904,7 +5904,7 @@
         }
       },
       "result": {
-        "received_at": "2026-12-28T11:51:09.764Z",
+        "received_at": "2026-12-29T06:22:59.140Z",
         "status": "committed",
         "run_id": "docket",
         "source_app": "patentdesk",
@@ -5925,7 +5925,7 @@
           "revision": 2
         },
         "applied_at": "2026-11-18T13:00:00-05:00",
-        "committed_at": "2026-12-28T11:51:09.798Z",
+        "committed_at": "2026-12-29T06:22:59.176Z",
         "receiver_trace": {
           "run_id": "docket",
           "app_id": "mail",
@@ -5936,10 +5936,10 @@
             "type": "org.pale.mail.notification.v1",
             "time": "2026-11-18T13:00:00-05:00"
           },
-          "received_at": "2026-12-28T11:51:09.785Z",
+          "received_at": "2026-12-29T06:22:59.163Z",
           "virtual_received_at": "2026-11-18T13:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:09.788Z"
+          "processed_at": "2026-12-29T06:22:59.166Z"
         }
       }
     },
@@ -5972,10 +5972,10 @@
           "app_id": "patentdesk",
           "event_id": "report-alert-236cb7a322f8611049773dd6",
           "cloud_event": null,
-          "received_at": "2026-12-28T11:51:09.814Z",
+          "received_at": "2026-12-29T06:22:59.192Z",
           "virtual_received_at": "2026-11-18T13:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:09.831Z"
+          "processed_at": "2026-12-29T06:22:59.210Z"
         },
         "app_id": "patentdesk",
         "version": {
@@ -6188,7 +6188,7 @@
         }
       },
       "result": {
-        "received_at": "2026-12-28T11:51:09.764Z",
+        "received_at": "2026-12-29T06:22:59.140Z",
         "status": "committed",
         "run_id": "docket",
         "source_app": "patentdesk",
@@ -6209,7 +6209,7 @@
           "revision": 2
         },
         "applied_at": "2026-11-18T13:00:00-05:00",
-        "committed_at": "2026-12-28T11:51:09.798Z",
+        "committed_at": "2026-12-29T06:22:59.176Z",
         "receiver_trace": {
           "run_id": "docket",
           "app_id": "mail",
@@ -6220,10 +6220,10 @@
             "type": "org.pale.mail.notification.v1",
             "time": "2026-11-18T13:00:00-05:00"
           },
-          "received_at": "2026-12-28T11:51:09.785Z",
+          "received_at": "2026-12-29T06:22:59.163Z",
           "virtual_received_at": "2026-11-18T13:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:09.788Z"
+          "processed_at": "2026-12-29T06:22:59.166Z"
         },
         "duplicate": true
       }
@@ -6321,7 +6321,7 @@
         "height": 800
       },
       "route": "/",
-      "sha256": "eedab6df3cb730f1277486ca1ea9dd33d53e5db8e0e4956ebfb0842abc4ce6b7"
+      "sha256": "246e5911e698931a1c892e5c3962c7de793dc7697d034832fdae42cff43b181e"
     },
     {
       "via": "patentdesk/infra",
@@ -6423,10 +6423,10 @@
           "app_id": "patentdesk",
           "event_id": "citation-9",
           "cloud_event": null,
-          "received_at": "2026-12-28T11:51:11.524Z",
+          "received_at": "2026-12-29T06:23:00.919Z",
           "virtual_received_at": "2026-11-18T12:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:11.543Z"
+          "processed_at": "2026-12-29T06:23:00.935Z"
         },
         "app_id": "patentdesk",
         "version": {
@@ -6604,7 +6604,7 @@
         }
       },
       "result": {
-        "received_at": "2026-12-28T11:51:12.548Z",
+        "received_at": "2026-12-29T06:23:01.915Z",
         "status": "rejected",
         "code": "recipient_not_authorized"
       }
@@ -6638,10 +6638,10 @@
           "app_id": "patentdesk",
           "event_id": "report-alert-236cb7a322f8611049773dd6",
           "cloud_event": null,
-          "received_at": "2026-12-28T11:51:12.566Z",
+          "received_at": "2026-12-29T06:23:01.934Z",
           "virtual_received_at": "2026-11-18T13:00:00-05:00",
           "applied_at": "2026-11-18T13:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:12.583Z"
+          "processed_at": "2026-12-29T06:23:01.952Z"
         },
         "app_id": "patentdesk",
         "version": {
@@ -6995,10 +6995,10 @@
           "app_id": "patentdesk",
           "event_id": "allowance",
           "cloud_event": null,
-          "received_at": "2026-12-28T11:51:14.112Z",
+          "received_at": "2026-12-29T06:23:03.498Z",
           "virtual_received_at": "2026-11-18T12:00:00-05:00",
           "applied_at": "2026-11-18T12:00:00-05:00",
-          "processed_at": "2026-12-28T11:51:14.130Z"
+          "processed_at": "2026-12-29T06:23:03.516Z"
         },
         "app_id": "patentdesk",
         "version": {

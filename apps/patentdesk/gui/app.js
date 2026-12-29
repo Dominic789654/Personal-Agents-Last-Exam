@@ -1117,6 +1117,17 @@ async function fees() {
               human(action),
               () => {
                 const amount = action === 'authorize' ? q.amount_usd : 0;
+                const send = retryable(
+                  'fee.decide',
+                  {
+                    fee_id: f.fee_id,
+                    action,
+                    confirmed_amount_usd: amount,
+                    confirmed_deadline: q.deadline,
+                    soft_warning_acknowledgements: ack(),
+                  },
+                  version,
+                );
                 confirmDecision(
                   action,
                   f.patent_id +
@@ -1132,17 +1143,6 @@ async function fees() {
                         '.'
                       : ''),
                   async () => {
-                    const send = retryable(
-                      'fee.decide',
-                      {
-                        fee_id: f.fee_id,
-                        action,
-                        confirmed_amount_usd: amount,
-                        confirmed_deadline: q.deadline,
-                        soft_warning_acknowledgements: ack(),
-                      },
-                      version,
-                    );
                     await send();
                     sessionStorage.removeItem(key);
                     go();
@@ -1225,7 +1225,9 @@ async function watchlist() {
         if (
           current.epoch !== version.epoch ||
           !items.some((x) =>
-            Object.entries(args).every(([k, value]) => JSON.stringify(x[k]) === JSON.stringify(value)),
+            Object.entries(args).every(([k, value]) =>
+              k === 'title' ? (x.title || '') === value : JSON.stringify(x[k]) === JSON.stringify(value),
+            ),
           )
         )
           throw e;
@@ -1286,7 +1288,8 @@ async function watchlist() {
       (x.watch_id?.startsWith('W-')
         ? 'Watch · ' + [...x.patent_ids, ...x.cpc_codes, ...x.ipc_codes, ...x.assignees].join(', ')
         : x.watch_id || 'New watch');
-    const watchTitle = input(name);
+    const watchTitle = input(x.title || '');
+    watchTitle.placeholder = name;
     const box = card(
       h(name),
       field('Watch title', watchTitle),
@@ -1305,7 +1308,7 @@ async function watchlist() {
             triggers: triggers.filter((_, i) => checks[i].checked).map((t) => 'patentdesk.' + t),
           };
           checkWatch(args);
-          if (!x.watch_id && args.title === 'New watch') delete args.title;
+          if (!x.title && !args.title) delete args.title;
           return save(args);
         },
         true,

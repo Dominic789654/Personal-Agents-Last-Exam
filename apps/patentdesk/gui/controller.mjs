@@ -178,13 +178,17 @@ function identifiers(list, field) {
   if (new Set(list).size !== list.length) throw Error(field + ' · Remove duplicate entries.');
 }
 export function checkWatch(args) {
-  if (args.title !== undefined && !args.title.trim()) throw Error('Watch title is required.');
   if (!args.triggers.length) throw Error('Events · Select at least one event to monitor.');
   if (![args.patent_ids, args.cpc_codes, args.ipc_codes, args.assignees].some((list) => list.length))
     throw Error('Watch targets · Enter a patent number, CPC or IPC prefix, or assignee.');
   identifiers(args.patent_ids, 'Patent numbers');
 }
 export function responseFields(model) {
+  const rejectionIds = (list, field) => {
+    const ids = list.filter((id) => id.trim());
+    identifiers(ids, field);
+    return ids;
+  };
   const valid = (v) => /^\d+$/.test(v) && Number.isSafeInteger(Number(v)) && Number(v) > 0;
   const seen = new Set();
   const claim_amendments = model.claim_amendments.map((c, i) => {
@@ -200,17 +204,15 @@ export function responseFields(model) {
     const depends_on = parents.map(Number);
     if (new Set(depends_on).size !== depends_on.length || depends_on.includes(claim_number))
       throw Error(row + 'Depends on must list distinct parent claims other than this claim.');
-    identifiers(c.addressed_rejection_ids, row + 'Rejection IDs');
-    if (['add', 'amend'].includes(c.action) && !c.amended_text.trim())
-      throw Error(row + 'Replacement text is required for a new or amended claim.');
-    return { ...c, claim_number, depends_on };
+    const addressed_rejection_ids = rejectionIds(c.addressed_rejection_ids, row + 'Rejection IDs');
+    return { ...c, claim_number, depends_on, addressed_rejection_ids };
   });
-  model.reference_responses.forEach((r, i) => {
+  const reference_responses = model.reference_responses.map((r, i) => {
     const row = 'Prior art row ' + (i + 1) + ' (' + r.cited_patent_id + ') · ';
-    identifiers(r.addressed_rejection_ids, row + 'Addressed rejection IDs');
-    if (!r.distinguishing_argument.trim()) throw Error(row + 'Distinguishing argument is required.');
+    const addressed_rejection_ids = rejectionIds(r.addressed_rejection_ids, row + 'Addressed rejection IDs');
+    return { ...r, addressed_rejection_ids };
   });
-  return { ...model, claim_amendments };
+  return { ...model, claim_amendments, reference_responses };
 }
 export function historyEntry(t) {
   // Only the public transaction codes belong in the code column.

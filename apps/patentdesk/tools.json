@@ -955,7 +955,8 @@
       "properties": {
         "title": {
           "type": "string",
-          "pattern": "\\S"
+          "description": "Omit to keep the current title. Send an empty string to restore automatic naming.",
+          "pattern": "^$|\\S"
         },
         "watch_id": {
           "type": "string",

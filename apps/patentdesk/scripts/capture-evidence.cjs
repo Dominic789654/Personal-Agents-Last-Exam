@@ -269,11 +269,14 @@ async function main() {
     const validate = () => read('draft.validate', { draft_id: 'D1' });
     const owned = async () => (await read('patent.get', { patent_id: 'SYN-A1' })).patent;
     assert.equal((await owned()).claim_version, 1);
-    await argument.fill('');
+    const number = page.getByLabel('Claim number', { exact: true }).first();
+    await number.fill('0');
     await save.click();
-    await status('Distinguishing argument is required');
+    await status('Claim number must be a positive whole number');
+    await center(number);
     await shot('04-field-error');
-    await argument.fill('No comment');
+    await number.fill('1');
+    await argument.fill('');
     await clickThrough(save);
     await visible('Address each rejected claim');
     assert.equal(await submit.count(), 0);
@@ -405,6 +408,7 @@ async function main() {
     const listWatch = async () => (await read('watch.list')).items.find((x) => x.watch_id.startsWith('W-'));
     const created = await listWatch();
     assert.equal(created.status, 'active');
+    assert.equal(created.title, undefined);
     const saved = watch('Watch · SYN-A1');
     await center(saved);
     await shot('06-active');

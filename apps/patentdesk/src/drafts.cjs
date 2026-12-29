@@ -106,27 +106,25 @@ function coverageCheck(p, o, d, now) {
       });
     }
   }
+  const missing = [];
   for (const r of o.rejections) {
-    for (const n of r.affected_claims)
-      check(
-        d.claim_amendments.some(
-          (a) => a.claim_number === n && a.addressed_rejection_ids.includes(r.rejection_id),
-        ),
-        coverage,
-        'Missing disposition for ' + r.rejection_id + ', claim ' + n,
+    for (const n of r.affected_claims) {
+      const addressed = d.claim_amendments.some(
+        (a) => a.claim_number === n && a.addressed_rejection_ids.includes(r.rejection_id),
       );
-    for (const ref of r.cited_references)
-      check(
-        d.reference_responses.some(
-          (x) =>
-            x.cited_patent_id === ref.cited_patent_id &&
-            x.addressed_rejection_ids.includes(r.rejection_id) &&
-            argument(x.distinguishing_argument, ids),
-        ),
-        coverage,
-        'Missing argument for ' + r.rejection_id + ' / ' + ref.cited_patent_id,
+      if (!addressed) missing.push('Missing disposition for ' + r.rejection_id + ', claim ' + n);
+    }
+    for (const ref of r.cited_references) {
+      const addressed = d.reference_responses.some(
+        (x) =>
+          x.cited_patent_id === ref.cited_patent_id &&
+          x.addressed_rejection_ids.includes(r.rejection_id) &&
+          argument(x.distinguishing_argument, ids),
       );
+      if (!addressed) missing.push('Missing argument for ' + r.rejection_id + ' / ' + ref.cited_patent_id);
+    }
   }
+  check(!missing.length, coverage, missing.join('. '));
   check(
     d.citation_revision === o.citation_revision,
     coverage,

@@ -86,9 +86,10 @@ function watch(data, args, now) {
       [...next.patent_ids, ...next.cpc_codes, ...next.ipc_codes, ...next.assignees].some((x) => x.trim()),
     'INVALID_WATCH',
   );
-  if (old) Object.assign(old, next);
-  else data.watches.push(next);
-  return next;
+  const record = old ? Object.assign(old, next) : next;
+  if (args.title === '') delete record.title;
+  if (!old) data.watches.push(record);
+  return record;
 }
 function read(data, name, a, now) {
   const shown = (r) =>

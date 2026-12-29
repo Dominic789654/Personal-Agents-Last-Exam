@@ -397,8 +397,178 @@ const { chromium } = require('playwright'),
         data: require('../fixtures/minimal.json'),
         virtual_now: require('../fixtures/clock.json').initial_time,
       });
+    const incompleteResponse = async () => {
+      await goto('/office-actions/OA-41');
+      await btn('New response').click();
+      await body.fill('Remarks only');
+      const draft_id = new URL(page.url()).pathname.split('/').pop();
+      const save = async () => {
+        await Promise.all([page.waitForEvent('load'), btn('Save & validate').click()]);
+        await page.getByText('Showing the saved response.').waitFor();
+        return page.locator('#validation').innerText();
+      };
+      const message = await save();
+      assert.match(message, /Missing disposition for R1, claim 1/);
+      assert.match(message, /Missing argument for R1 \/ US465588A/);
+      assert.equal(await btn('Submit response').count(), 0);
+      const saved = await host.client.call('patentdesk.draft.validate', { draft_id });
+      assert.equal(saved.draft.remarks, 'Remarks only');
+      assert.equal(saved.draft.reference_responses[0].distinguishing_argument, '');
+      assert.equal(saved.valid, false);
+      await btn('Add disposition').click();
+      const number = page.getByLabel('Claim number', { exact: true });
+      const parent = page.getByLabel('Depends on claim numbers');
+      await page.getByRole('combobox', { name: 'Disposition' }).selectOption('amend');
+      await number.fill('1.5');
+      await btn('Save & validate').click();
+      assert.match(await status.innerText(), /Row 1 · Claim number/);
+      await number.fill('2');
+      await parent.fill('2');
+      await btn('Save & validate').click();
+      assert.match(await status.innerText(), /Row 1 · Depends on/);
+      await parent.fill('1');
+      assert.match(await save(), /Enter new claim text/);
+      assert.equal(await page.getByLabel('Replacement text').inputValue(), '');
+    };
+    const watchNames = async () => {
+      await goto('/watchlist');
+      const title = (box) => box.getByLabel('Watch title');
+      const save = async (box, name, custom = '') => {
+        const old = await box.elementHandle();
+        await btn('Save watch', box).click();
+        await old.waitForElementState('hidden');
+        const next = card(name);
+        await next.waitFor();
+        assert.equal(await title(next).inputValue(), custom);
+        assert.equal(await title(next).getAttribute('placeholder'), name);
+        const { items } = await host.client.call('patentdesk.watch.list');
+        assert.equal(items.length, 2);
+        assert.equal(items.find((w) => w.watch_id.startsWith('W-')).title, custom || undefined);
+        return next;
+      };
+      assert.equal(await title(fresh).inputValue(), '');
+      await fresh.getByLabel('Assignees').fill('Sony');
+      await fresh.getByLabel('Prior art cited').check();
+      const sony = await save(fresh, 'Watch · Sony');
+      await sony.getByLabel('Assignees').fill('Canon');
+      const canon = await save(sony, 'Watch · Canon');
+      const reloadEdits = async () => {
+        page.once('dialog', (d) => d.accept());
+        await page.reload();
+        await existing.waitFor();
+      };
+      await title(canon).fill('Imaging');
+      await reloadEdits();
+      assert.equal(await title(canon).inputValue(), 'Imaging');
+      const custom = await save(canon, 'Imaging', 'Imaging');
+      await custom.getByLabel('Assignees').fill('Sony');
+      await reloadEdits();
+      assert.equal(await custom.getByLabel('Assignees').inputValue(), 'Sony');
+      await save(custom, 'Imaging', 'Imaging');
+      await title(custom).fill('');
+      await reloadEdits();
+      assert.equal(await title(custom).inputValue(), '');
+      await save(custom, 'Watch · Sony');
+    };
+    const watchBanner = async (width) => {
+      await goto('/watchlist');
+      assert.equal(await status.innerText(), '');
+      assert.equal((await status.boundingBox()).height, 48);
+      await existing.getByLabel('Assignees').fill('Unsaved Corp');
+      const pause = btn('Pause', existing);
+      await pause.scrollIntoViewIfNeeded();
+      const b = await pause.boundingBox();
+      const click = () => page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      const before = await host.client.call('patentdesk.watch.list');
+      await click();
+      await page.waitForTimeout(300);
+      await click();
+      await btn('Resume', existing).waitFor();
+      await status.getByText('Paused · Changes saved.').waitFor();
+      assert.equal((await status.boundingBox()).height, 48);
+      assert.equal((await btn('Resume', existing).boundingBox()).y, b.y);
+      const after = await host.client.call('patentdesk.watch.list');
+      assert.equal(after.version.revision, before.version.revision + 1);
+      const watch = after.items.find((w) => w.watch_id === 'web-tech');
+      assert.equal(watch.status, 'paused');
+      assert.deepEqual(watch.assignees, []);
+      assert.equal(await existing.getByLabel('Assignees').inputValue(), 'Unsaved Corp');
+      for (const field of ['Patent numbers', 'CPC prefixes', 'IPC prefixes', 'Assignees'])
+        await existing.getByLabel(field).fill('');
+      for (const check of await existing.getByRole('checkbox').all()) await check.uncheck();
+      await existing.getByLabel('Prior art cited').check();
+      await btn('Save watch', existing).click();
+      assert.equal(
+        await status.innerText(),
+        'Watch targets · Enter a patent number, CPC or IPC prefix, or assignee.',
+      );
+      const metrics = await status.evaluate((el) => {
+        const rect = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const lines = [...range.getClientRects()];
+        return {
+          lines: lines.length,
+          fits:
+            el.scrollHeight <= el.clientHeight &&
+            rect.top >= 0 &&
+            rect.bottom <= innerHeight &&
+            lines.every((r) => r.top >= rect.top && r.bottom <= rect.bottom),
+        };
+      });
+      assert.ok(metrics.fits);
+      if (width === 390) assert.ok(metrics.lines >= 2);
+      await fresh.getByLabel('CPC prefixes').fill('B65H');
+      await btn('Save watch', fresh).click();
+      assert.match(await status.innerText(), /Events .*event/);
+      page.once('dialog', (d) => d.accept());
+    };
+    const retryFees = async () => {
+      await goto('/fees');
+      const row = page.locator('tbody tr').filter({ hasText: 'SYN-G1' });
+      const requests = [];
+      const record = (request) => {
+        if (!request.url().endsWith('/api/call')) return;
+        const payload = request.postDataJSON();
+        if (payload.name === 'patentdesk.fee.decide') requests.push(payload.arguments);
+      };
+      page.on('request', record);
+      for (const [action, expected, amount] of [
+        ['Authorize', 'Authorized', 860],
+        ['Withdraw', 'Open', 0],
+      ]) {
+        requests.length = 0;
+        await btn(action, row).click();
+        await interruptSave(true);
+        await confirm();
+        await page
+          .locator('dialog[open]')
+          .getByText(/connection was interrupted/)
+          .waitFor();
+        const first = await page.evaluate(() => window.lostReply);
+        assert.equal(first.status, 'committed');
+        assert.equal(first.record.fee_id, 'F1');
+        assert.equal(first.request_id, requests[0].request_id);
+        assert.equal(requests[0].action, action.toLowerCase());
+        const replay = page.waitForResponse(
+          (r) => r.url().endsWith('/api/call') && r.request().postDataJSON().name === 'patentdesk.fee.decide',
+        );
+        await confirm();
+        assert.equal((await replay).ok(), true);
+        await row.getByText(expected, { exact: true }).waitFor();
+        assert.equal(requests.length, 2);
+        assert.deepEqual(requests[1], requests[0]);
+        assert.doesNotMatch(await page.locator('body').innerText(), /The docket changed/);
+        const { version, budget } = await host.client.call('patentdesk.budget.summary');
+        assert.deepEqual(version, first.version);
+        assert.equal(budget.reserved_usd, amount);
+        assert.equal(budget.paid_usd, 0);
+        assert.equal(budget.entries.length, amount ? 1 : 0);
+      }
+      page.off('request', record);
+    };
     const viewportChecks = async (width) => {
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       const wide = async (hint) => {
         const wrap = page.locator('.table-wrap');
         await wrap.waitFor();
@@ -410,30 +580,18 @@ const { chromium } = require('playwright'),
           await wrap.evaluate((n) => (n.scrollLeft = n.scrollWidth));
         }
       };
+      for (const file of ['minimal', 'seed-full']) {
+        await change('load_seed', {
+          data: require('../fixtures/' + file + '.json'),
+          virtual_now: require('../fixtures/clock.json').initial_time,
+        });
+        await incompleteResponse();
+        await watchNames();
+        await watchBanner(width);
+        await retryFees();
+        console.log('PASS draft, watch, banner and fee retries', file, page.viewportSize());
+      }
       await resetPortfolio();
-      await goto('/watchlist');
-      await existing.getByLabel('Assignees').fill('Unsaved Corp');
-      const pause = btn('Pause', existing);
-      await pause.scrollIntoViewIfNeeded();
-      const b = await pause.boundingBox();
-      const click = () => page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-      await click();
-      await page.waitForTimeout(500);
-      await click();
-      await btn('Resume', existing).waitFor();
-      await page.waitForTimeout(180);
-      const watch = (await host.client.call('patentdesk.watch.list')).items[0];
-      assert.equal(watch.status, 'paused');
-      assert.deepEqual(watch.assignees, []);
-      assert.equal(await existing.getByLabel('Assignees').inputValue(), 'Unsaved Corp');
-      assert.equal(Math.round((await btn('Resume', existing).boundingBox()).y), Math.round(b.y));
-      await fresh.getByLabel('CPC prefixes').fill('B65H');
-      await btn('Save watch', fresh).click();
-      assert.match(await status.innerText(), /Events .*event/);
-      await fresh.getByLabel('Watch title').fill(' ');
-      await btn('Save watch', fresh).click();
-      assert.match(await status.innerText(), /Watch title/);
-      page.once('dialog', (d) => d.accept());
       await goto('/responses/D1');
       const number = page.getByLabel('Claim number', { exact: true }).first();
       const invalid = async (pattern) => {
@@ -453,8 +611,8 @@ const { chromium } = require('playwright'),
       await parent.fill('abc');
       await invalid(/Row 1 · Depends on/);
       await parent.fill('');
-      await argument.fill('');
-      await invalid(/Prior art row 1 .*Distinguishing argument/);
+      await page.getByLabel('Addressed rejection IDs').fill('bad id');
+      await invalid(/Prior art row 1 .*Addressed rejection IDs/);
       page.once('dialog', (d) => d.accept());
       await goto('/search');
       await page.locator('[name=date_from]').fill('12345-01-01');
